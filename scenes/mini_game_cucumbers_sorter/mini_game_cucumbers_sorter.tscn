@@ -1,0 +1,64 @@
+[gd_scene format=4 uid="uid://cw1wgnxvyqbrj"]
+
+[ext_resource type="Script" uid="uid://7nuloq3upuni" path="res://scenes/mini_game_cucumbers_sorter/mini_game_cucumbers_sorter.gd" id="1_l1rl0"]
+[ext_resource type="PackedScene" uid="uid://b0byh0vrxcvbt" path="res://scenes/mini_game_cucumbers_sorter/boxes.tscn" id="2_0urqk"]
+[ext_resource type="PackedScene" uid="uid://o1yurv6fk1u5" path="res://scenes/mini_game_cucumbers_sorter/cucumber.tscn" id="2_l1rl0"]
+[ext_resource type="PackedScene" uid="uid://bwq080yvmdcg1" path="res://scenes/mini_game_cucumbers_sorter/belt_elem_h_rtl.tscn" id="2_pvoi6"]
+[ext_resource type="PackedScene" uid="uid://dqudg2xikl6y" path="res://scenes/mini_game_cucumbers_sorter/belt_elem_r_dr.tscn" id="3_qtiw0"]
+[ext_resource type="PackedScene" uid="uid://dtanfk8ym13ys" path="res://scenes/mini_game_cucumbers_sorter/belt_elem_r_dl.tscn" id="4_weva6"]
+[ext_resource type="PackedScene" uid="uid://1kkn6xcdyy2i" path="res://scenes/mini_game_cucumbers_sorter/belt_elem_h_ltr.tscn" id="5_scdat"]
+[ext_resource type="PackedScene" uid="uid://7ex5br2tua6b" path="res://scenes/mini_game_cucumbers_sorter/belt_elem_r_ul.tscn" id="6_l1rl0"]
+[ext_resource type="PackedScene" uid="uid://bxk3bfs413egb" path="res://scenes/mini_game_cucumbers_sorter/belt_elem_r_ur.tscn" id="7_0urqk"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_d4aia"]
+resource_name = "belt"
+scenes/1/scene = ExtResource("5_scdat")
+scenes/2/scene = ExtResource("2_pvoi6")
+scenes/3/scene = ExtResource("4_weva6")
+scenes/4/scene = ExtResource("3_qtiw0")
+scenes/5/scene = ExtResource("6_l1rl0")
+scenes/6/scene = ExtResource("7_0urqk")
+
+[sub_resource type="TileSet" id="TileSet_l7fh6"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 8
+physics_layer_0/collision_mask = 8
+sources/0 = SubResource("TileSetScenesCollectionSource_d4aia")
+
+[node name="MiniGameCucumbersSorter" type="Node2D" unique_id=1360922615]
+script = ExtResource("1_l1rl0")
+spawn_pos_shift_x_from = -3.0
+spawn_pos_shift_x_to = 3.0
+spawn_pos_shift_y_from = -3.0
+spawn_pos_shift_y_to = 3.0
+spawn_timer_from = 2.5
+spawn_timer_to = 4.0
+metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=109868174]
+offset_right = 290.0
+offset_bottom = 160.0
+
+[node name="Boxes" parent="." unique_id=1845691705 instance=ExtResource("2_0urqk")]
+position = Vector2(180, 136)
+
+[node name="Belt" type="TileMapLayer" parent="." unique_id=255488790]
+position = Vector2(1, 0)
+tile_map_data = PackedByteArray("AAABAAAAAAAAAAAAAgACAAAAAAAAAAAAAgADAAAAAAAAAAAAAgAEAAAAAAAAAAAAAgAFAAAAAAAAAAAAAgAGAAAAAAAAAAAAAgAHAAAAAAAAAAAAAgAHAAEAAAAAAAAAAQAGAAEAAAAAAAAAAQAFAAEAAAAAAAAAAQAEAAEAAAAAAAAAAQADAAEAAAAAAAAAAQACAAEAAAAAAAAAAQABAAEAAAAAAAAAAQAAAAEAAAAAAAAABAAAAAIAAAAAAAAAAwABAAIAAAAAAAAAAgACAAIAAAAAAAAAAgADAAIAAAAAAAAAAgAIAAAAAAAAAAAAAgAIAAEAAAAAAAAABAAEAAIAAAAAAAAAAgAFAAIAAAAAAAAAAgAGAAIAAAAAAAAAAgAIAAIAAAAAAAAAAwADAAMAAAAAAAAAAQAJAAAAAAAAAAAAAgAAAAMAAAAAAAAABAABAAMAAAAAAAAAAQACAAMAAAAAAAAAAQAEAAMAAAAAAAAAAQAFAAMAAAAAAAAAAQAGAAMAAAAAAAAAAQAHAAMAAAAAAAAABAAAAAAAAAAAAAAAAwAHAAIAAAAAAAAAAgA=")
+tile_set = SubResource("TileSet_l7fh6")
+
+[node name="Cucumbers" type="Node2D" parent="." unique_id=1550796505]
+
+[node name="Cucumber" parent="Cucumbers" unique_id=1407397673 instance=ExtResource("2_l1rl0")]
+position = Vector2(110, 45)
+
+[node name="SpawnPoint" type="Node2D" parent="." unique_id=987411631]
+position = Vector2(305, 16)
+
+[node name="SpawnTimer" type="Timer" parent="SpawnPoint" unique_id=764349454]
+wait_time = 3.0
+autostart = true
+
+[connection signal="box_income_long" from="Boxes" to="." method="_on_boxes_box_income_long"]
+[connection signal="box_income_short" from="Boxes" to="." method="_on_boxes_box_income_short"]
+[connection signal="timeout" from="SpawnPoint/SpawnTimer" to="." method="_on_spawn_timer_timeout"]

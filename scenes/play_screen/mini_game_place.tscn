@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dp0o1pgijex0t"]
+
+[node name="MiniGamePlace" type="PanelContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(290, 160)
+offset_right = 290.0
+offset_bottom = 160.0

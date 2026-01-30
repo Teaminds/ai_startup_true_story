@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://vipjwlrmjy5s"]
+
+[ext_resource type="Script" uid="uid://dvwaxc68i7pp3" path="res://scenes/mini_game_flower/mini_game_flower.gd" id="1_rdoi4"]
+[ext_resource type="PackedScene" uid="uid://bdi1ojie6olfo" path="res://scenes/mini_game_flower/flower.tscn" id="2_rdoi4"]
+
+[node name="MiniGameFlower" type="Node2D" unique_id=55064276]
+script = ExtResource("1_rdoi4")
+metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1473948906]
+offset_right = 290.0
+offset_bottom = 160.0
+color = Color(0, 1, 1, 1)
+
+[node name="Flower" parent="." unique_id=1350883023 instance=ExtResource("2_rdoi4")]
+position = Vector2(141, 73)

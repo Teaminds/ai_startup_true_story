@@ -1,0 +1,72 @@
+[gd_scene load_steps=9 format=3 uid="uid://d3ansak87a0y1"]
+
+[ext_resource type="Script" uid="uid://bpefc8h42rlrt" path="res://scenes/mini_game_surveillance/mini_game_surveillance.gd" id="1_vgpa0"]
+[ext_resource type="PackedScene" uid="uid://cloyxmkw1nl6c" path="res://scenes/mini_game_surveillance/view_cone.tscn" id="2_pd0h2"]
+[ext_resource type="PackedScene" uid="uid://d1s2ufft821kk" path="res://scenes/mini_game_surveillance/target.tscn" id="2_vgpa0"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gfsj2"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vgpa0"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pd0h2"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_nboms"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_pd0h2"]
+font_color = Color(1, 0, 0, 1)
+
+[node name="MiniGameSurveillance" type="Node2D"]
+script = ExtResource("1_vgpa0")
+metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 290.0
+offset_bottom = 160.0
+color = Color(0, 1, 1, 1)
+
+[node name="ViewCone" parent="." instance=ExtResource("2_pd0h2")]
+position = Vector2(145, 160)
+
+[node name="Target" parent="." instance=ExtResource("2_vgpa0")]
+position = Vector2(144, 72)
+
+[node name="Borders" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="Roof" type="CollisionShape2D" parent="Borders"]
+position = Vector2(145, 0)
+shape = SubResource("WorldBoundaryShape2D_gfsj2")
+
+[node name="Land" type="CollisionShape2D" parent="Borders"]
+position = Vector2(145, 160)
+shape = SubResource("WorldBoundaryShape2D_vgpa0")
+
+[node name="Left" type="CollisionShape2D" parent="Borders"]
+position = Vector2(0, 80)
+shape = SubResource("WorldBoundaryShape2D_pd0h2")
+
+[node name="Right" type="CollisionShape2D" parent="Borders"]
+position = Vector2(290, 80)
+shape = SubResource("WorldBoundaryShape2D_nboms")
+
+[node name="WarningTimer" type="Node2D" parent="."]
+
+[node name="Timer" type="Timer" parent="WarningTimer"]
+wait_time = 3.0
+
+[node name="Label" type="Label" parent="WarningTimer"]
+offset_left = 243.0
+offset_top = 4.0
+offset_right = 283.0
+offset_bottom = 27.0
+text = "123"
+label_settings = SubResource("LabelSettings_pd0h2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="area_entered" from="Target" to="." method="_on_target_area_entered"]
+[connection signal="area_exited" from="Target" to="." method="_on_target_area_exited"]
+[connection signal="timeout" from="WarningTimer/Timer" to="." method="_on_warning_timer_timer_timeout"]

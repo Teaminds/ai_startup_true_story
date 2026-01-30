@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dtanfk8ym13ys"]
+
+[ext_resource type="Script" uid="uid://cf1gqj2lks6ul" path="res://scenes/mini_game_cucumbers_sorter/belt_elem.gd" id="1_47lnn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_srs5w"]
+size = Vector2(32, 32)
+
+[sub_resource type="LabelSettings" id="LabelSettings_47lnn"]
+line_spacing = 0.0
+font_size = 12
+
+[node name="BeltElemRDl" type="Node2D" unique_id=356839949]
+script = ExtResource("1_47lnn")
+direction = Vector2(-1, 1)
+speed = 40.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1312018718]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1919066473]
+shape = SubResource("RectangleShape2D_srs5w")
+
+[node name="Label" type="Label" parent="." unique_id=1846647369]
+custom_minimum_size = Vector2(32, 32)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "⬋"
+label_settings = SubResource("LabelSettings_47lnn")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

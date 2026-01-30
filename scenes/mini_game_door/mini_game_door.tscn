@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://ch4ll2dqjwmw2"]
+
+[ext_resource type="Script" uid="uid://bvnybixflilpm" path="res://scenes/mini_game_door/mini_game_door.gd" id="1_caosf"]
+[ext_resource type="PackedScene" uid="uid://bcfkya7imkd3r" path="res://scenes/mini_game_door/door.tscn" id="2_rpn3u"]
+[ext_resource type="PackedScene" uid="uid://cw1ms75w3yitt" path="res://scenes/mini_game_door/guest.tscn" id="2_s42ob"]
+
+[node name="MiniGameDoor" type="Node2D" unique_id=773011437]
+script = ExtResource("1_caosf")
+metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1109605330]
+offset_right = 290.0
+offset_bottom = 160.0
+color = Color(0, 1, 1, 1)
+
+[node name="Door" parent="." unique_id=1920695754 instance=ExtResource("2_rpn3u")]
+position = Vector2(112, 91)
+
+[node name="Guest" parent="." unique_id=1706454110 instance=ExtResource("2_s42ob")]
+position = Vector2(17, 34)
+
+[node name="WarningTimer" type="Node2D" parent="." unique_id=1596263093]
+
+[node name="Timer" type="Timer" parent="WarningTimer" unique_id=1073558107]
+wait_time = 3.0
+
+[node name="Label" type="Label" parent="WarningTimer" unique_id=1110010394]
+offset_left = 243.0
+offset_top = 4.0
+offset_right = 283.0
+offset_bottom = 27.0
+text = "123"
+horizontal_alignment = 1
+vertical_alignment = 1

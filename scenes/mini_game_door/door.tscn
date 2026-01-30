@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://bcfkya7imkd3r"]
+
+[ext_resource type="Script" uid="uid://0682hs0u8jc" path="res://scenes/mini_game_door/door.gd" id="1_p0rcr"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_p0rcr"]
+size = Vector2(30, 100)
+
+[node name="Door" type="Node2D"]
+script = ExtResource("1_p0rcr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("PlaceholderTexture2D_p0rcr")

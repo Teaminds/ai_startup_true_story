@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dk7xhes1ea48v"]
+
+[ext_resource type="PackedScene" uid="uid://cxdej6s37rd0u" path="res://scenes/mini_game_drone/drone.tscn" id="1_6ia0n"]
+[ext_resource type="Script" uid="uid://cjcd8jfm0gv63" path="res://scenes/mini_game_drone/mini_game_drone.gd" id="1_rk0u8"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_wujn5"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_i25e7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p0k2v"]
+size = Vector2(3, 160)
+
+[node name="DroneMiniGame" type="Node2D" unique_id=1280861484]
+script = ExtResource("1_rk0u8")
+metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1949266403]
+offset_right = 290.0
+offset_bottom = 160.0
+
+[node name="Drone" parent="." unique_id=911168484 instance=ExtResource("1_6ia0n")]
+position = Vector2(33, 28)
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=530656435]
+
+[node name="Roof" type="CollisionShape2D" parent="Borders" unique_id=62140474]
+position = Vector2(145, 0)
+shape = SubResource("WorldBoundaryShape2D_wujn5")
+
+[node name="Land" type="CollisionShape2D" parent="Borders" unique_id=1732585160]
+position = Vector2(145, 160)
+shape = SubResource("WorldBoundaryShape2D_i25e7")
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=332275402]
+
+[node name="DisappearingPlace" type="Area2D" parent="." unique_id=1352414884]
+
+[node name="Left" type="CollisionShape2D" parent="DisappearingPlace" unique_id=2140871539]
+position = Vector2(-24.5, 80)
+shape = SubResource("RectangleShape2D_p0k2v")
+
+[node name="FreeTimer" type="Timer" parent="DisappearingPlace" unique_id=1073604182]
+wait_time = 3.0
+
+[connection signal="area_entered" from="DisappearingPlace" to="." method="_on_disappearing_place_area_entered"]

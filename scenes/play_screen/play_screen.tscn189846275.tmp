@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://gc1eexl3xgkt"]
+
+[ext_resource type="PackedScene" uid="uid://dk7xhes1ea48v" path="res://scenes/mini_game_drone/mini_game_drone.tscn" id="1_nw0hq"]
+[ext_resource type="PackedScene" uid="uid://dp0o1pgijex0t" path="res://scenes/play_screen/mini_game_place.tscn" id="1_w0o37"]
+
+[node name="PlayScreen" type="Node2D"]
+
+[node name="GridContainer" type="GridContainer" parent="."]
+custom_minimum_size = Vector2(960, 540)
+columns = 3
+
+[node name="MiniGamePlace" parent="GridContainer" instance=ExtResource("1_w0o37")]
+layout_mode = 2
+
+[node name="DroneMiniGame" parent="GridContainer/MiniGamePlace" instance=ExtResource("1_nw0hq")]
+
+[node name="MiniGamePlace2" parent="GridContainer" instance=ExtResource("1_w0o37")]
+layout_mode = 2

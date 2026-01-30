@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://b0byh0vrxcvbt"]
+
+[ext_resource type="Script" uid="uid://dukjb073h0apo" path="res://scenes/mini_game_cucumbers_sorter/boxes.gd" id="1_iyoxj"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_l1rl0"]
+size = Vector2(20, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0urqk"]
+size = Vector2(40, 17)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d4aia"]
+size = Vector2(40, 17)
+
+[node name="Boxes" type="Node2D" unique_id=1845691705]
+script = ExtResource("1_iyoxj")
+
+[node name="BoxShort" type="Node2D" parent="." unique_id=1757693020]
+
+[node name="ColorRect" type="ColorRect" parent="BoxShort" unique_id=759550556]
+offset_right = 40.0
+offset_bottom = 19.0
+color = Color(0, 1, 0, 1)
+
+[node name="ShortSprite2D" type="Sprite2D" parent="BoxShort" unique_id=449655134]
+position = Vector2(19, 10)
+scale = Vector2(0.29999998, 1)
+texture = SubResource("PlaceholderTexture2D_l1rl0")
+
+[node name="Area2D" type="Area2D" parent="BoxShort" unique_id=1652880530]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoxShort/Area2D" unique_id=2042516900]
+position = Vector2(20, 10.5)
+shape = SubResource("RectangleShape2D_0urqk")
+
+[node name="BoxLong" type="Node2D" parent="." unique_id=2060726441]
+position = Vector2(40, 0)
+
+[node name="ColorRect" type="ColorRect" parent="BoxLong" unique_id=911635001]
+offset_right = 40.0
+offset_bottom = 19.0
+color = Color(1, 0, 0, 1)
+
+[node name="LongSprite2D" type="Sprite2D" parent="BoxLong" unique_id=8520500]
+position = Vector2(21, 10)
+texture = SubResource("PlaceholderTexture2D_l1rl0")
+
+[node name="Area2D" type="Area2D" parent="BoxLong" unique_id=951350380]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoxLong/Area2D" unique_id=382595470]
+position = Vector2(20, 10.5)
+shape = SubResource("RectangleShape2D_d4aia")
+
+[connection signal="area_entered" from="BoxShort/Area2D" to="." method="_on_short_area_entered"]
+[connection signal="area_entered" from="BoxLong/Area2D" to="." method="_on_long_area_entered"]
