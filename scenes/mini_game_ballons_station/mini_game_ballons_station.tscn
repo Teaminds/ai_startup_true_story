@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cfra0sw7dajud"]
+
+[ext_resource type="Script" uid="uid://dsak7uxjnrbah" path="res://scenes/mini_game_ballons_station/mini_game_ballons_station.gd" id="1_0hai2"]
+[ext_resource type="PackedScene" uid="uid://82g4622bmqtj" path="res://scenes/mini_game_ballons_station/pump.tscn" id="2_8htqm"]
+[ext_resource type="PackedScene" uid="uid://cc6tghx85c13b" path="res://scenes/mini_game_ballons_station/baloon.tscn" id="3_poycq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_poycq"]
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_53toe"]
+bg_color = Color(0, 1, 0, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="MiniGameBallonsStation" type="Node2D" unique_id=2043967256]
+script = ExtResource("1_0hai2")
+metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=481379410]
+offset_right = 290.0
+offset_bottom = 160.0
+color = Color(0, 1, 1, 1)
+
+[node name="Pump" parent="." unique_id=1793793532 instance=ExtResource("2_8htqm")]
+position = Vector2(265, 8)
+pump_modificator = 7.0
+
+[node name="Baloon" parent="." unique_id=1458650995 instance=ExtResource("3_poycq")]
+position = Vector2(139, 154)
+min_width = 10.0
+max_width = 140.0
+min_height = 80.0
+max_height = 100.0
+value_per_square = 0.3
+burst_treshold = 0.1
+success_treshold = 0.1
+timer_value = 7.0
+stylebox_fail = SubResource("StyleBoxFlat_poycq")
+stylebox_success = SubResource("StyleBoxFlat_53toe")
+
+[connection signal="pump" from="Pump" to="." method="_on_pump_pump"]
+[connection signal="burst" from="Baloon" to="." method="_on_baloon_burst"]
+[connection signal="refused" from="Baloon" to="." method="_on_baloon_refused"]

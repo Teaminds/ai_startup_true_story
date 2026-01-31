@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://82g4622bmqtj"]
+
+[ext_resource type="Script" uid="uid://1fkgkt6g3spi" path="res://scenes/mini_game_ballons_station/pump.gd" id="1_w63h2"]
+
+[node name="Pump" type="Node2D" unique_id=1793793532]
+script = ExtResource("1_w63h2")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=880715494]
+offset_right = 15.0
+offset_bottom = 145.0
+value = 30.0
+fill_mode = 3
+show_percentage = false

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cc6tghx85c13b"]
+
+[ext_resource type="Script" uid="uid://cyywhm21sdm6r" path="res://scenes/mini_game_ballons_station/baloon.gd" id="1_5ch3r"]
+
+[node name="Baloon" type="Node2D" unique_id=1458650995]
+script = ExtResource("1_5ch3r")
+
+[node name="Timer" type="Timer" parent="." unique_id=1474299848]
+wait_time = 5.0
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=605513681]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -140.0
+offset_right = 100.0
+grow_horizontal = 2
+grow_vertical = 0
+value = 54.0
+fill_mode = 3
+show_percentage = false
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
