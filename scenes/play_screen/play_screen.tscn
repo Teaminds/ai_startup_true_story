@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://vipjwlrmjy5s" path="res://scenes/mini_game_flower/mini_game_flower.tscn" id="3_imsk3"]
 [ext_resource type="PackedScene" uid="uid://d3ansak87a0y1" path="res://scenes/mini_game_surveillance/mini_game_surveillance.tscn" id="4_whnem"]
 [ext_resource type="PackedScene" uid="uid://cw1wgnxvyqbrj" path="res://scenes/mini_game_cucumbers_sorter/mini_game_cucumbers_sorter.tscn" id="5_61m1y"]
+[ext_resource type="PackedScene" uid="uid://cy8g3ekvi2cxr" path="res://scenes/mini_game_tass/mini_game_tass.tscn" id="6_2qjxh"]
 
 [node name="PlayScreen" type="Node2D" unique_id=37053710]
 
@@ -32,3 +33,8 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="MiniGameCucumbersSorter" parent="GridContainer/MiniGamePlace4" unique_id=1360922615 instance=ExtResource("5_61m1y")]
+
+[node name="MiniGamePlace5" parent="GridContainer" unique_id=1690821311 instance=ExtResource("1_w0o37")]
+layout_mode = 2
+
+[node name="MiniGameTass" parent="GridContainer/MiniGamePlace5" unique_id=792578589 instance=ExtResource("6_2qjxh")]

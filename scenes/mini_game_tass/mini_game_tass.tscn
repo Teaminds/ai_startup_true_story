@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cy8g3ekvi2cxr"]
+
+[ext_resource type="Script" uid="uid://du17sijwvuf4q" path="res://scenes/mini_game_tass/mini_game_tass.gd" id="1_565ff"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_565ff"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_31hfk"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 1, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w0yf5"]
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jrpb8"]
+bg_color = Color(0, 0, 18.892157, 1)
+
+[node name="MiniGameTass" type="Node2D" unique_id=792578589]
+script = ExtResource("1_565ff")
+fall_speed = 20.0
+recover_delay = 2.0
+metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=851185113]
+offset_right = 290.0
+offset_bottom = 160.0
+color = Color(0, 1, 1, 1)
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=895487253]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 282.0
+offset_bottom = 17.0
+theme_override_styles/background = SubResource("StyleBoxFlat_565ff")
+theme_override_styles/fill = SubResource("StyleBoxFlat_31hfk")
+value = 33.0
+show_percentage = false
+
+[node name="IdleProgressBar" type="ProgressBar" parent="." unique_id=605702489]
+offset_left = 12.0
+offset_top = 17.0
+offset_right = 282.0
+offset_bottom = 20.0
+theme_override_styles/background = SubResource("StyleBoxFlat_w0yf5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_jrpb8")
+max_value = 3.0
+value = 1.0
+show_percentage = false
+
+[node name="IdleTimer" type="Timer" parent="." unique_id=514590844]
+autostart = true
+
+[connection signal="timeout" from="IdleTimer" to="." method="_on_idle_timer_timeout"]
