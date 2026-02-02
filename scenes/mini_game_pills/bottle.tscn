@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cqfqcvsc52cug"]
+
+[ext_resource type="Script" uid="uid://cke1deyfemd24" path="res://scenes/mini_game_pills/bottle.gd" id="1_dt73o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_urugk"]
+size = Vector2(4, 85)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dt73o"]
+size = Vector2(62, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_my10i"]
+size = Vector2(57, 85)
+
+[node name="Bottle" type="Node2D" unique_id=1692977663]
+script = ExtResource("1_dt73o")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1051147294]
+offset_right = 57.0
+offset_bottom = 85.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=919049061]
+collision_layer = 16
+collision_mask = 16
+
+[node name="Left" type="CollisionShape2D" parent="StaticBody2D" unique_id=1408789138]
+position = Vector2(-1, 42.5)
+shape = SubResource("RectangleShape2D_urugk")
+
+[node name="Right" type="CollisionShape2D" parent="StaticBody2D" unique_id=475504381]
+position = Vector2(57.5, 42.5)
+shape = SubResource("RectangleShape2D_urugk")
+
+[node name="Bottom" type="CollisionShape2D" parent="StaticBody2D" unique_id=180915915]
+position = Vector2(28, 86)
+shape = SubResource("RectangleShape2D_dt73o")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1937950699]
+collision_layer = 16
+collision_mask = 16
+metadata/bottle = true
+metadata/complete = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=471916451]
+position = Vector2(28.5, 42.5)
+shape = SubResource("RectangleShape2D_my10i")
+
+[node name="Label" type="Label" parent="." unique_id=780517564]
+offset_left = 15.0
+offset_top = 20.0
+offset_right = 57.0
+offset_bottom = 85.0
+text = "9"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

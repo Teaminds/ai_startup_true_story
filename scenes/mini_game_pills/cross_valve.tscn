@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dr3f26t7exkc3"]
+
+[ext_resource type="Script" uid="uid://hjywsdjxdgmp" path="res://scenes/mini_game_pills/cross_valve.gd" id="1_r14m8"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_r14m8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eiyf3"]
+size = Vector2(70, 4)
+
+[node name="CrossValve" type="AnimatableBody2D" unique_id=211346401]
+collision_layer = 16
+collision_mask = 16
+physics_material_override = SubResource("PhysicsMaterial_r14m8")
+script = ExtResource("1_r14m8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=5299564]
+shape = SubResource("RectangleShape2D_eiyf3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1716037583]
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_eiyf3")

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c5ipixbb36rlp"]
+
+[ext_resource type="Script" uid="uid://csl1hf8tj7r7a" path="res://scenes/mini_game_pills/pill.gd" id="1_svdmm"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_eiyf3"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_eiyf3"]
+size = Vector2(9, 9)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aeeqg"]
+radius = 4.5
+
+[node name="Pill" type="RigidBody2D" unique_id=1298979848]
+collision_layer = 16
+collision_mask = 16
+mass = 10.0
+physics_material_override = SubResource("PhysicsMaterial_eiyf3")
+script = ExtResource("1_svdmm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=848919461]
+texture = SubResource("PlaceholderTexture2D_eiyf3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=56471952]
+shape = SubResource("CircleShape2D_aeeqg")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=404658307]
+collision_layer = 16
+collision_mask = 16
+metadata/pill = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1351639704]
+shape = SubResource("CircleShape2D_aeeqg")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

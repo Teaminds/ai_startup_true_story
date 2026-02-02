@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://cc1focpclspt0"]
+
+[ext_resource type="Script" uid="uid://bbloq4ry6pcbe" path="res://scenes/mini_game_pills/mini_game_pills.gd" id="1_ajgao"]
+[ext_resource type="PackedScene" uid="uid://dr3f26t7exkc3" path="res://scenes/mini_game_pills/cross_valve.tscn" id="2_m0cgl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aeeqg"]
+size = Vector2(2, 83)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ajgao"]
+size = Vector2(47, 37.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m0cgl"]
+size = Vector2(20, 94)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wufgo"]
+size = Vector2(6, 85)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nr6xi"]
+size = Vector2(4, 95)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a8xy4"]
+size = Vector2(20, 251)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uorov"]
+size = Vector2(533, 31.5)
+
+[node name="MiniGamePills" type="Node2D" unique_id=1368090619]
+script = ExtResource("1_ajgao")
+metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=693580630]
+offset_right = 290.0
+offset_bottom = 160.0
+color = Color(0, 1, 1, 1)
+
+[node name="CrossValve" parent="." unique_id=211346401 instance=ExtResource("2_m0cgl")]
+position = Vector2(213, 35)
+angular_speed = 2.0
+
+[node name="PillsDispenser" type="Node2D" parent="." unique_id=122739722]
+position = Vector2(190, -15)
+
+[node name="Bottles" type="Node2D" parent="." unique_id=567850474]
+position = Vector2(-64, 75)
+
+[node name="PillsInTube" type="Node2D" parent="." unique_id=1892022255]
+position = Vector2(183, -9)
+
+[node name="Wall" type="StaticBody2D" parent="." unique_id=1574292635]
+collision_layer = 16
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall" unique_id=595142881]
+position = Vector2(173, 30.5)
+shape = SubResource("RectangleShape2D_aeeqg")
+
+[node name="AwaitPills" type="Area2D" parent="." unique_id=696063565]
+collision_layer = 16
+collision_mask = 16
+metadata/pills = []
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AwaitPills" unique_id=1907779909]
+position = Vector2(192, 18.75)
+shape = SubResource("RectangleShape2D_ajgao")
+
+[node name="BottlesDispenser" type="Node2D" parent="." unique_id=1657589848]
+
+[node name="BottleCheckpoint" type="Area2D" parent="." unique_id=825099995]
+position = Vector2(278, 113)
+collision_layer = 16
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottleCheckpoint" unique_id=1023201757]
+shape = SubResource("RectangleShape2D_m0cgl")
+
+[node name="ValveRotatePoint" type="Area2D" parent="." unique_id=1640924391]
+position = Vector2(218, 85)
+collision_layer = 16
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ValveRotatePoint" unique_id=1212627745]
+position = Vector2(0, 32.5)
+shape = SubResource("RectangleShape2D_wufgo")
+
+[node name="BottleSpawnCheckpoint" type="Area2D" parent="." unique_id=674490732]
+position = Vector2(117, 115)
+collision_layer = 16
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottleSpawnCheckpoint" unique_id=1042926131]
+shape = SubResource("RectangleShape2D_nr6xi")
+
+[node name="KillZone" type="Area2D" parent="." unique_id=1568665754]
+collision_layer = 16
+collision_mask = 16
+metadata/kill_zone = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=1124077192]
+position = Vector2(-114, 117.5)
+shape = SubResource("RectangleShape2D_a8xy4")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="KillZone" unique_id=1153290617]
+position = Vector2(411, 116)
+shape = SubResource("RectangleShape2D_a8xy4")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="KillZone" unique_id=936250127]
+position = Vector2(145.5, 231.75)
+shape = SubResource("RectangleShape2D_uorov")
+
+[connection signal="area_entered" from="AwaitPills" to="." method="_on_await_pills_area_entered"]
+[connection signal="area_exited" from="AwaitPills" to="." method="_on_await_pills_area_exited"]
+[connection signal="area_entered" from="BottleCheckpoint" to="." method="_on_bottle_checkpoint_area_entered"]
+[connection signal="area_entered" from="ValveRotatePoint" to="." method="_on_valve_rotate_point_area_entered"]
+[connection signal="area_entered" from="BottleSpawnCheckpoint" to="." method="_on_bottle_spawn_checkpoint_area_entered"]
