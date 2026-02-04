@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://gmq3kss2ywn7"]
+
+[ext_resource type="Script" uid="uid://di65hppfacjp4" path="res://scenes/play_screen/time_stat.gd" id="1_4cqqt"]
+
+[node name="TimeStat" type="HBoxContainer" unique_id=2066361508]
+size_flags_horizontal = 3
+script = ExtResource("1_4cqqt")
+
+[node name="CurrentRun" type="Label" parent="." unique_id=345925346]
+layout_mode = 2
+text = "0:0.001"
+horizontal_alignment = 1
+
+[node name="Delimeter" type="Label" parent="." unique_id=2012505720]
+layout_mode = 2
+text = " / "
+
+[node name="BestRun" type="Label" parent="." unique_id=1352296661]
+layout_mode = 2
+text = "9:59.999"

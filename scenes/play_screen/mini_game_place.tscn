@@ -1,7 +1,83 @@
 [gd_scene format=3 uid="uid://dp0o1pgijex0t"]
 
-[node name="MiniGamePlace" type="PanelContainer"]
+[ext_resource type="Script" uid="uid://cm46elqeb0bv0" path="res://scenes/play_screen/mini_game_place.gd" id="1_hyhw5"]
+
+[sub_resource type="Animation" id="Animation_g501i"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["3"]
+}
+
+[sub_resource type="Animation" id="Animation_hyhw5"]
+resource_name = "Start"
+length = 3.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2.0333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": ["3", "2", "1"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e8vg8"]
+_data = {
+&"RESET": SubResource("Animation_g501i"),
+&"Start": SubResource("Animation_hyhw5")
+}
+
+[node name="MiniGamePlace" type="PanelContainer" unique_id=76897616]
 clip_contents = true
 custom_minimum_size = Vector2(290, 160)
 offset_right = 290.0
 offset_bottom = 160.0
+script = ExtResource("1_hyhw5")
+
+[node name="Awaiting" type="ColorRect" parent="." unique_id=1972287674]
+z_index = 10
+y_sort_enabled = true
+layout_mode = 2
+color = Color(1, 1, 0, 1)
+
+[node name="AwaitingTimer" type="Timer" parent="Awaiting" unique_id=1438922651]
+one_shot = true
+autostart = true
+
+[node name="Starting" type="ColorRect" parent="." unique_id=1251833760]
+z_index = 9
+layout_mode = 2
+color = Color(0, 0, 0, 0.45882353)
+
+[node name="Label" type="Label" parent="Starting" unique_id=1372589303]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Starting/Label" unique_id=292465549]
+libraries/ = SubResource("AnimationLibrary_e8vg8")
+
+[node name="StartingTimer" type="Timer" parent="Starting" unique_id=820617984]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="Awaiting/AwaitingTimer" to="." method="_on_awaiting_timer_timeout"]
+[connection signal="timeout" from="Starting/StartingTimer" to="." method="_on_starting_timer_timeout"]

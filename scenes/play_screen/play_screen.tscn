@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://gc1eexl3xgkt"]
 
 [ext_resource type="PackedScene" uid="uid://dk7xhes1ea48v" path="res://scenes/mini_game_drone/mini_game_drone.tscn" id="1_nw0hq"]
+[ext_resource type="PackedScene" uid="uid://gmq3kss2ywn7" path="res://scenes/play_screen/time_stat.tscn" id="1_o4m8k"]
 [ext_resource type="PackedScene" uid="uid://dp0o1pgijex0t" path="res://scenes/play_screen/mini_game_place.tscn" id="1_w0o37"]
 [ext_resource type="PackedScene" uid="uid://vipjwlrmjy5s" path="res://scenes/mini_game_flower/mini_game_flower.tscn" id="3_imsk3"]
 [ext_resource type="PackedScene" uid="uid://d3ansak87a0y1" path="res://scenes/mini_game_surveillance/mini_game_surveillance.tscn" id="4_whnem"]
@@ -11,42 +12,70 @@
 
 [node name="PlayScreen" type="Node2D" unique_id=37053710]
 
-[node name="GridContainer" type="GridContainer" parent="." unique_id=1933314386]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1582397406]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ControlPanel" type="HBoxContainer" parent="VBoxContainer" unique_id=237160464]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TimeStat" parent="VBoxContainer/ControlPanel" unique_id=2066361508 instance=ExtResource("1_o4m8k")]
+layout_mode = 2
+
+[node name="Controls" type="HBoxContainer" parent="VBoxContainer/ControlPanel" unique_id=357191163]
+layout_mode = 2
+alignment = 2
+
+[node name="FullScreen" type="Button" parent="VBoxContainer/ControlPanel/Controls" unique_id=385806273]
+layout_mode = 2
+text = "F"
+
+[node name="Mute" type="Button" parent="VBoxContainer/ControlPanel/Controls" unique_id=1487940603]
+layout_mode = 2
+text = "M"
+
+[node name="ItchIo" type="Button" parent="VBoxContainer/ControlPanel/Controls" unique_id=120042302]
+layout_mode = 2
+text = "I"
+
+[node name="MiniGames" type="GridContainer" parent="VBoxContainer" unique_id=1933314386]
 clip_contents = true
 custom_minimum_size = Vector2(960, 540)
+layout_mode = 2
 columns = 3
 
-[node name="MiniGamePlace" parent="GridContainer" unique_id=1417806633 instance=ExtResource("1_w0o37")]
+[node name="MiniGamePlace" parent="VBoxContainer/MiniGames" unique_id=1417806633 instance=ExtResource("1_w0o37")]
 layout_mode = 2
 
-[node name="DroneMiniGame" parent="GridContainer/MiniGamePlace" unique_id=747585066 instance=ExtResource("1_nw0hq")]
+[node name="DroneMiniGame" parent="VBoxContainer/MiniGames/MiniGamePlace" unique_id=747585066 instance=ExtResource("1_nw0hq")]
 
-[node name="MiniGamePlace2" parent="GridContainer" unique_id=1889726648 instance=ExtResource("1_w0o37")]
+[node name="MiniGamePlace2" parent="VBoxContainer/MiniGames" unique_id=1889726648 instance=ExtResource("1_w0o37")]
 layout_mode = 2
 
-[node name="MiniGameFlower" parent="GridContainer/MiniGamePlace2" unique_id=1588891750 instance=ExtResource("3_imsk3")]
+[node name="MiniGameFlower" parent="VBoxContainer/MiniGames/MiniGamePlace2" unique_id=1588891750 instance=ExtResource("3_imsk3")]
 
-[node name="MiniGamePlace3" parent="GridContainer" unique_id=635974103 instance=ExtResource("1_w0o37")]
+[node name="MiniGamePlace3" parent="VBoxContainer/MiniGames" unique_id=635974103 instance=ExtResource("1_w0o37")]
 layout_mode = 2
 
-[node name="MiniGameSurveillance" parent="GridContainer/MiniGamePlace3" unique_id=713218003 instance=ExtResource("4_whnem")]
+[node name="MiniGameSurveillance" parent="VBoxContainer/MiniGames/MiniGamePlace3" unique_id=713218003 instance=ExtResource("4_whnem")]
 
-[node name="MiniGamePlace4" parent="GridContainer" unique_id=437056038 instance=ExtResource("1_w0o37")]
+[node name="MiniGamePlace4" parent="VBoxContainer/MiniGames" unique_id=437056038 instance=ExtResource("1_w0o37")]
 layout_mode = 2
 
-[node name="MiniGameCucumbersSorter" parent="GridContainer/MiniGamePlace4" unique_id=1360922615 instance=ExtResource("5_61m1y")]
+[node name="MiniGameCucumbersSorter" parent="VBoxContainer/MiniGames/MiniGamePlace4" unique_id=1360922615 instance=ExtResource("5_61m1y")]
 
-[node name="MiniGamePlace5" parent="GridContainer" unique_id=1690821311 instance=ExtResource("1_w0o37")]
+[node name="MiniGamePlace5" parent="VBoxContainer/MiniGames" unique_id=1690821311 instance=ExtResource("1_w0o37")]
 layout_mode = 2
 
-[node name="MiniGameTass" parent="GridContainer/MiniGamePlace5" unique_id=792578589 instance=ExtResource("6_2qjxh")]
+[node name="MiniGameTass" parent="VBoxContainer/MiniGames/MiniGamePlace5" unique_id=792578589 instance=ExtResource("6_2qjxh")]
 
-[node name="MiniGamePlace6" parent="GridContainer" unique_id=1103359474 instance=ExtResource("1_w0o37")]
+[node name="MiniGamePlace6" parent="VBoxContainer/MiniGames" unique_id=1103359474 instance=ExtResource("1_w0o37")]
 layout_mode = 2
 
-[node name="MiniGameBallonsStation" parent="GridContainer/MiniGamePlace6" unique_id=2043967256 instance=ExtResource("7_egq7b")]
+[node name="MiniGameBallonsStation" parent="VBoxContainer/MiniGames/MiniGamePlace6" unique_id=2043967256 instance=ExtResource("7_egq7b")]
 
-[node name="MiniGamePlace7" parent="GridContainer" unique_id=899497575 instance=ExtResource("1_w0o37")]
+[node name="MiniGamePlace7" parent="VBoxContainer/MiniGames" unique_id=899497575 instance=ExtResource("1_w0o37")]
 layout_mode = 2
 
-[node name="MiniGamePills" parent="GridContainer/MiniGamePlace7" unique_id=1368090619 instance=ExtResource("8_l7gcj")]
+[node name="MiniGamePills" parent="VBoxContainer/MiniGames/MiniGamePlace7" unique_id=1368090619 instance=ExtResource("8_l7gcj")]

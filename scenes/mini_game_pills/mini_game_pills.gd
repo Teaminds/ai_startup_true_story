@@ -32,8 +32,8 @@ func add_pill() -> void:
 func add_bottle() -> void:
 	var new_bottle: Node2D = bottle_scene.instantiate()
 	new_bottle.position = bottles_dispenser_node.position
-	bottles_node.add_child(new_bottle)
-	new_bottle.setup()
+	bottles_node.call_deferred("add_child", new_bottle)
+	#bottles_node.add_child(new_bottle)
 
 
 func check_overload_await_pills() -> void:
@@ -63,7 +63,7 @@ func _on_bottle_checkpoint_area_entered(area: Area2D) -> void:
 			fail()
 
 
-func _on_bottle_spawn_checkpoint_area_entered(area: Area2D) -> void:
+func _on_bottle_spawn_checkpoint_area_entered(_area: Area2D) -> void:
 	add_bottle()
 
 

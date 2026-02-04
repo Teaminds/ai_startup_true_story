@@ -1,5 +1,7 @@
 extends MiniGame
 
+@export var turn_speed := 0.2
+
 var limit_x: Vector2 = Vector2(30, 260)
 var limit_y: Vector2 = Vector2(30, 130)
 var time_to_wait_min: float = 0
@@ -8,18 +10,24 @@ var target_speed: float = 30
 var tween: Tween
 var mouse_x_axis := 0.0
 
-
-func _ready() -> void:
-	start_stranding()
+@onready var view_cone = $ViewCone
 
 
 func _process(_delta: float) -> void:
-	$WarningTimer/Label.text = "%.2f" % $WarningTimer/Timer.time_left
+	if is_running():
+		$WarningTimer/Label.text = "%.2f" % $WarningTimer/Timer.time_left
 
 
 func _input(event):
-	if event is InputEventMouseMotion:
-		mouse_x_axis = clamp(event.relative.x / 50.0, -1.0, 1.0)
+	if is_running():
+		if event is InputEventMouseMotion:
+			mouse_x_axis = clamp(event.relative.x / 50.0, -1.0, 1.0)
+			view_cone.rotate(mouse_x_axis * turn_speed)
+			view_cone.rotation = clamp(
+				view_cone.rotation,
+				deg_to_rad(-70),
+				deg_to_rad(70),
+			)
 
 
 func get_random_point() -> Vector2:
@@ -68,3 +76,7 @@ func _on_target_area_entered(_area: Area2D) -> void:
 
 func _on_warning_timer_timer_timeout() -> void:
 	fail()
+
+
+func _on_mini_game_started(mini_game: MiniGame) -> void:
+	start_stranding()

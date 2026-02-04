@@ -36,7 +36,7 @@ func check() -> void:
 
 
 func add_pill(pill: Area2D) -> void:
-	if pill.get_meta("pill") and not pills_in_bottle.has(pill):
+	if pill.has_meta("pill") and pill.get_meta("pill") and not pills_in_bottle.has(pill):
 		pills_in_bottle.append(pill)
 
 
