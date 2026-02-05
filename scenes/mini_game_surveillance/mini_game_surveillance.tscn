@@ -19,6 +19,7 @@ normal = Vector2(-1, 0)
 font_color = Color(1, 0, 0, 1)
 
 [node name="MiniGameSurveillance" type="Node2D" unique_id=1381318367]
+process_mode = 4
 script = ExtResource("1_vgpa0")
 metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
 
@@ -67,7 +68,6 @@ label_settings = SubResource("LabelSettings_pd0h2")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[connection signal="mini_game_started" from="." to="." method="_on_mini_game_started"]
 [connection signal="area_entered" from="Target" to="." method="_on_target_area_entered"]
 [connection signal="area_exited" from="Target" to="." method="_on_target_area_exited"]
 [connection signal="timeout" from="WarningTimer/Timer" to="." method="_on_warning_timer_timer_timeout"]

@@ -4,6 +4,10 @@ extends MiniGame
 @onready var baloon: Node2D = $Baloon
 
 
+func game_specific_restart() -> void:
+	baloon.restart()
+
+
 func _on_pump_pump(value: float) -> void:
 	baloon.fill_up(value)
 

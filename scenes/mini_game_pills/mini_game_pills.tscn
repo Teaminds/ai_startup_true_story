@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bbloq4ry6pcbe" path="res://scenes/mini_game_pills/mini_game_pills.gd" id="1_ajgao"]
 [ext_resource type="PackedScene" uid="uid://dr3f26t7exkc3" path="res://scenes/mini_game_pills/cross_valve.tscn" id="2_m0cgl"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_aeeqg"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aeeqg"]
 size = Vector2(2, 83)
 
@@ -25,6 +27,7 @@ size = Vector2(20, 251)
 size = Vector2(533, 31.5)
 
 [node name="MiniGamePills" type="Node2D" unique_id=1368090619]
+process_mode = 3
 script = ExtResource("1_ajgao")
 metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
 
@@ -35,6 +38,9 @@ color = Color(0, 1, 1, 1)
 
 [node name="CrossValve" parent="." unique_id=211346401 instance=ExtResource("2_m0cgl")]
 position = Vector2(213, 35)
+disable_mode = 2
+physics_material_override = SubResource("PhysicsMaterial_aeeqg")
+sync_to_physics = false
 angular_speed = 2.0
 
 [node name="PillsDispenser" type="Node2D" parent="." unique_id=122739722]
@@ -44,9 +50,9 @@ position = Vector2(190, -15)
 position = Vector2(-64, 75)
 
 [node name="PillsInTube" type="Node2D" parent="." unique_id=1892022255]
-position = Vector2(183, -9)
 
 [node name="Wall" type="StaticBody2D" parent="." unique_id=1574292635]
+process_mode = 3
 collision_layer = 16
 collision_mask = 16
 

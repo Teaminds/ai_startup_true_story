@@ -13,24 +13,31 @@ var is_idle = true
 
 
 func _ready() -> void:
+	super._ready()
 	idle_timer.wait_time = recover_delay
 	idle_progress_bar.max_value = recover_delay
 
 
 func _process(delta: float) -> void:
-	if is_idle:
-		progress_bar.value += recover_speed * delta
-	else:
-		progress_bar.value -= fall_speed * delta
-		idle_progress_bar.value = idle_progress_bar.max_value - idle_timer.time_left
-	if progress_bar.value <= 0:
-		fail()
-	_recolor_progress_bar()
+	if can_process():
+		if is_idle:
+			progress_bar.value += recover_speed * delta
+		else:
+			progress_bar.value -= fall_speed * delta
+			idle_progress_bar.value = idle_progress_bar.max_value - idle_timer.time_left
+		if progress_bar.value <= 0:
+			fail()
+		_recolor_progress_bar()
 
 
 func _input(event):
-	if _is_user_activity(event):
-		_on_user_activity()
+	if can_process():
+		if _is_user_activity(event):
+			_on_user_activity()
+
+
+func game_specific_restart() -> void:
+	progress_bar.value = progress_bar.max_value
 
 
 func _recolor_progress_bar() -> void:
@@ -39,9 +46,10 @@ func _recolor_progress_bar() -> void:
 
 
 func _on_user_activity():
-	if is_idle:
-		is_idle = false
-	idle_timer.start()
+	if can_process():
+		if is_idle:
+			is_idle = false
+		idle_timer.start()
 
 
 func _is_user_activity(event: InputEvent) -> bool:

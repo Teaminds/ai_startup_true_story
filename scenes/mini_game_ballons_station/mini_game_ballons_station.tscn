@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dsak7uxjnrbah" path="res://scenes/mini_game_ballons_station/mini_game_ballons_station.gd" id="1_0hai2"]
 [ext_resource type="PackedScene" uid="uid://82g4622bmqtj" path="res://scenes/mini_game_ballons_station/pump.tscn" id="2_8htqm"]
 [ext_resource type="PackedScene" uid="uid://cc6tghx85c13b" path="res://scenes/mini_game_ballons_station/baloon.tscn" id="3_poycq"]
-[ext_resource type="PackedScene" uid="uid://dug1jtb8xjmkw" path="res://components/state.tscn" id="4_53toe"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_poycq"]
 bg_color = Color(1, 0, 0, 1)
@@ -45,9 +44,6 @@ timer_value = 7.0
 stylebox_fail = SubResource("StyleBoxFlat_poycq")
 stylebox_success = SubResource("StyleBoxFlat_53toe")
 
-[node name="State" parent="." unique_id=1381498818 instance=ExtResource("4_53toe")]
-
-[connection signal="mini_game_started" from="." to="." method="_on_mini_game_started"]
 [connection signal="pump" from="Pump" to="." method="_on_pump_pump"]
 [connection signal="burst" from="Baloon" to="." method="_on_baloon_burst"]
 [connection signal="refused" from="Baloon" to="." method="_on_baloon_refused"]

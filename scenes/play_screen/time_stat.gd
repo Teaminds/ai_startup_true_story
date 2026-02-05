@@ -54,5 +54,9 @@ func resume() -> void:
 	state = State.RUN
 
 
+func restart() -> void:
+	start()
+
+
 func setup(best_run_parameter: float) -> void:
 	best_run_seconds = best_run_parameter

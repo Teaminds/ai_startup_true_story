@@ -11,6 +11,7 @@ size = Vector2(9, 9)
 radius = 4.5
 
 [node name="Pill" type="RigidBody2D" unique_id=1298979848]
+disable_mode = 1
 collision_layer = 16
 collision_mask = 16
 mass = 10.0

@@ -1,13 +1,10 @@
-[gd_scene load_steps=3 format=3 uid="uid://d1s2ufft821kk"]
-
-[ext_resource type="Script" uid="uid://biywvw1n8tbar" path="res://scenes/mini_game_surveillance/target.gd" id="1_x5ahe"]
+[gd_scene format=3 uid="uid://d1s2ufft821kk"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gfsj2"]
 
-[node name="Target" type="Area2D"]
+[node name="Target" type="Area2D" unique_id=684951746]
 collision_layer = 2
 collision_mask = 2
-script = ExtResource("1_x5ahe")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1095244564]
 shape = SubResource("CapsuleShape2D_gfsj2")

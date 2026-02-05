@@ -13,6 +13,8 @@ var time_from_last_obstacle: float = 0
 var time_to_next_obstacle: float
 var obstacle_scene = preload("res://scenes/mini_game_drone/obstacle.tscn")
 
+@onready var obstacles: Node2D = $Obstacles
+
 
 func _physics_process(delta: float) -> void:
 	time_from_last_obstacle += delta
@@ -22,6 +24,11 @@ func _physics_process(delta: float) -> void:
 
 func on_collision() -> void:
 	fail()
+
+
+func game_specific_restart() -> void:
+	for obstacle in obstacles.get_children():
+		obstacle.queue_free()
 
 
 func update_time_to_next_obstacle() -> void:

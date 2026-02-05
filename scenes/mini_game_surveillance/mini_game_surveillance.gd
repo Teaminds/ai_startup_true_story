@@ -13,13 +13,18 @@ var mouse_x_axis := 0.0
 @onready var view_cone = $ViewCone
 
 
+func _ready() -> void:
+	super._ready()
+	start_stranding()
+
+
 func _process(_delta: float) -> void:
-	if is_running():
+	if can_process():
 		$WarningTimer/Label.text = "%.2f" % $WarningTimer/Timer.time_left
 
 
 func _input(event):
-	if is_running():
+	if can_process():
 		if event is InputEventMouseMotion:
 			mouse_x_axis = clamp(event.relative.x / 50.0, -1.0, 1.0)
 			view_cone.rotate(mouse_x_axis * turn_speed)
@@ -28,6 +33,12 @@ func _input(event):
 				deg_to_rad(-70),
 				deg_to_rad(70),
 			)
+
+
+func game_specific_restart() -> void:
+	$WarningTimer/Timer.start()
+	$WarningTimer/Timer.stop()
+	start_stranding()
 
 
 func get_random_point() -> Vector2:
@@ -76,7 +87,3 @@ func _on_target_area_entered(_area: Area2D) -> void:
 
 func _on_warning_timer_timer_timeout() -> void:
 	fail()
-
-
-func _on_mini_game_started(mini_game: MiniGame) -> void:
-	start_stranding()

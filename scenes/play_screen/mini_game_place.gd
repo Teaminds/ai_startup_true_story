@@ -1,6 +1,6 @@
 extends PanelContainer
 
-signal mini_game_place_start()
+signal mini_game_place_failed
 
 enum State {
 	NOT_STARTED,
@@ -14,6 +14,7 @@ enum State {
 @export var awaiting_timer: float = 1
 
 var mini_game: MiniGame
+var mini_game_found: bool = false
 
 @onready var awaiting_node: ColorRect = $Awaiting
 @onready var starting_node: ColorRect = $Starting
@@ -21,20 +22,33 @@ var mini_game: MiniGame
 @onready var starting_animation_player_node: AnimationPlayer = $Starting/Label/AnimationPlayer
 @onready var awaiting_timer_node: Timer = $Awaiting/AwaitingTimer
 @onready var starting_timer_node: Timer = $Starting/StartingTimer
+@onready var fail_lense_node: ColorRect = $FailLens
 
 
 func _ready() -> void:
-	awaiting_timer_node.wait_time = awaiting_timer
 	find_and_attach_minigame()
+	prepare()
 
 
 func find_and_attach_minigame() -> void:
 	var children: Array = get_children()
 	for child in children:
 		if child is MiniGame:
-			mini_game = child
-			mini_game.mini_game_failed.connect(fail)
-			return
+			if not mini_game_found:
+				mini_game = child
+				mini_game.mini_game_failed.connect(_on_mini_game_failed)
+				mini_game_found = true
+			else:
+				push_error("Too much minigames at place %s" % str(self))
+
+
+func prepare() -> void:
+	awaiting_node.visible = true
+	starting_node.visible = true
+	fail_lense_node.visible = false
+	state = State.NOT_STARTED
+	awaiting_timer_node.wait_time = awaiting_timer
+	awaiting_timer_node.start()
 
 
 func start() -> void:
@@ -51,18 +65,25 @@ func run() -> void:
 
 
 func pause() -> void:
-	starting_node.visible = false
-	mini_game.pause()
-	state = State.PAUSED
+	if state != State.FAIL:
+		mini_game.pause()
+		state = State.PAUSED
 
 
 func resume() -> void:
-	mini_game.run()
+	mini_game.resume()
 	state = State.RUNNING
 
 
 func fail() -> void:
+	fail_lense_node.visible = true
 	state = State.FAIL
+	mini_game_place_failed.emit()
+
+
+func restart() -> void:
+	mini_game.restart()
+	prepare()
 
 
 func _on_awaiting_timer_timeout() -> void:
@@ -71,3 +92,7 @@ func _on_awaiting_timer_timeout() -> void:
 
 func _on_starting_timer_timeout() -> void:
 	run()
+
+
+func _on_mini_game_failed(_mini_game: MiniGame) -> void:
+	fail()

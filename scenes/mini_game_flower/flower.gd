@@ -10,7 +10,8 @@ const COLOR_GREEN := Color.GREEN
 const COLOR_RED := Color.RED
 
 var state: State = State.IDLE
-var grow: float = 100.0
+var initial_grow: float = 100.0
+var grow: float
 var fade_away_speed: float = 10.0
 var feed_speed: float = 50.0
 var limit: Vector2 = Vector2(0, 200)
@@ -21,6 +22,7 @@ var center_point: float
 
 
 func _ready() -> void:
+	grow = initial_grow
 	distance = (abs(limit.y - limit.x)) / 2
 	center_point = limit.x + (abs(limit.y - limit.x)) / 2
 
@@ -34,11 +36,12 @@ func _process(delta: float) -> void:
 
 
 func _input(_event):
-	if state != State.PAUSE:
-		if Input.is_action_pressed("space"):
-			state = State.FEEDING
-		else:
-			state = State.IDLE
+	if can_process():
+		if state != State.PAUSE:
+			if Input.is_action_pressed("space"):
+				state = State.FEEDING
+			else:
+				state = State.IDLE
 
 
 func setup(fade_away_speed_parameter: float) -> void:

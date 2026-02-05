@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 uid="uid://bdi1ojie6olfo"]
+[gd_scene format=3 uid="uid://bdi1ojie6olfo"]
 
 [ext_resource type="Script" uid="uid://dolg1u03o7b22" path="res://scenes/mini_game_flower/flower.gd" id="1_wb615"]
 
@@ -6,10 +6,10 @@
 font_size = 32
 font_color = Color(0, 1, 0, 1)
 
-[node name="Flower" type="Node2D"]
+[node name="Flower" type="Node2D" unique_id=253501822]
 script = ExtResource("1_wb615")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=615866404]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5

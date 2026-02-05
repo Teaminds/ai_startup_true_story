@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dk7xhes1ea48v" path="res://scenes/mini_game_drone/mini_game_drone.tscn" id="1_nw0hq"]
 [ext_resource type="PackedScene" uid="uid://gmq3kss2ywn7" path="res://scenes/play_screen/time_stat.tscn" id="1_o4m8k"]
 [ext_resource type="PackedScene" uid="uid://dp0o1pgijex0t" path="res://scenes/play_screen/mini_game_place.tscn" id="1_w0o37"]
+[ext_resource type="Script" uid="uid://diukf223y0urx" path="res://scenes/play_screen/play_screen.gd" id="1_w801w"]
 [ext_resource type="PackedScene" uid="uid://vipjwlrmjy5s" path="res://scenes/mini_game_flower/mini_game_flower.tscn" id="3_imsk3"]
 [ext_resource type="PackedScene" uid="uid://d3ansak87a0y1" path="res://scenes/mini_game_surveillance/mini_game_surveillance.tscn" id="4_whnem"]
 [ext_resource type="PackedScene" uid="uid://cw1wgnxvyqbrj" path="res://scenes/mini_game_cucumbers_sorter/mini_game_cucumbers_sorter.tscn" id="5_61m1y"]
@@ -11,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cc1focpclspt0" path="res://scenes/mini_game_pills/mini_game_pills.tscn" id="8_l7gcj"]
 
 [node name="PlayScreen" type="Node2D" unique_id=37053710]
+script = ExtResource("1_w801w")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1582397406]
 offset_right = 40.0
@@ -38,6 +40,10 @@ text = "M"
 [node name="ItchIo" type="Button" parent="VBoxContainer/ControlPanel/Controls" unique_id=120042302]
 layout_mode = 2
 text = "I"
+
+[node name="Restart" type="Button" parent="VBoxContainer/ControlPanel/Controls" unique_id=1108502105]
+layout_mode = 2
+text = "R"
 
 [node name="MiniGames" type="GridContainer" parent="VBoxContainer" unique_id=1933314386]
 clip_contents = true
@@ -79,3 +85,12 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="MiniGamePills" parent="VBoxContainer/MiniGames/MiniGamePlace7" unique_id=1368090619 instance=ExtResource("8_l7gcj")]
+
+[connection signal="pressed" from="VBoxContainer/ControlPanel/Controls/Restart" to="." method="_on_restart_pressed"]
+[connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace" to="." method="_on_any_mini_game_place_failed"]
+[connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace2" to="." method="_on_any_mini_game_place_failed"]
+[connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace3" to="." method="_on_any_mini_game_place_failed"]
+[connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace4" to="." method="_on_any_mini_game_place_failed"]
+[connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace5" to="." method="_on_any_mini_game_place_failed"]
+[connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace6" to="." method="_on_any_mini_game_place_failed"]
+[connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace7" to="." method="_on_any_mini_game_place_failed"]

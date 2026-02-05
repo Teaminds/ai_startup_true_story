@@ -14,26 +14,34 @@ extends MiniGame
 
 
 func _ready() -> void:
+	super._ready()
 	add_bottle()
 
 
 func _input(_event: InputEvent) -> void:
-	if Input.is_action_pressed("lmb"):
-		add_pill()
+	if can_process():
+		if Input.is_action_pressed("lmb"):
+			add_pill()
+
+
+func game_specific_restart() -> void:
+	for pill in pills_in_tube_node.get_children():
+		pill.queue_free()
+	for bottle in bottles_node.get_children():
+		bottle.queue_free()
 
 
 func add_pill() -> void:
 	var new_pill: Node2D = pill_scene.instantiate()
 	new_pill.position = pills_dispenser_node.position
 	new_pill.position.x += randf_range(pills_spawn_position_distorsion * -1, pills_spawn_position_distorsion)
-	await_pills_node.add_child(new_pill)
+	pills_in_tube_node.add_child(new_pill)
 
 
 func add_bottle() -> void:
 	var new_bottle: Node2D = bottle_scene.instantiate()
 	new_bottle.position = bottles_dispenser_node.position
 	bottles_node.call_deferred("add_child", new_bottle)
-	#bottles_node.add_child(new_bottle)
 
 
 func check_overload_await_pills() -> void:

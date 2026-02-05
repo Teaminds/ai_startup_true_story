@@ -4,12 +4,6 @@ signal burst
 signal refused
 signal accepted
 
-enum State {
-	NOT_STARTED,
-	RUNNING,
-	PAUSED,
-}
-
 @export var min_width: float
 @export var max_width: float
 @export var min_height: float
@@ -23,7 +17,6 @@ enum State {
 
 var extra_value: float
 var local_extra_value: float
-var state = State.NOT_STARTED
 
 @onready var progress_bar: ProgressBar = $ProgressBar
 @onready var timer: Timer = $Timer
@@ -81,18 +74,6 @@ func colorize_success() -> void:
 func colorize_fail() -> void:
 	progress_bar.remove_theme_stylebox_override("fill")
 	progress_bar.add_theme_stylebox_override("fill", stylebox_fail)
-
-
-func run() -> void:
-	pass
-
-
-func pause() -> void:
-	pass
-
-
-func resume() -> void:
-	pass
 
 
 func _on_timer_timeout() -> void:

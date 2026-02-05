@@ -5,7 +5,6 @@ enum State {
 	MOVE_UP,
 	MOVE_DOWN,
 	COLLIDE,
-	PAUSE,
 }
 
 @export var speed := 10000.0
@@ -14,13 +13,13 @@ var state: State = State.IDLE
 
 
 func _physics_process(delta: float) -> void:
-	if state != State.PAUSE and state != State.COLLIDE:
+	if state != State.COLLIDE:
 		velocity.y = speed * get_direction() * delta
 		move_and_slide()
 
 
 func _input(_event):
-	if state != State.PAUSE:
+	if can_process() and state != State.COLLIDE:
 		if Input.is_action_pressed("up") and Input.is_action_pressed("down"):
 			state = State.IDLE
 		elif Input.is_action_pressed("up"):

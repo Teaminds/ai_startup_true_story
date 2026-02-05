@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://7nuloq3upuni" path="res://scenes/mini_game_cucumbers_sorter/mini_game_cucumbers_sorter.gd" id="1_l1rl0"]
 [ext_resource type="PackedScene" uid="uid://b0byh0vrxcvbt" path="res://scenes/mini_game_cucumbers_sorter/boxes.tscn" id="2_0urqk"]
-[ext_resource type="PackedScene" uid="uid://o1yurv6fk1u5" path="res://scenes/mini_game_cucumbers_sorter/cucumber.tscn" id="2_l1rl0"]
 [ext_resource type="PackedScene" uid="uid://bwq080yvmdcg1" path="res://scenes/mini_game_cucumbers_sorter/belt_elem_h_rtl.tscn" id="2_pvoi6"]
 [ext_resource type="PackedScene" uid="uid://dqudg2xikl6y" path="res://scenes/mini_game_cucumbers_sorter/belt_elem_r_dr.tscn" id="3_qtiw0"]
 [ext_resource type="PackedScene" uid="uid://dtanfk8ym13ys" path="res://scenes/mini_game_cucumbers_sorter/belt_elem_r_dl.tscn" id="4_weva6"]
@@ -49,15 +48,35 @@ tile_set = SubResource("TileSet_l7fh6")
 
 [node name="Cucumbers" type="Node2D" parent="." unique_id=1550796505]
 
-[node name="Cucumber" parent="Cucumbers" unique_id=1407397673 instance=ExtResource("2_l1rl0")]
-position = Vector2(110, 45)
-
 [node name="SpawnPoint" type="Node2D" parent="." unique_id=987411631]
 position = Vector2(305, 16)
 
 [node name="SpawnTimer" type="Timer" parent="SpawnPoint" unique_id=764349454]
 wait_time = 3.0
 autostart = true
+
+[node name="StarSpawnPoints" type="Node2D" parent="." unique_id=752301795]
+
+[node name="StartSpawnPoint" type="Node2D" parent="StarSpawnPoints" unique_id=876329206]
+position = Vector2(201, 18)
+
+[node name="StartSpawnPoint2" type="Node2D" parent="StarSpawnPoints" unique_id=591999929]
+position = Vector2(81, 18)
+
+[node name="StartSpawnPoint3" type="Node2D" parent="StarSpawnPoints" unique_id=614439959]
+position = Vector2(40, 48)
+
+[node name="StartSpawnPoint4" type="Node2D" parent="StarSpawnPoints" unique_id=223338208]
+position = Vector2(146, 48)
+
+[node name="StartSpawnPoint5" type="Node2D" parent="StarSpawnPoints" unique_id=1273050248]
+position = Vector2(246, 80)
+
+[node name="StartSpawnPoint6" type="Node2D" parent="StarSpawnPoints" unique_id=859620761]
+position = Vector2(132, 80)
+
+[node name="StartSpawnPoint7" type="Node2D" parent="StarSpawnPoints" unique_id=1010324218]
+position = Vector2(57, 112)
 
 [connection signal="box_income_long" from="Boxes" to="." method="_on_boxes_box_income_long"]
 [connection signal="box_income_short" from="Boxes" to="." method="_on_boxes_box_income_short"]

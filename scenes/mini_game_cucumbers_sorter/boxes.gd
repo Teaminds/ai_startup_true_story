@@ -14,13 +14,14 @@ var boxes_state: boxes_states = boxes_states.LEFT
 
 
 func boxes_change() -> void:
-	match boxes_state:
-		boxes_states.LEFT:
-			move_right(boxes_width[boxes_states.LEFT])
-			boxes_state = boxes_states.RIGHT
-		boxes_states.RIGHT:
-			move_left(boxes_width[boxes_states.RIGHT])
-			boxes_state = boxes_states.LEFT
+	if can_process():
+		match boxes_state:
+			boxes_states.LEFT:
+				move_right(boxes_width[boxes_states.LEFT])
+				boxes_state = boxes_states.RIGHT
+			boxes_states.RIGHT:
+				move_left(boxes_width[boxes_states.RIGHT])
+				boxes_state = boxes_states.LEFT
 
 
 func move_left(step: float) -> void:

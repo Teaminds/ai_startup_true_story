@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cm46elqeb0bv0" path="res://scenes/play_screen/mini_game_place.gd" id="1_hyhw5"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_hyhw5"]
+blend_mode = 3
+
 [sub_resource type="Animation" id="Animation_g501i"]
 length = 0.001
 tracks/0/type = "value"
@@ -46,6 +49,13 @@ offset_right = 290.0
 offset_bottom = 160.0
 script = ExtResource("1_hyhw5")
 
+[node name="FailLens" type="ColorRect" parent="." unique_id=1526106989]
+visible = false
+modulate = Color(1, 0, 0, 1)
+z_index = 12
+material = SubResource("CanvasItemMaterial_hyhw5")
+layout_mode = 2
+
 [node name="Awaiting" type="ColorRect" parent="." unique_id=1972287674]
 z_index = 10
 y_sort_enabled = true
@@ -54,7 +64,6 @@ color = Color(1, 1, 0, 1)
 
 [node name="AwaitingTimer" type="Timer" parent="Awaiting" unique_id=1438922651]
 one_shot = true
-autostart = true
 
 [node name="Starting" type="ColorRect" parent="." unique_id=1251833760]
 z_index = 9
