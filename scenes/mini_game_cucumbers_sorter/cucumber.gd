@@ -1,6 +1,6 @@
 extends Area2D
 
-enum cucumber_types { SHORT, LONG }
+enum cucumber_types { SHORT, LONG, FAT }
 
 @export var fall_speed: float = 40
 
@@ -14,6 +14,8 @@ var on_belt: Array[bool] = []
 @onready var long_collision_shape_2d: CollisionShape2D = $LongCollisionShape2D
 @onready var short_sprite_2d: Sprite2D = $ShortSprite2D
 @onready var short_collision_shape_2d: CollisionShape2D = $ShortCollisionShape2D
+@onready var fat_sprite_2d: Sprite2D = $FatSprite2D
+@onready var fat_collision_shape_2d: CollisionShape2D = $FatCollisionShape2D
 @onready var placeholder: Sprite2D = $Placeholder
 
 
@@ -39,6 +41,9 @@ func self_setup() -> void:
 		cucumber_types.SHORT:
 			short_sprite_2d.visible = true
 			short_collision_shape_2d.disabled = false
+		cucumber_types.FAT:
+			fat_sprite_2d.visible = true
+			fat_collision_shape_2d.disabled = false
 	placeholder.visible = false
 
 

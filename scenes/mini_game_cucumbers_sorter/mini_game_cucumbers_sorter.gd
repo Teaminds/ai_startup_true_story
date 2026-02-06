@@ -19,11 +19,10 @@ func _ready() -> void:
 	super._ready()
 	start_fill_up()
 
-
-func _input(event: InputEvent) -> void:
-	if can_process():
-		if event.is_action_pressed("e"):
-			box_change()
+	#func _input(event: InputEvent) -> void:
+	#if can_process():
+	#if event.is_action_pressed("e"):
+	#box_change()
 
 
 func game_specific_restart() -> void:
@@ -69,3 +68,7 @@ func _on_boxes_box_income_long(income: Area2D) -> void:
 
 func _on_boxes_box_income_short(income: Area2D) -> void:
 	box_check(income, 0)
+
+
+func _on_boxes_box_income_fat(income: Area2D) -> void:
+	box_check(income, 2)

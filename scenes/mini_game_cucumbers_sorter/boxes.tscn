@@ -11,6 +11,9 @@ size = Vector2(40, 17)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d4aia"]
 size = Vector2(40, 17)
 
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_iyoxj"]
+size = Vector2(20, 5)
+
 [node name="Boxes" type="Node2D" unique_id=1845691705]
 script = ExtResource("1_iyoxj")
 
@@ -20,6 +23,7 @@ script = ExtResource("1_iyoxj")
 offset_right = 40.0
 offset_bottom = 19.0
 color = Color(0, 1, 0, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="ShortSprite2D" type="Sprite2D" parent="BoxShort" unique_id=449655134]
 position = Vector2(19, 10)
@@ -54,5 +58,28 @@ collision_mask = 8
 position = Vector2(20, 10.5)
 shape = SubResource("RectangleShape2D_d4aia")
 
+[node name="BoxFat" type="Node2D" parent="." unique_id=1347371430]
+position = Vector2(80, 0)
+
+[node name="ColorRect" type="ColorRect" parent="BoxFat" unique_id=24104031]
+offset_right = 40.0
+offset_bottom = 19.0
+color = Color(1, 1, 0, 1)
+
+[node name="FatSprite2D" type="Sprite2D" parent="BoxFat" unique_id=1049483238]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(21, 10)
+scale = Vector2(0.29999998, 1)
+texture = SubResource("PlaceholderTexture2D_iyoxj")
+
+[node name="Area2D" type="Area2D" parent="BoxFat" unique_id=160224831]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoxFat/Area2D" unique_id=610201560]
+position = Vector2(20, 10.5)
+shape = SubResource("RectangleShape2D_d4aia")
+
 [connection signal="area_entered" from="BoxShort/Area2D" to="." method="_on_short_area_entered"]
 [connection signal="area_entered" from="BoxLong/Area2D" to="." method="_on_long_area_entered"]
+[connection signal="area_entered" from="BoxFat/Area2D" to="." method="_on_fat_area_entered"]

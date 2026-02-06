@@ -13,6 +13,10 @@ height = 22.0
 radius = 3.0
 height = 8.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e7vlw"]
+radius = 3.0
+height = 8.0
+
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_id2l1"]
 
 [node name="Cucumber" type="Area2D" unique_id=1001498212]
@@ -41,7 +45,20 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_id2l1")
 disabled = true
 
+[node name="FatSprite2D" type="Sprite2D" parent="." unique_id=139224966]
+visible = false
+modulate = Color(1, 1, 0, 1)
+scale = Vector2(0.29999998, 1)
+texture = SubResource("PlaceholderTexture2D_pvoi6")
+
+[node name="FatCollisionShape2D" type="CollisionShape2D" parent="." unique_id=1743043502]
+visible = false
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_e7vlw")
+disabled = true
+
 [node name="Placeholder" type="Sprite2D" parent="." unique_id=1949306351]
+visible = false
 position = Vector2(-4.7683716e-07, 2.3841858e-07)
 scale = Vector2(19.999998, 5.9999995)
 texture = SubResource("PlaceholderTexture2D_id2l1")
