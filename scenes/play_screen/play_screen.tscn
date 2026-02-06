@@ -35,6 +35,7 @@ text = "F"
 
 [node name="Mute" type="Button" parent="VBoxContainer/ControlPanel/Controls" unique_id=1487940603]
 layout_mode = 2
+toggle_mode = true
 text = "M"
 
 [node name="ItchIo" type="Button" parent="VBoxContainer/ControlPanel/Controls" unique_id=120042302]
@@ -44,6 +45,10 @@ text = "I"
 [node name="Restart" type="Button" parent="VBoxContainer/ControlPanel/Controls" unique_id=1108502105]
 layout_mode = 2
 text = "R"
+
+[node name="Exit" type="Button" parent="VBoxContainer/ControlPanel/Controls" unique_id=1806659031]
+layout_mode = 2
+text = "X"
 
 [node name="MiniGames" type="GridContainer" parent="VBoxContainer" unique_id=1933314386]
 clip_contents = true
@@ -86,7 +91,12 @@ layout_mode = 2
 
 [node name="MiniGamePills" parent="VBoxContainer/MiniGames/MiniGamePlace7" unique_id=1368090619 instance=ExtResource("8_l7gcj")]
 
+[connection signal="settings_changed" from="." to="." method="_on_settings_changed"]
+[connection signal="new_best_run" from="VBoxContainer/ControlPanel/TimeStat" to="." method="_on_time_stat_new_best_run"]
+[connection signal="pressed" from="VBoxContainer/ControlPanel/Controls/FullScreen" to="." method="_on_full_screen_pressed"]
+[connection signal="pressed" from="VBoxContainer/ControlPanel/Controls/ItchIo" to="." method="_on_itch_io_pressed"]
 [connection signal="pressed" from="VBoxContainer/ControlPanel/Controls/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="VBoxContainer/ControlPanel/Controls/Exit" to="." method="_on_exit_pressed"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace" to="." method="_on_any_mini_game_place_failed"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace2" to="." method="_on_any_mini_game_place_failed"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace3" to="." method="_on_any_mini_game_place_failed"]

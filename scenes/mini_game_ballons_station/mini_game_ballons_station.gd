@@ -20,5 +20,5 @@ func _on_baloon_refused() -> void:
 	fail()
 
 
-func _on_mini_game_started(mini_game: MiniGame) -> void:
+func _on_mini_game_started(_mini_game: MiniGame) -> void:
 	baloon.restart()

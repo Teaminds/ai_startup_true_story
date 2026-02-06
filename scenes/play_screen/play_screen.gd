@@ -1,5 +1,12 @@
 extends Node2D
 
+signal settings_changed
+
+var simple_settings: Dictionary = {
+	"fullscreen": true,
+	"sound": true,
+}
+
 @onready var time_stat_node: HBoxContainer = $VBoxContainer/ControlPanel/TimeStat
 @onready var mini_game_place_1_node: PanelContainer = $VBoxContainer/MiniGames/MiniGamePlace
 @onready var mini_game_place_2_node: PanelContainer = $VBoxContainer/MiniGames/MiniGamePlace2
@@ -19,6 +26,10 @@ extends Node2D
 ]
 
 
+func _ready() -> void:
+	do_load()
+
+
 func pause_all_mini_games() -> void:
 	for mini_game_place_node in mini_game_places_nodes:
 		mini_game_place_node.pause()
@@ -33,6 +44,61 @@ func restart_time_stat() -> void:
 	time_stat_node.restart()
 
 
+func toggle_fullscreen():
+	if simple_settings["fullscreen"]:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		simple_settings["fullscreen"] = false
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		simple_settings["fullscreen"] = true
+	settings_changed.emit()
+
+
+func do_save() -> void:
+	var simple_save: Dictionary = {
+		"version": "0.0.1",
+		"best_run_milliseconds": time_stat_node.best_run_milliseconds,
+		#"best_run_milliseconds": 0,
+		"settings": simple_settings,
+	}
+	var file = FileAccess.open("user://tass_save.json", FileAccess.WRITE)
+	file.store_string(JSON.stringify(simple_save))
+
+
+func do_load() -> void:
+	if not FileAccess.file_exists("user://tass_save.json"):
+		return
+
+	var file = FileAccess.open("user://tass_save.json", FileAccess.READ)
+	var text = file.get_as_text()
+
+	var json = JSON.parse_string(text)
+	if json is Dictionary:
+		import_save(json)
+
+
+func import_save(data: Dictionary) -> void:
+	if data.has("best_run_milliseconds"):
+		var best_run_from_save: int = data.get("best_run_milliseconds")
+		time_stat_node.setup_milliseconds(best_run_from_save)
+	if data.has("settings"):
+		var settings_from_save: Dictionary = data.get("settings")
+		if settings_from_save.has("fullscreen"):
+			var fullscreen_from_save: bool = settings_from_save.get("fullscreen")
+			simple_settings["fullscreen"] = fullscreen_from_save
+		if settings_from_save.has("sound"):
+			var sound_from_save: bool = settings_from_save.get("sound")
+			simple_settings["sound"] = sound_from_save
+	apply_settings()
+
+
+func apply_settings() -> void:
+	if simple_settings["fullscreen"]:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+
+
 func _on_any_mini_game_place_failed() -> void:
 	pause_all_mini_games()
 	time_stat_node.pause()
@@ -40,3 +106,23 @@ func _on_any_mini_game_place_failed() -> void:
 
 func _on_restart_pressed() -> void:
 	restart_all_mini_games()
+
+
+func _on_settings_changed() -> void:
+	do_save()
+
+
+func _on_time_stat_new_best_run() -> void:
+	do_save()
+
+
+func _on_full_screen_pressed() -> void:
+	toggle_fullscreen()
+
+
+func _on_exit_pressed() -> void:
+	get_tree().quit()
+
+
+func _on_itch_io_pressed() -> void:
+	OS.shell_open("https://teaminds.itch.io")

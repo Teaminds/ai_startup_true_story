@@ -1,7 +1,7 @@
 class_name MiniGame
 extends Node2D
 
-signal mini_game_started(mini_game: MiniGame)
+#signal mini_game_started(mini_game: MiniGame)
 signal mini_game_failed(mini_game: MiniGame)
 signal mini_game_paused(mini_game: MiniGame)
 signal mini_game_changed_state(from_state: State, to_state: State, mini_game: MiniGame)
