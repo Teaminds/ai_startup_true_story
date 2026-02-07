@@ -15,6 +15,8 @@ var simple_settings: Dictionary = {
 @onready var mini_game_place_5_node: PanelContainer = $VBoxContainer/MiniGames/MiniGamePlace5
 @onready var mini_game_place_6_node: PanelContainer = $VBoxContainer/MiniGames/MiniGamePlace6
 @onready var mini_game_place_7_node: PanelContainer = $VBoxContainer/MiniGames/MiniGamePlace7
+@onready var mini_game_place_8_node: PanelContainer = $VBoxContainer/MiniGames/MiniGamePlace8
+@onready var mini_game_place_9_node: PanelContainer = $VBoxContainer/MiniGames/MiniGamePlace9
 @onready var mini_game_places_nodes: Array[PanelContainer] = [
 	mini_game_place_1_node,
 	mini_game_place_2_node,
@@ -23,6 +25,8 @@ var simple_settings: Dictionary = {
 	mini_game_place_5_node,
 	mini_game_place_6_node,
 	mini_game_place_7_node,
+	mini_game_place_8_node,
+	mini_game_place_9_node,
 ]
 
 

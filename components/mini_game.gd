@@ -18,7 +18,6 @@ enum State {
 
 func _ready() -> void:
 	mini_game_changed_state.connect(change_state_result)
-	disable_minigame(self)
 
 
 func change_state(new_state: State) -> void:
@@ -45,9 +44,9 @@ func fail() -> void:
 
 
 func restart() -> void:
-	activate_minigame(self)
+	activate_minigame()
 	game_specific_restart()
-	disable_minigame(self)
+	disable_minigame()
 	state = State.NOT_STARTED
 
 
@@ -63,21 +62,21 @@ func change_state_result(_from_state_parameter: State, to_state_parameter: State
 	match to_state_parameter:
 		State.RUNNING:
 			mini_game_parameter.process_mode = Node.PROCESS_MODE_INHERIT
-			call_deferred("activate_minigame", mini_game_parameter)
+			call_deferred("activate_minigame")
 			#mini_game_parameter.mini_game_resumed.emit(self)
 		State.PAUSED:
 			mini_game_parameter.mini_game_paused.emit(self)
-			call_deferred("disable_minigame", mini_game_parameter)
+			call_deferred("disable_minigame")
 			#mini_game_parameter.process_mode = Node.PROCESS_MODE_DISABLED
 		State.FAIL:
 			mini_game_parameter.mini_game_failed.emit(self)
-			call_deferred("disable_minigame", mini_game_parameter)
+			call_deferred("disable_minigame")
 			#mini_game_parameter.process_mode = Node.PROCESS_MODE_DISABLED
 
 
-func disable_minigame(mini_game_parameter: MiniGame):
-	mini_game_parameter.process_mode = Node.PROCESS_MODE_DISABLED
+func disable_minigame():
+	self.process_mode = Node.PROCESS_MODE_DISABLED
 
 
-func activate_minigame(mini_game_parameter: MiniGame):
-	mini_game_parameter.process_mode = Node.PROCESS_MODE_INHERIT
+func activate_minigame():
+	self.process_mode = Node.PROCESS_MODE_INHERIT

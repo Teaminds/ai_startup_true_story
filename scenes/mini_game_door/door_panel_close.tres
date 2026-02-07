@@ -1,0 +1,7 @@
+[gd_resource type="StyleBoxFlat" format=3 uid="uid://ca6ynno5o47g8"]
+
+[resource]
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4

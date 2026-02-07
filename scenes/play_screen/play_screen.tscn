@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cy8g3ekvi2cxr" path="res://scenes/mini_game_tass/mini_game_tass.tscn" id="6_2qjxh"]
 [ext_resource type="PackedScene" uid="uid://cfra0sw7dajud" path="res://scenes/mini_game_ballons_station/mini_game_ballons_station.tscn" id="7_egq7b"]
 [ext_resource type="PackedScene" uid="uid://cc1focpclspt0" path="res://scenes/mini_game_pills/mini_game_pills.tscn" id="8_l7gcj"]
+[ext_resource type="PackedScene" uid="uid://1q6nrsid0iy3" path="res://scenes/mini_game_toilet/mini_game_toilet.tscn" id="11_7jmug"]
 
 [node name="PlayScreen" type="Node2D" unique_id=37053710]
 script = ExtResource("1_w801w")
@@ -59,27 +60,28 @@ columns = 3
 [node name="MiniGamePlace" parent="VBoxContainer/MiniGames" unique_id=1417806633 instance=ExtResource("1_w0o37")]
 layout_mode = 2
 
-[node name="DroneMiniGame" parent="VBoxContainer/MiniGames/MiniGamePlace" unique_id=747585066 instance=ExtResource("1_nw0hq")]
+[node name="MiniGamePills" parent="VBoxContainer/MiniGames/MiniGamePlace" unique_id=1368090619 instance=ExtResource("8_l7gcj")]
 
 [node name="MiniGamePlace2" parent="VBoxContainer/MiniGames" unique_id=1889726648 instance=ExtResource("1_w0o37")]
 layout_mode = 2
 
-[node name="MiniGameFlower" parent="VBoxContainer/MiniGames/MiniGamePlace2" unique_id=1588891750 instance=ExtResource("3_imsk3")]
+[node name="MiniGameCucumbersSorter" parent="VBoxContainer/MiniGames/MiniGamePlace2" unique_id=1360922615 instance=ExtResource("5_61m1y")]
 
 [node name="MiniGamePlace3" parent="VBoxContainer/MiniGames" unique_id=635974103 instance=ExtResource("1_w0o37")]
 layout_mode = 2
 
-[node name="MiniGameSurveillance" parent="VBoxContainer/MiniGames/MiniGamePlace3" unique_id=713218003 instance=ExtResource("4_whnem")]
+[node name="MiniGameToilet" parent="VBoxContainer/MiniGames/MiniGamePlace3" unique_id=61399488 instance=ExtResource("11_7jmug")]
 
 [node name="MiniGamePlace4" parent="VBoxContainer/MiniGames" unique_id=437056038 instance=ExtResource("1_w0o37")]
 layout_mode = 2
 
-[node name="MiniGameCucumbersSorter" parent="VBoxContainer/MiniGames/MiniGamePlace4" unique_id=1360922615 instance=ExtResource("5_61m1y")]
+[node name="MiniGameSurveillance" parent="VBoxContainer/MiniGames/MiniGamePlace4" unique_id=713218003 instance=ExtResource("4_whnem")]
+process_mode = 0
 
 [node name="MiniGamePlace5" parent="VBoxContainer/MiniGames" unique_id=1690821311 instance=ExtResource("1_w0o37")]
 layout_mode = 2
 
-[node name="MiniGameTass" parent="VBoxContainer/MiniGames/MiniGamePlace5" unique_id=792578589 instance=ExtResource("6_2qjxh")]
+[node name="DroneMiniGame" parent="VBoxContainer/MiniGames/MiniGamePlace5" unique_id=747585066 instance=ExtResource("1_nw0hq")]
 
 [node name="MiniGamePlace6" parent="VBoxContainer/MiniGames" unique_id=1103359474 instance=ExtResource("1_w0o37")]
 layout_mode = 2
@@ -89,7 +91,17 @@ layout_mode = 2
 [node name="MiniGamePlace7" parent="VBoxContainer/MiniGames" unique_id=899497575 instance=ExtResource("1_w0o37")]
 layout_mode = 2
 
-[node name="MiniGamePills" parent="VBoxContainer/MiniGames/MiniGamePlace7" unique_id=1368090619 instance=ExtResource("8_l7gcj")]
+[node name="MiniGameTass" parent="VBoxContainer/MiniGames/MiniGamePlace7" unique_id=792578589 instance=ExtResource("6_2qjxh")]
+
+[node name="MiniGamePlace8" parent="VBoxContainer/MiniGames" unique_id=76897616 instance=ExtResource("1_w0o37")]
+layout_mode = 2
+
+[node name="MiniGameTass" parent="VBoxContainer/MiniGames/MiniGamePlace8" unique_id=1079476412 instance=ExtResource("6_2qjxh")]
+
+[node name="MiniGamePlace9" parent="VBoxContainer/MiniGames" unique_id=881886326 instance=ExtResource("1_w0o37")]
+layout_mode = 2
+
+[node name="MiniGameFlower" parent="VBoxContainer/MiniGames/MiniGamePlace9" unique_id=1588891750 instance=ExtResource("3_imsk3")]
 
 [connection signal="settings_changed" from="." to="." method="_on_settings_changed"]
 [connection signal="new_best_run" from="VBoxContainer/ControlPanel/TimeStat" to="." method="_on_time_stat_new_best_run"]
@@ -104,3 +116,5 @@ layout_mode = 2
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace5" to="." method="_on_any_mini_game_place_failed"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace6" to="." method="_on_any_mini_game_place_failed"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace7" to="." method="_on_any_mini_game_place_failed"]
+[connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace8" to="." method="_on_any_mini_game_place_failed"]
+[connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace9" to="." method="_on_any_mini_game_place_failed"]

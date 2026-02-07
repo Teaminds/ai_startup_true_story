@@ -27,7 +27,6 @@ size = Vector2(20, 251)
 size = Vector2(533, 31.5)
 
 [node name="MiniGamePills" type="Node2D" unique_id=1368090619]
-process_mode = 3
 script = ExtResource("1_ajgao")
 metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
 

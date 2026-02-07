@@ -49,6 +49,7 @@ func prepare() -> void:
 	state = State.NOT_STARTED
 	awaiting_timer_node.wait_time = awaiting_timer
 	awaiting_timer_node.start()
+	mini_game.disable_minigame()
 
 
 func start() -> void:
