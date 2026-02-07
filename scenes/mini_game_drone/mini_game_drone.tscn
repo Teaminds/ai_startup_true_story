@@ -16,7 +16,7 @@ script = ExtResource("1_rk0u8")
 metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1949266403]
-offset_right = 290.0
+offset_right = 310.0
 offset_bottom = 160.0
 
 [node name="Drone" parent="." unique_id=911168484 instance=ExtResource("1_6ia0n")]

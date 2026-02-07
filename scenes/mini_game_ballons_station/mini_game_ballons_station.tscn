@@ -23,7 +23,7 @@ script = ExtResource("1_0hai2")
 metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=481379410]
-offset_right = 290.0
+offset_right = 310.0
 offset_bottom = 160.0
 color = Color(0, 1, 1, 1)
 

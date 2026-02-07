@@ -1,9 +1,9 @@
 extends MiniGame
 
 @export var obstacle_positions: Array[Vector2] = [
-	Vector2(310, 30),
-	Vector2(310, 80),
-	Vector2(310, 125),
+	Vector2(320, 30),
+	Vector2(320, 80),
+	Vector2(320, 125),
 ]
 @export var obstacle_speed: float = 50
 @export var obstacle_timer_from: float = 3

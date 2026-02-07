@@ -35,27 +35,29 @@ spawn_timer_to = 4.0
 metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=109868174]
-offset_right = 290.0
+offset_right = 310.0
 offset_bottom = 160.0
 
 [node name="Boxes" parent="." unique_id=1845691705 instance=ExtResource("2_0urqk")]
-position = Vector2(180, 136)
+position = Vector2(187, 139)
 
 [node name="Belt" type="TileMapLayer" parent="." unique_id=255488790]
-position = Vector2(1, 0)
+position = Vector2(8, 3)
 tile_map_data = PackedByteArray("AAABAAAAAAAAAAAAAgACAAAAAAAAAAAAAgADAAAAAAAAAAAAAgAEAAAAAAAAAAAAAgAFAAAAAAAAAAAAAgAGAAAAAAAAAAAAAgAHAAAAAAAAAAAAAgAHAAEAAAAAAAAAAQAGAAEAAAAAAAAAAQAFAAEAAAAAAAAAAQAEAAEAAAAAAAAAAQADAAEAAAAAAAAAAQACAAEAAAAAAAAAAQABAAEAAAAAAAAAAQAAAAEAAAAAAAAABAAAAAIAAAAAAAAAAwABAAIAAAAAAAAAAgACAAIAAAAAAAAAAgADAAIAAAAAAAAAAgAIAAAAAAAAAAAAAgAIAAEAAAAAAAAABAAEAAIAAAAAAAAAAgAFAAIAAAAAAAAAAgAGAAIAAAAAAAAAAgAIAAIAAAAAAAAAAwADAAMAAAAAAAAAAQAJAAAAAAAAAAAAAgAAAAMAAAAAAAAABAABAAMAAAAAAAAAAQACAAMAAAAAAAAAAQAEAAMAAAAAAAAAAQAFAAMAAAAAAAAAAQAGAAMAAAAAAAAAAQAHAAMAAAAAAAAABAAAAAAAAAAAAAAAAwAHAAIAAAAAAAAAAgA=")
 tile_set = SubResource("TileSet_l7fh6")
 
 [node name="Cucumbers" type="Node2D" parent="." unique_id=1550796505]
+position = Vector2(7, 3)
 
 [node name="SpawnPoint" type="Node2D" parent="." unique_id=987411631]
-position = Vector2(305, 16)
+position = Vector2(312, 19)
 
 [node name="SpawnTimer" type="Timer" parent="SpawnPoint" unique_id=764349454]
 wait_time = 3.0
 autostart = true
 
 [node name="StarSpawnPoints" type="Node2D" parent="." unique_id=752301795]
+position = Vector2(7, 3)
 
 [node name="StartSpawnPoint" type="Node2D" parent="StarSpawnPoints" unique_id=876329206]
 position = Vector2(201, 18)

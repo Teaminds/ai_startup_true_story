@@ -31,19 +31,19 @@ script = ExtResource("1_ajgao")
 metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=693580630]
-offset_right = 290.0
+offset_right = 310.0
 offset_bottom = 160.0
 color = Color(0, 1, 1, 1)
 
 [node name="CrossValve" parent="." unique_id=211346401 instance=ExtResource("2_m0cgl")]
-position = Vector2(213, 35)
+position = Vector2(235, 35)
 disable_mode = 2
 physics_material_override = SubResource("PhysicsMaterial_aeeqg")
 sync_to_physics = false
 angular_speed = 2.0
 
 [node name="PillsDispenser" type="Node2D" parent="." unique_id=122739722]
-position = Vector2(190, -15)
+position = Vector2(212, -15)
 
 [node name="Bottles" type="Node2D" parent="." unique_id=567850474]
 position = Vector2(-64, 75)
@@ -56,7 +56,7 @@ collision_layer = 16
 collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Wall" unique_id=595142881]
-position = Vector2(173, 30.5)
+position = Vector2(195, 30.5)
 shape = SubResource("RectangleShape2D_aeeqg")
 
 [node name="AwaitPills" type="Area2D" parent="." unique_id=696063565]
@@ -65,13 +65,13 @@ collision_mask = 16
 metadata/pills = []
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AwaitPills" unique_id=1907779909]
-position = Vector2(192, 18.75)
+position = Vector2(214, 18.75)
 shape = SubResource("RectangleShape2D_ajgao")
 
 [node name="BottlesDispenser" type="Node2D" parent="." unique_id=1657589848]
 
 [node name="BottleCheckpoint" type="Area2D" parent="." unique_id=825099995]
-position = Vector2(278, 113)
+position = Vector2(300, 113)
 collision_layer = 16
 collision_mask = 16
 
@@ -79,7 +79,7 @@ collision_mask = 16
 shape = SubResource("RectangleShape2D_m0cgl")
 
 [node name="ValveRotatePoint" type="Area2D" parent="." unique_id=1640924391]
-position = Vector2(218, 85)
+position = Vector2(240, 85)
 collision_layer = 16
 collision_mask = 16
 

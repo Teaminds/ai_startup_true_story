@@ -19,20 +19,19 @@ normal = Vector2(-1, 0)
 font_color = Color(1, 0, 0, 1)
 
 [node name="MiniGameSurveillance" type="Node2D" unique_id=1381318367]
-process_mode = 4
 script = ExtResource("1_vgpa0")
 metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=533556514]
-offset_right = 290.0
+offset_right = 310.0
 offset_bottom = 160.0
 color = Color(0, 1, 1, 1)
 
 [node name="ViewCone" parent="." unique_id=1685676885 instance=ExtResource("2_pd0h2")]
-position = Vector2(145, 160)
+position = Vector2(155, 160)
 
 [node name="Target" parent="." unique_id=1211190485 instance=ExtResource("2_vgpa0")]
-position = Vector2(144, 72)
+position = Vector2(155, 72)
 
 [node name="Borders" type="StaticBody2D" parent="." unique_id=1539295866]
 collision_layer = 2
@@ -50,7 +49,7 @@ position = Vector2(0, 80)
 shape = SubResource("WorldBoundaryShape2D_pd0h2")
 
 [node name="Right" type="CollisionShape2D" parent="Borders" unique_id=26818051]
-position = Vector2(290, 80)
+position = Vector2(310, 80)
 shape = SubResource("WorldBoundaryShape2D_nboms")
 
 [node name="WarningTimer" type="Node2D" parent="." unique_id=2134220867]
@@ -59,9 +58,9 @@ shape = SubResource("WorldBoundaryShape2D_nboms")
 wait_time = 3.0
 
 [node name="Label" type="Label" parent="WarningTimer" unique_id=626671213]
-offset_left = 243.0
+offset_left = 266.0
 offset_top = 4.0
-offset_right = 283.0
+offset_right = 306.0
 offset_bottom = 27.0
 text = "123"
 label_settings = SubResource("LabelSettings_pd0h2")

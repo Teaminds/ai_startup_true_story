@@ -31,14 +31,14 @@ recover_delay = 2.0
 metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=851185113]
-offset_right = 290.0
+offset_right = 310.0
 offset_bottom = 160.0
 color = Color(0, 1, 1, 1)
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=895487253]
 offset_left = 12.0
 offset_top = 8.0
-offset_right = 282.0
+offset_right = 302.0
 offset_bottom = 17.0
 theme_override_styles/background = SubResource("StyleBoxFlat_565ff")
 theme_override_styles/fill = SubResource("StyleBoxFlat_31hfk")
@@ -48,7 +48,7 @@ show_percentage = false
 [node name="IdleProgressBar" type="ProgressBar" parent="." unique_id=605702489]
 offset_left = 12.0
 offset_top = 17.0
-offset_right = 282.0
+offset_right = 302.0
 offset_bottom = 20.0
 theme_override_styles/background = SubResource("StyleBoxFlat_w0yf5")
 theme_override_styles/fill = SubResource("StyleBoxFlat_jrpb8")

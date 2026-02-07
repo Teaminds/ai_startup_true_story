@@ -16,12 +16,16 @@
 script = ExtResource("1_w801w")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1582397406]
-offset_right = 40.0
-offset_bottom = 40.0
+custom_minimum_size = Vector2(590, 0)
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = 960.0
+offset_bottom = 523.0
+grow_horizontal = 2
 
 [node name="ControlPanel" type="HBoxContainer" parent="VBoxContainer" unique_id=237160464]
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 2
 
 [node name="TimeStat" parent="VBoxContainer/ControlPanel" unique_id=2066361508 instance=ExtResource("1_o4m8k")]
 layout_mode = 2
@@ -53,8 +57,10 @@ text = "X"
 
 [node name="MiniGames" type="GridContainer" parent="VBoxContainer" unique_id=1933314386]
 clip_contents = true
-custom_minimum_size = Vector2(960, 540)
 layout_mode = 2
+size_flags_vertical = 10
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 12
 columns = 3
 
 [node name="MiniGamePlace" parent="VBoxContainer/MiniGames" unique_id=1417806633 instance=ExtResource("1_w0o37")]
