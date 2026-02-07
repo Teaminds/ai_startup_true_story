@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://cfra0sw7dajud" path="res://scenes/mini_game_ballons_station/mini_game_ballons_station.tscn" id="7_egq7b"]
 [ext_resource type="PackedScene" uid="uid://cc1focpclspt0" path="res://scenes/mini_game_pills/mini_game_pills.tscn" id="8_l7gcj"]
 [ext_resource type="PackedScene" uid="uid://1q6nrsid0iy3" path="res://scenes/mini_game_toilet/mini_game_toilet.tscn" id="11_7jmug"]
+[ext_resource type="PackedScene" uid="uid://0s2ho2t37la" path="res://scenes/mini_game_locker_room/mini_game_locker_room.tscn" id="11_jbmf1"]
 
 [node name="PlayScreen" type="Node2D" unique_id=37053710]
 script = ExtResource("1_w801w")
@@ -82,7 +83,6 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="MiniGameSurveillance" parent="VBoxContainer/MiniGames/MiniGamePlace4" unique_id=713218003 instance=ExtResource("4_whnem")]
-process_mode = 0
 
 [node name="MiniGamePlace5" parent="VBoxContainer/MiniGames" unique_id=1690821311 instance=ExtResource("1_w0o37")]
 layout_mode = 2
@@ -102,7 +102,7 @@ layout_mode = 2
 [node name="MiniGamePlace8" parent="VBoxContainer/MiniGames" unique_id=76897616 instance=ExtResource("1_w0o37")]
 layout_mode = 2
 
-[node name="MiniGameTass" parent="VBoxContainer/MiniGames/MiniGamePlace8" unique_id=1079476412 instance=ExtResource("6_2qjxh")]
+[node name="MiniGameLockerRoom" parent="VBoxContainer/MiniGames/MiniGamePlace8" unique_id=35837977 instance=ExtResource("11_jbmf1")]
 
 [node name="MiniGamePlace9" parent="VBoxContainer/MiniGames" unique_id=881886326 instance=ExtResource("1_w0o37")]
 layout_mode = 2

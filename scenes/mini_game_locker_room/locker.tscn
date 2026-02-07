@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://0i6rtv2j8m8h"]
+
+[ext_resource type="Script" uid="uid://4k7v3t0j5rdb" path="res://scenes/mini_game_locker_room/locker.gd" id="1_r8rwq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_accgp"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 0.09985284, 0.09985284, 0.6)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rl7ol"]
+size = Vector2(6, 119.000015)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vjhlk"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 1, 0.09985284, 0.6)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r8rwq"]
+size = Vector2(6, 10)
+
+[node name="Locker" type="Control" unique_id=1415030413]
+custom_minimum_size = Vector2(60, 110)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_r8rwq")
+
+[node name="Inside" type="Panel" parent="." unique_id=140757447]
+custom_minimum_size = Vector2(60, 110)
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 50.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_accgp")
+
+[node name="OpenedDoor" type="Polygon2D" parent="." unique_id=1707903138]
+visible = false
+z_index = 10
+position = Vector2(55.637505, 1.0000002)
+color = Color(1, 0, 0, 1)
+polygon = PackedVector2Array(0, 0, 16.0782, -3.3730412, 16.0782, 3.4919472, 16.054382, 132.72603, -0.038433075, 108.27968)
+uv = PackedVector2Array(0, 0, 16, -8.000002, 16, -8.000002, 16, 120.000015, 0, 112)
+
+[node name="Obstacle" type="Area2D" parent="OpenedDoor" unique_id=1024802468]
+collision_layer = 128
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OpenedDoor/Obstacle" unique_id=1606649782]
+position = Vector2(6.3624954, 56.500004)
+scale = Vector2(1, 0.99999994)
+shape = SubResource("RectangleShape2D_rl7ol")
+disabled = true
+
+[node name="ClosingTimer" type="Timer" parent="OpenedDoor" unique_id=956980812]
+wait_time = 0.3
+one_shot = true
+
+[node name="ClosedDoor" type="Panel" parent="." unique_id=1885733542]
+custom_minimum_size = Vector2(60, 110)
+layout_mode = 0
+offset_right = 60.0
+offset_bottom = 110.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vjhlk")
+
+[node name="OpenSensor" type="Area2D" parent="." unique_id=335685887]
+position = Vector2(32, 30)
+collision_layer = 128
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OpenSensor" unique_id=1712527912]
+shape = SubResource("RectangleShape2D_r8rwq")
+
+[connection signal="area_entered" from="OpenedDoor/Obstacle" to="." method="_on_obstacle_area_entered"]
+[connection signal="area_entered" from="OpenSensor" to="." method="_on_open_sensor_area_entered"]

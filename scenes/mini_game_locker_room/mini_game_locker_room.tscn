@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://0s2ho2t37la"]
+
+[ext_resource type="Script" uid="uid://dnrsom8n2uujb" path="res://scenes/mini_game_locker_room/mini_game_locker_room.gd" id="1_1e35d"]
+[ext_resource type="PackedScene" uid="uid://0i6rtv2j8m8h" path="res://scenes/mini_game_locker_room/locker.tscn" id="2_1e35d"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1e35d"]
+radius = 22.0
+height = 152.0
+
+[sub_resource type="Curve2D" id="Curve2D_1e35d"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 400, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_lw2yp"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 109, 0, 0, 0, 0, 0, 109, -15, 0, 0, 0, 0, 109, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_3xf1t"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 169, 0, 0, 0, 0, 0, 169, -15, 0, 0, 0, 0, 169, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_ssyt5"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 229, 0, 0, 0, 0, 0, 229, -15, 0, 0, 0, 0, 229, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_2blb5"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 289, 0, 0, 0, 0, 0, 289, -15, 0, 0, 0, 0, 289, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1e35d"]
+
+[node name="MiniGameLockerRoom" type="Node2D" unique_id=35837977]
+script = ExtResource("1_1e35d")
+metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1842016563]
+offset_right = 310.0
+offset_bottom = 160.0
+color = Color(0, 1, 1, 1)
+
+[node name="FirstRow" type="HBoxContainer" parent="." unique_id=858465182]
+offset_left = 31.0
+offset_top = 7.0
+offset_right = 271.0
+offset_bottom = 117.0
+theme_override_constants/separation = 0
+
+[node name="Locker" parent="FirstRow" unique_id=1415030413 instance=ExtResource("2_1e35d")]
+layout_mode = 2
+
+[node name="Locker2" parent="FirstRow" unique_id=2780869 instance=ExtResource("2_1e35d")]
+layout_mode = 2
+
+[node name="Locker3" parent="FirstRow" unique_id=601177796 instance=ExtResource("2_1e35d")]
+layout_mode = 2
+
+[node name="Locker4" parent="FirstRow" unique_id=979465453 instance=ExtResource("2_1e35d")]
+layout_mode = 2
+
+[node name="Person" type="Node2D" parent="." unique_id=1519261222]
+position = Vector2(-46, 100)
+
+[node name="PersonArea" type="Area2D" parent="Person" unique_id=1611516429]
+collision_layer = 128
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Person/PersonArea" unique_id=85927264]
+position = Vector2(0, 23)
+shape = SubResource("CapsuleShape2D_1e35d")
+
+[node name="PersonDispenser" type="Node2D" parent="." unique_id=1211959102]
+position = Vector2(-45, 99)
+
+[node name="Paths" type="Node2D" parent="PersonDispenser" unique_id=833065965]
+
+[node name="Zero" type="Path2D" parent="PersonDispenser/Paths" unique_id=1092951580]
+curve = SubResource("Curve2D_1e35d")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="PersonDispenser/Paths/Zero" unique_id=1069249033]
+rotates = false
+loop = false
+
+[node name="First" type="Path2D" parent="PersonDispenser/Paths" unique_id=1536100777]
+curve = SubResource("Curve2D_lw2yp")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="PersonDispenser/Paths/First" unique_id=17099593]
+rotates = false
+loop = false
+
+[node name="Second" type="Path2D" parent="PersonDispenser/Paths" unique_id=886787893]
+curve = SubResource("Curve2D_3xf1t")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="PersonDispenser/Paths/Second" unique_id=1956205259]
+rotates = false
+loop = false
+
+[node name="Third" type="Path2D" parent="PersonDispenser/Paths" unique_id=245704901]
+curve = SubResource("Curve2D_ssyt5")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="PersonDispenser/Paths/Third" unique_id=1293992418]
+rotates = false
+loop = false
+
+[node name="Fourth" type="Path2D" parent="PersonDispenser/Paths" unique_id=1631987023]
+curve = SubResource("Curve2D_2blb5")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="PersonDispenser/Paths/Fourth" unique_id=278218626]
+rotates = false
+loop = false
+
+[node name="Endpoint" type="Area2D" parent="PersonDispenser" unique_id=758181289]
+collision_layer = 128
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PersonDispenser/Endpoint" unique_id=48339232]
+position = Vector2(-9, 0)
+shape = SubResource("RectangleShape2D_1e35d")
+
+[connection signal="bumped_into_door" from="FirstRow/Locker" to="." method="_on_locker_bumped_into_door"]
+[connection signal="bumped_into_door" from="FirstRow/Locker2" to="." method="_on_locker_bumped_into_door"]
+[connection signal="bumped_into_door" from="FirstRow/Locker3" to="." method="_on_locker_bumped_into_door"]
+[connection signal="bumped_into_door" from="FirstRow/Locker4" to="." method="_on_locker_bumped_into_door"]
+[connection signal="area_entered" from="PersonDispenser/Endpoint" to="." method="_on_endpoint_area_entered"]
