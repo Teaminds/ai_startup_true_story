@@ -61,8 +61,8 @@ func toggle_fullscreen():
 func do_save() -> void:
 	var simple_save: Dictionary = {
 		"version": "0.0.1",
-		"best_run_milliseconds": time_stat_node.best_run_milliseconds,
-		#"best_run_milliseconds": 0,
+		"best_run": time_stat_node.best_run_seconds,
+		#"best_run": 0,
 		"settings": simple_settings,
 	}
 	var file = FileAccess.open("user://tass_save.json", FileAccess.WRITE)
@@ -82,9 +82,9 @@ func do_load() -> void:
 
 
 func import_save(data: Dictionary) -> void:
-	if data.has("best_run_milliseconds"):
-		var best_run_from_save: int = data.get("best_run_milliseconds")
-		time_stat_node.setup_milliseconds(best_run_from_save)
+	if data.has("best_run"):
+		var best_run_from_save: float = data.get("best_run")
+		time_stat_node.setup(best_run_from_save)
 	if data.has("settings"):
 		var settings_from_save: Dictionary = data.get("settings")
 		if settings_from_save.has("fullscreen"):
