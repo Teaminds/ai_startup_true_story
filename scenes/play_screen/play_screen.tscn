@@ -60,8 +60,8 @@ text = "X"
 clip_contents = true
 layout_mode = 2
 size_flags_vertical = 10
-theme_override_constants/h_separation = 15
-theme_override_constants/v_separation = 12
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 10
 columns = 3
 
 [node name="MiniGamePlace" parent="VBoxContainer/MiniGames" unique_id=1417806633 instance=ExtResource("1_w0o37")]
@@ -108,6 +108,47 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="MiniGameFlower" parent="VBoxContainer/MiniGames/MiniGamePlace9" unique_id=1588891750 instance=ExtResource("3_imsk3")]
+
+[node name="Displays" type="Node2D" parent="." unique_id=444512345]
+z_index = -1
+position = Vector2(155, 115)
+
+[node name="Display" type="Sprite2D" parent="Displays" unique_id=452244241]
+texture = null
+
+[node name="Display2" type="Sprite2D" parent="Displays" unique_id=1548111952]
+position = Vector2(322, 0)
+texture = null
+
+[node name="Display3" type="Sprite2D" parent="Displays" unique_id=391621749]
+position = Vector2(644, 0)
+texture = null
+
+[node name="Display4" type="Sprite2D" parent="Displays" unique_id=1862820675]
+position = Vector2(0, 170)
+texture = null
+
+[node name="Display5" type="Sprite2D" parent="Displays" unique_id=1536711583]
+position = Vector2(322, 170)
+texture = null
+
+[node name="Display6" type="Sprite2D" parent="Displays" unique_id=974817108]
+position = Vector2(644, 170)
+texture = null
+
+[node name="Display7" type="Sprite2D" parent="Displays" unique_id=1242762999]
+position = Vector2(0, 340)
+texture = null
+
+[node name="Display8" type="Sprite2D" parent="Displays" unique_id=1417136596]
+position = Vector2(322, 340)
+texture = null
+
+[node name="Display9" type="Sprite2D" parent="Displays" unique_id=956730867]
+position = Vector2(644, 340)
+texture = null
+
+[node name="Node2D" type="Node2D" parent="." unique_id=2142790082]
 
 [connection signal="settings_changed" from="." to="." method="_on_settings_changed"]
 [connection signal="new_best_run" from="VBoxContainer/ControlPanel/TimeStat" to="." method="_on_time_stat_new_best_run"]

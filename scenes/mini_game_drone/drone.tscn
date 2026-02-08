@@ -1,12 +1,34 @@
-[gd_scene load_steps=3 format=3 uid="uid://cxdej6s37rd0u"]
+[gd_scene format=3 uid="uid://cxdej6s37rd0u"]
 
 [ext_resource type="Script" uid="uid://dh2w3u5wmh05j" path="res://scenes/mini_game_drone/drone.gd" id="1_cy8ls"]
+[ext_resource type="Texture2D" uid="uid://b8fcowxxy574w" path="res://scenes/mini_game_drone/assets/others/kenney_game_assets/tilemap_packed.png" id="2_xaxd5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kop5v"]
-size = Vector2(16, 16)
+size = Vector2(22, 15)
 
-[node name="Drone" type="CharacterBody2D"]
+[node name="Drone" type="CharacterBody2D" unique_id=1542318003]
+scale = Vector2(2, 2)
 script = ExtResource("1_cy8ls")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=542192737]
+position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_kop5v")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1469093260]
+texture = ExtResource("2_xaxd5")
+region_enabled = true
+region_rect = Rect2(341, 271, 22, 17)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D" unique_id=1839852284]
+position = Vector2(-5, -3)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_xaxd5")
+region_enabled = true
+region_rect = Rect2(419, 273, 11, 12)
+
+[node name="Sprite2D" type="Sprite2D" parent="Sprite2D" unique_id=1528179140]
+position = Vector2(-5, 0)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_xaxd5")
+region_enabled = true
+region_rect = Rect2(419, 16, 10, 13)

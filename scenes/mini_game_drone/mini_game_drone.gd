@@ -1,9 +1,9 @@
 extends MiniGame
 
 @export var obstacle_positions: Array[Vector2] = [
-	Vector2(320, 30),
-	Vector2(320, 80),
-	Vector2(320, 125),
+	Vector2(350, 30),
+	Vector2(350, 90),
+	Vector2(350, 135),
 ]
 @export var obstacle_speed: float = 50
 @export var obstacle_timer_from: float = 3
@@ -14,12 +14,15 @@ var time_to_next_obstacle: float
 var obstacle_scene = preload("res://scenes/mini_game_drone/obstacle.tscn")
 
 @onready var obstacles: Node2D = $Obstacles
+@onready var road: Node2D = $Road
 
 
 func _physics_process(delta: float) -> void:
-	time_from_last_obstacle += delta
-	if time_from_last_obstacle >= time_to_next_obstacle:
-		add_obstacle()
+	if can_process():
+		time_from_last_obstacle += delta
+		if time_from_last_obstacle >= time_to_next_obstacle:
+			add_obstacle()
+		road.position.x -= (obstacle_speed * 2) * delta
 
 
 func on_collision() -> void:
@@ -52,3 +55,7 @@ func change_up(new_speed: float) -> void:
 func _on_disappearing_place_area_entered(area: Area2D) -> void:
 	$DisappearingPlace/FreeTimer.start()
 	$DisappearingPlace/FreeTimer.timeout.connect(area.queue_free)
+
+
+func _on_road_end_sensor_area_entered(area: Area2D) -> void:
+	road.position.x = 0

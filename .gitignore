@@ -22,3 +22,6 @@ addons/GDQuest_GDScript_formatter
 .vscode/
 *.code-workspace
 .snapshots/
+
+**/sprites/others/
+**/assets/others/

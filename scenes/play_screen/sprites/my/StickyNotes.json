@@ -1,0 +1,44 @@
+{ "frames": {
+   "StickyNotes (Broken).aseprite": {
+    "frame": { "x": 1, "y": 1, "w": 47, "h": 48 },
+    "rotated": false,
+    "trimmed": true,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 39, "h": 40 },
+    "sourceSize": { "w": 42, "h": 42 },
+    "duration": 100
+   },
+   "StickyNotes (One).aseprite": {
+    "frame": { "x": 50, "y": 1, "w": 48, "h": 49 },
+    "rotated": false,
+    "trimmed": true,
+    "spriteSourceSize": { "x": 1, "y": 1, "w": 40, "h": 41 },
+    "sourceSize": { "w": 42, "h": 42 },
+    "duration": 100
+   },
+   "StickyNotes (Two).aseprite": {
+    "frame": { "x": 100, "y": 1, "w": 47, "h": 46 },
+    "rotated": false,
+    "trimmed": true,
+    "spriteSourceSize": { "x": 1, "y": 1, "w": 39, "h": 38 },
+    "sourceSize": { "w": 42, "h": 42 },
+    "duration": 100
+   }
+ },
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.16.1-x64",
+  "image": "StickyNotes.png",
+  "format": "RGBA8888",
+  "size": { "w": 148, "h": 51 },
+  "scale": "1",
+  "frameTags": [
+  ],
+  "layers": [
+   { "name": "Broken", "opacity": 255, "blendMode": "normal" },
+   { "name": "One", "opacity": 255, "blendMode": "normal" },
+   { "name": "Two", "opacity": 255, "blendMode": "normal" }
+  ],
+  "slices": [
+  ]
+ }
+}

@@ -1,21 +1,54 @@
-[gd_scene load_steps=3 format=3 uid="uid://dlqt40slq81fk"]
+[gd_scene format=3 uid="uid://dlqt40slq81fk"]
 
 [ext_resource type="Script" uid="uid://caeelw8cyg6uh" path="res://scenes/mini_game_drone/obstacle.gd" id="1_xylsg"]
+[ext_resource type="Texture2D" uid="uid://b8fcowxxy574w" path="res://scenes/mini_game_drone/assets/others/kenney_game_assets/tilemap_packed.png" id="2_6rco2"]
+[ext_resource type="Texture2D" uid="uid://cqesjvil1w15x" path="res://scenes/play_screen/sprites/others/kenney_game_assets/tilemap_white_packed.png" id="3_50bax"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pdoxh"]
-height = 50.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_50bax"]
+size = Vector2(22, 14)
 
-[node name="Obstacle" type="Area2D"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8008"]
+atlas = ExtResource("3_50bax")
+region = Rect2(144, 352, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6rco2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8008")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Obstacle" type="Area2D" unique_id=1842398255]
+scale = Vector2(2, 2)
 script = ExtResource("1_xylsg")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("CapsuleShape2D_pdoxh")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1079950644]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_50bax")
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=219452654]
 process_callback = 0
 wait_time = 3.0
 one_shot = true
 autostart = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=137896381]
+texture = ExtResource("2_6rco2")
+region_enabled = true
+region_rect = Rect2(293, 266, 22, 22)
+
+[node name="Warning" type="AnimatedSprite2D" parent="." unique_id=1814081064]
+self_modulate = Color(1, 0.8352941, 0, 1)
+position = Vector2(-34.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_6rco2")
+autoplay = "default"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

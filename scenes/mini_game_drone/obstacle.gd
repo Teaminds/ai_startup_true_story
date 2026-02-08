@@ -14,6 +14,8 @@ var speed_stop: float = 0
 var speed_moving: float
 var state: State = State.ALERT
 
+@onready var warning_node: AnimatedSprite2D = $Warning
+
 
 func _physics_process(delta: float) -> void:
 	if state != State.PAUSE:
@@ -36,6 +38,7 @@ func start() -> void:
 
 func _on_timer_timeout() -> void:
 	start()
+	warning_node.visible = false
 
 
 func _on_body_entered(_body: Node2D) -> void:
