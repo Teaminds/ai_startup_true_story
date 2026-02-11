@@ -114,39 +114,30 @@ z_index = -1
 position = Vector2(155, 115)
 
 [node name="Display" type="Sprite2D" parent="Displays" unique_id=452244241]
-texture = null
 
 [node name="Display2" type="Sprite2D" parent="Displays" unique_id=1548111952]
 position = Vector2(322, 0)
-texture = null
 
 [node name="Display3" type="Sprite2D" parent="Displays" unique_id=391621749]
 position = Vector2(644, 0)
-texture = null
 
 [node name="Display4" type="Sprite2D" parent="Displays" unique_id=1862820675]
 position = Vector2(0, 170)
-texture = null
 
 [node name="Display5" type="Sprite2D" parent="Displays" unique_id=1536711583]
 position = Vector2(322, 170)
-texture = null
 
 [node name="Display6" type="Sprite2D" parent="Displays" unique_id=974817108]
 position = Vector2(644, 170)
-texture = null
 
 [node name="Display7" type="Sprite2D" parent="Displays" unique_id=1242762999]
 position = Vector2(0, 340)
-texture = null
 
 [node name="Display8" type="Sprite2D" parent="Displays" unique_id=1417136596]
 position = Vector2(322, 340)
-texture = null
 
 [node name="Display9" type="Sprite2D" parent="Displays" unique_id=956730867]
 position = Vector2(644, 340)
-texture = null
 
 [node name="Node2D" type="Node2D" parent="." unique_id=2142790082]
 

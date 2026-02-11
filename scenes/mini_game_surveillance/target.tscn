@@ -1,10 +1,333 @@
 [gd_scene format=3 uid="uid://d1s2ufft821kk"]
 
+[ext_resource type="Texture2D" uid="uid://478gubwhsg0x" path="res://scenes/mini_game_surveillance/assets/others/limezu/Dog_Labrador_Brown_16x16.png" id="1_x5ahe"]
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gfsj2"]
+radius = 8.0
+height = 16.0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x5ahe"]
+animation = &"run_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7p5wy"]
+animation = &"run_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hx68o"]
+animation = &"walk_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qripx"]
+animation = &"walk_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4swti"]
+animation = &"run_left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_syv5l"]
+animation = &"run_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jto7i"]
+animation = &"idle_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xseoh"]
+animation = &"idle_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lcoot"]
+animation = &"idle_left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1nm4o"]
+animation = &"idle_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sw4kv"]
+animation = &"walk_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mspky"]
+animation = &"walk_left"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_p1a5l"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_x5ahe")
+blend_point_0/pos = Vector2(0, 0.4)
+blend_point_1/node = SubResource("AnimationNodeAnimation_7p5wy")
+blend_point_1/pos = Vector2(0, -0.4)
+blend_point_2/node = SubResource("AnimationNodeAnimation_4swti")
+blend_point_2/pos = Vector2(-0.3, 0)
+blend_point_3/node = SubResource("AnimationNodeAnimation_syv5l")
+blend_point_3/pos = Vector2(0.3, 0)
+blend_point_4/node = SubResource("AnimationNodeAnimation_jto7i")
+blend_point_4/pos = Vector2(0, -0.02)
+blend_point_5/node = SubResource("AnimationNodeAnimation_xseoh")
+blend_point_5/pos = Vector2(0, 0.02)
+blend_point_6/node = SubResource("AnimationNodeAnimation_lcoot")
+blend_point_6/pos = Vector2(-0.01, 0)
+blend_point_7/node = SubResource("AnimationNodeAnimation_1nm4o")
+blend_point_7/pos = Vector2(0.01, 0)
+blend_point_8/node = SubResource("AnimationNodeAnimation_sw4kv")
+blend_point_8/pos = Vector2(0, -0.03)
+blend_point_9/node = SubResource("AnimationNodeAnimation_mspky")
+blend_point_9/pos = Vector2(-0.02, 0)
+blend_point_10/node = SubResource("AnimationNodeAnimation_hx68o")
+blend_point_10/pos = Vector2(0, 0.03)
+blend_point_11/node = SubResource("AnimationNodeAnimation_qripx")
+blend_point_11/pos = Vector2(0.02, 0)
+min_space = Vector2(-0.5, -0.5)
+max_space = Vector2(0.5, 0.5)
+snap = Vector2(0.01, 0.01)
+blend_mode = 1
+sync = true
+
+[sub_resource type="Animation" id="Animation_7p5wy"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../DogSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [65]
+}
+
+[sub_resource type="Animation" id="Animation_x5ahe"]
+resource_name = "idle_right"
+length = 1.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../DogSprite:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9, 1.2, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [66, 67, 68, 69, 70, 71]
+}
+
+[sub_resource type="Animation" id="Animation_qripx"]
+resource_name = "idle_right"
+length = 1.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../DogSprite:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9, 1.2, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [60, 61, 62, 63, 64, 65]
+}
+
+[sub_resource type="Animation" id="Animation_hx68o"]
+resource_name = "idle_right"
+length = 1.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../DogSprite:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9, 1.2, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [48, 49, 51, 51, 52, 53]
+}
+
+[sub_resource type="Animation" id="Animation_4swti"]
+resource_name = "idle_right"
+length = 1.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../DogSprite:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9, 1.2, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [54, 55, 56, 57, 58, 59]
+}
+
+[sub_resource type="Animation" id="Animation_1nm4o"]
+resource_name = "walk_down"
+length = 1.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../DogSprite:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9, 1.2, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [162, 163, 164, 165, 166, 167]
+}
+
+[sub_resource type="Animation" id="Animation_sw4kv"]
+resource_name = "idle_right"
+length = 1.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../DogSprite:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9, 1.2, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [156, 157, 158, 159, 160, 161]
+}
+
+[sub_resource type="Animation" id="Animation_mspky"]
+resource_name = "idle_right"
+length = 1.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../DogSprite:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9, 1.2, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [144, 145, 146, 147, 148, 149]
+}
+
+[sub_resource type="Animation" id="Animation_p1a5l"]
+resource_name = "idle_right"
+length = 1.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../DogSprite:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9, 1.2, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [150, 151, 152, 153, 154, 155]
+}
+
+[sub_resource type="Animation" id="Animation_syv5l"]
+resource_name = "walk_down"
+length = 1.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../DogSprite:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9, 1.2, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [114, 115, 116, 117, 118, 119]
+}
+
+[sub_resource type="Animation" id="Animation_jto7i"]
+resource_name = "idle_right"
+length = 1.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../DogSprite:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9, 1.2, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [108, 109, 110, 111, 112, 113]
+}
+
+[sub_resource type="Animation" id="Animation_xseoh"]
+resource_name = "idle_right"
+length = 1.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../DogSprite:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9, 1.2, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [96, 97, 98, 99, 100, 101]
+}
+
+[sub_resource type="Animation" id="Animation_lcoot"]
+resource_name = "idle_right"
+length = 1.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../DogSprite:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9, 1.2, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [102, 103, 104, 105, 106, 107]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qripx"]
+_data = {
+&"RESET": SubResource("Animation_7p5wy"),
+&"idle_down": SubResource("Animation_x5ahe"),
+&"idle_left": SubResource("Animation_qripx"),
+&"idle_right": SubResource("Animation_hx68o"),
+&"idle_up": SubResource("Animation_4swti"),
+&"run_down": SubResource("Animation_1nm4o"),
+&"run_left": SubResource("Animation_sw4kv"),
+&"run_right": SubResource("Animation_mspky"),
+&"run_up": SubResource("Animation_p1a5l"),
+&"walk_down": SubResource("Animation_syv5l"),
+&"walk_left": SubResource("Animation_jto7i"),
+&"walk_right": SubResource("Animation_xseoh"),
+&"walk_up": SubResource("Animation_lcoot")
+}
 
 [node name="Target" type="Area2D" unique_id=684951746]
 collision_layer = 2
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1095244564]
+rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_gfsj2")
+
+[node name="DogSprite" type="Sprite2D" parent="." unique_id=1218458821]
+texture = ExtResource("1_x5ahe")
+hframes = 24
+vframes = 13
+frame = 65
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1475421250]
+root_node = NodePath(".")
+tree_root = SubResource("AnimationNodeBlendSpace2D_p1a5l")
+anim_player = NodePath("../AnimationPlayer")
+parameters/blend_position = Vector2(0.0023828745, -0.37450194)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=840862844]
+root_node = NodePath("../AnimationTree")
+libraries/ = SubResource("AnimationLibrary_qripx")

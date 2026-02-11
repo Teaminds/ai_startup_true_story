@@ -25,3 +25,4 @@ addons/GDQuest_GDScript_formatter
 
 **/sprites/others/
 **/assets/others/
+*.tmp

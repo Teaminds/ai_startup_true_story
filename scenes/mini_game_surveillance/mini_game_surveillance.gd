@@ -9,8 +9,13 @@ var time_to_wait_max: float = 10
 var target_speed: float = 30
 var tween: Tween
 var mouse_x_axis := 0.0
+var target_previous_position: Vector2
+var target_movement: Vector2
 
 @onready var view_cone = $ViewCone
+@onready var view_cone_animation = $ViewCone/AnimationPlayer
+@onready var target: Area2D = $Target
+@onready var target_animation_tree: AnimationTree = $Target/AnimationTree
 
 
 func _ready() -> void:
@@ -21,6 +26,14 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if can_process():
 		$WarningTimer/Label.text = "%.2f" % $WarningTimer/Timer.time_left
+
+
+func _physics_process(_delta: float) -> void:
+	if can_process():
+		target_movement = target.position - target_previous_position
+		target_animation_tree.set("parameters/blend_position", target_movement)
+		target_previous_position = target.position
+		print(target_animation_tree.get("parameters/blend_position"))
 
 
 func _input(event):
@@ -53,6 +66,7 @@ func get_random_time_to_wait() -> float:
 
 
 func start_stranding() -> void:
+	target_previous_position = target.position
 	var destination_point: Vector2 = get_random_point()
 	var distance: float = position.distance_to(destination_point)
 	var time_to_new_pos: float = distance / target_speed
@@ -64,7 +78,7 @@ func start_stranding() -> void:
 	tween.set_ease(Tween.EASE_OUT)
 
 	tween.tween_property(
-		$Target,
+		target,
 		"position",
 		destination_point,
 		time_to_new_pos,
@@ -75,14 +89,20 @@ func start_stranding() -> void:
 	tween.finished.connect(start_stranding)
 
 
+func flashing() -> void:
+	pass
+
+
 func _on_target_area_exited(_area: Area2D) -> void:
 	$WarningTimer/Timer.start()
-	$WarningTimer/Label.visible = true
+	view_cone_animation.play_section("flashing")
+	#$WarningTimer/Label.visible = true
 
 
 func _on_target_area_entered(_area: Area2D) -> void:
 	$WarningTimer/Timer.stop()
-	$WarningTimer/Label.visible = false
+	view_cone_animation.play_section("calm")
+	#$WarningTimer/Label.visible = false
 
 
 func _on_warning_timer_timer_timeout() -> void:

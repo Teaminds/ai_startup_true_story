@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://b0byh0vrxcvbt"]
 
 [ext_resource type="Script" uid="uid://dukjb073h0apo" path="res://scenes/mini_game_cucumbers_sorter/boxes.gd" id="1_iyoxj"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_l1rl0"]
-size = Vector2(20, 5)
+[ext_resource type="Texture2D" uid="uid://bty21tyaie2an" path="res://scenes/mini_game_cucumbers_sorter/assets/others/limezu/Hay_Manger_Horizontal_Empty_16x16.png" id="2_1m7se"]
+[ext_resource type="Texture2D" uid="uid://dtc2l0cnmpdc6" path="res://scenes/mini_game_cucumbers_sorter/assets/my/CucumbersBunches.png" id="3_2jcv3"]
+[ext_resource type="Texture2D" uid="uid://dvulh08ya3g0f" path="res://scenes/mini_game_cucumbers_sorter/assets/my/Cucumbers.png" id="3_e4slk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0urqk"]
 size = Vector2(40, 17)
@@ -11,24 +11,16 @@ size = Vector2(40, 17)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d4aia"]
 size = Vector2(40, 17)
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_iyoxj"]
-size = Vector2(20, 5)
-
 [node name="Boxes" type="Node2D" unique_id=1845691705]
 script = ExtResource("1_iyoxj")
 
 [node name="BoxShort" type="Node2D" parent="." unique_id=1757693020]
 
 [node name="ColorRect" type="ColorRect" parent="BoxShort" unique_id=759550556]
+visible = false
 offset_right = 40.0
 offset_bottom = 19.0
 color = Color(0, 1, 0, 1)
-metadata/_edit_use_anchors_ = true
-
-[node name="ShortSprite2D" type="Sprite2D" parent="BoxShort" unique_id=449655134]
-position = Vector2(19, 10)
-scale = Vector2(0.29999998, 1)
-texture = SubResource("PlaceholderTexture2D_l1rl0")
 
 [node name="Area2D" type="Area2D" parent="BoxShort" unique_id=1652880530]
 collision_layer = 8
@@ -38,17 +30,30 @@ collision_mask = 8
 position = Vector2(20, 10.5)
 shape = SubResource("RectangleShape2D_0urqk")
 
+[node name="BoxSprite" type="Sprite2D" parent="BoxShort" unique_id=1643125400]
+position = Vector2(20, 8.5)
+scale = Vector2(1.375, 1.375)
+texture = ExtResource("2_1m7se")
+
+[node name="ShortSprite2D" type="Sprite2D" parent="BoxShort" unique_id=449655134]
+position = Vector2(23, 13)
+texture = ExtResource("3_e4slk")
+hframes = 3
+frame = 2
+
+[node name="ShortBunchSprite" type="Sprite2D" parent="BoxShort" unique_id=140032858]
+position = Vector2(19, 8)
+texture = ExtResource("3_2jcv3")
+hframes = 3
+
 [node name="BoxLong" type="Node2D" parent="." unique_id=2060726441]
 position = Vector2(40, 0)
 
 [node name="ColorRect" type="ColorRect" parent="BoxLong" unique_id=911635001]
+visible = false
 offset_right = 40.0
 offset_bottom = 19.0
 color = Color(1, 0, 0, 1)
-
-[node name="LongSprite2D" type="Sprite2D" parent="BoxLong" unique_id=8520500]
-position = Vector2(21, 10)
-texture = SubResource("PlaceholderTexture2D_l1rl0")
 
 [node name="Area2D" type="Area2D" parent="BoxLong" unique_id=951350380]
 collision_layer = 8
@@ -58,19 +63,30 @@ collision_mask = 8
 position = Vector2(20, 10.5)
 shape = SubResource("RectangleShape2D_d4aia")
 
+[node name="BoxSprite" type="Sprite2D" parent="BoxLong" unique_id=2091519905]
+position = Vector2(20, 8.5)
+scale = Vector2(1.375, 1.375)
+texture = ExtResource("2_1m7se")
+
+[node name="LongBunchSprite" type="Sprite2D" parent="BoxLong" unique_id=1157149559]
+position = Vector2(20, 8)
+texture = ExtResource("3_2jcv3")
+hframes = 3
+frame = 1
+
+[node name="ShortSprite2D" type="Sprite2D" parent="BoxLong" unique_id=1687822462]
+position = Vector2(21, 13)
+texture = ExtResource("3_e4slk")
+hframes = 3
+
 [node name="BoxFat" type="Node2D" parent="." unique_id=1347371430]
 position = Vector2(80, 0)
 
 [node name="ColorRect" type="ColorRect" parent="BoxFat" unique_id=24104031]
+visible = false
 offset_right = 40.0
 offset_bottom = 19.0
 color = Color(1, 1, 0, 1)
-
-[node name="FatSprite2D" type="Sprite2D" parent="BoxFat" unique_id=1049483238]
-modulate = Color(1, 1, 0, 1)
-position = Vector2(21, 10)
-scale = Vector2(0.29999998, 1)
-texture = SubResource("PlaceholderTexture2D_iyoxj")
 
 [node name="Area2D" type="Area2D" parent="BoxFat" unique_id=160224831]
 collision_layer = 8
@@ -79,6 +95,24 @@ collision_mask = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BoxFat/Area2D" unique_id=610201560]
 position = Vector2(20, 10.5)
 shape = SubResource("RectangleShape2D_d4aia")
+
+[node name="BoxSprite" type="Sprite2D" parent="BoxFat" unique_id=2128303524]
+position = Vector2(20, 8.5)
+scale = Vector2(1.375, 1.375)
+texture = ExtResource("2_1m7se")
+
+[node name="ShortBunchSprite" type="Sprite2D" parent="BoxFat" unique_id=892774331]
+position = Vector2(19, 8)
+texture = ExtResource("3_2jcv3")
+hframes = 3
+frame = 2
+
+[node name="ShortSprite2D" type="Sprite2D" parent="BoxFat" unique_id=2089727315]
+position = Vector2(20, 15.000002)
+scale = Vector2(0.54761904, 0.54761904)
+texture = ExtResource("3_e4slk")
+hframes = 3
+frame = 1
 
 [connection signal="area_entered" from="BoxShort/Area2D" to="." method="_on_short_area_entered"]
 [connection signal="area_entered" from="BoxLong/Area2D" to="." method="_on_long_area_entered"]
