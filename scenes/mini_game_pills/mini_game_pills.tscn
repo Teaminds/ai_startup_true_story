@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bbloq4ry6pcbe" path="res://scenes/mini_game_pills/mini_game_pills.gd" id="1_ajgao"]
 [ext_resource type="PackedScene" uid="uid://dr3f26t7exkc3" path="res://scenes/mini_game_pills/cross_valve.tscn" id="2_m0cgl"]
+[ext_resource type="Texture2D" uid="uid://cnecnjcf6dcac" path="res://scenes/play_screen/sprites/my/StickyNotes.png" id="3_ajgao"]
+[ext_resource type="Texture2D" uid="uid://3f0lg2eehjbn" path="res://scenes/play_screen/sprites/others/kenney_game_assets/tilemap_black_packed.png" id="4_wufgo"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_aeeqg"]
 
@@ -111,6 +113,20 @@ shape = SubResource("RectangleShape2D_a8xy4")
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="KillZone" unique_id=936250127]
 position = Vector2(145.5, 231.75)
 shape = SubResource("RectangleShape2D_uorov")
+
+[node name="StickyNote" type="Sprite2D" parent="." unique_id=471884868]
+position = Vector2(156, 27)
+texture = ExtResource("3_ajgao")
+hframes = 3
+frame = 2
+
+[node name="rmb" type="Sprite2D" parent="StickyNote" unique_id=1345146087]
+rotation = 0.034906585
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("4_wufgo")
+hframes = 34
+vframes = 24
+frame = 77
 
 [connection signal="area_entered" from="AwaitPills" to="." method="_on_await_pills_area_entered"]
 [connection signal="area_exited" from="AwaitPills" to="." method="_on_await_pills_area_exited"]

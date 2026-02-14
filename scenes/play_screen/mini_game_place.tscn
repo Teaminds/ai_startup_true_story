@@ -1,9 +1,16 @@
 [gd_scene format=3 uid="uid://dp0o1pgijex0t"]
 
 [ext_resource type="Script" uid="uid://cm46elqeb0bv0" path="res://scenes/play_screen/mini_game_place.gd" id="1_hyhw5"]
+[ext_resource type="Shader" uid="uid://bnmfbsbqm8flq" path="res://scenes/play_screen/pixeleration.gdshader" id="2_40lm2"]
+[ext_resource type="Texture2D" uid="uid://d2w48ej6r38k2" path="res://scenes/play_screen/sprites/others/limezu/Premade_Character_48x48_03.png" id="2_e8vg8"]
+[ext_resource type="Texture2D" uid="uid://cwtx72fniplfx" path="res://scenes/play_screen/sprites/others/limezu/UI_48x48.png" id="3_wa0lf"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_hyhw5"]
 blend_mode = 3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wa0lf"]
+shader = ExtResource("2_40lm2")
+shader_parameter/pixel_size = 8.0
 
 [sub_resource type="Animation" id="Animation_g501i"]
 length = 0.001
@@ -42,6 +49,122 @@ _data = {
 &"Start": SubResource("Animation_hyhw5")
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_wa0lf"]
+atlas = ExtResource("2_e8vg8")
+region = Rect2(912, 1169, 48, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40lm2"]
+atlas = ExtResource("2_e8vg8")
+region = Rect2(2304, 1169, 48, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5ecl"]
+atlas = ExtResource("2_e8vg8")
+region = Rect2(2352, 1169, 48, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbeg5"]
+atlas = ExtResource("2_e8vg8")
+region = Rect2(2400, 1169, 48, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bq3j4"]
+atlas = ExtResource("2_e8vg8")
+region = Rect2(192, 1558, 48, 82)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ho3ex"]
+atlas = ExtResource("2_e8vg8")
+region = Rect2(240, 1558, 48, 82)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sytwb"]
+atlas = ExtResource("2_e8vg8")
+region = Rect2(288, 1558, 48, 82)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hf5rh"]
+atlas = ExtResource("2_e8vg8")
+region = Rect2(336, 1558, 48, 82)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mnpgr"]
+animations = [{
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_wa0lf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40lm2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5ecl")
+}, {
+"duration": 50.0,
+"texture": SubResource("AtlasTexture_pbeg5")
+}],
+"loop": false,
+"name": &"leaving",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bq3j4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ho3ex")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sytwb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hf5rh")
+}],
+"loop": true,
+"name": &"working",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ge83"]
+atlas = ExtResource("3_wa0lf")
+region = Rect2(528, 402, 48, 61)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qo871"]
+atlas = ExtResource("3_wa0lf")
+region = Rect2(576, 402, 48, 61)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mnpgr"]
+atlas = ExtResource("3_wa0lf")
+region = Rect2(432, 402, 48, 61)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3xb7"]
+atlas = ExtResource("3_wa0lf")
+region = Rect2(480, 402, 48, 61)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ne308"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ge83")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qo871")
+}],
+"loop": true,
+"name": &"continuing",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mnpgr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3xb7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ge83")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qo871")
+}],
+"loop": false,
+"name": &"start",
+"speed": 5.0
+}]
+
 [node name="MiniGamePlace" type="PanelContainer" unique_id=76897616]
 clip_contents = true
 custom_minimum_size = Vector2(310, 160)
@@ -57,15 +180,18 @@ material = SubResource("CanvasItemMaterial_hyhw5")
 layout_mode = 2
 
 [node name="Awaiting" type="ColorRect" parent="." unique_id=1972287674]
+visible = false
 z_index = 10
 y_sort_enabled = true
+material = SubResource("ShaderMaterial_wa0lf")
 layout_mode = 2
-color = Color(1, 1, 0, 1)
+color = Color(1, 1, 1, 0)
 
 [node name="AwaitingTimer" type="Timer" parent="Awaiting" unique_id=1438922651]
 one_shot = true
 
 [node name="Starting" type="ColorRect" parent="." unique_id=1251833760]
+visible = false
 z_index = 9
 layout_mode = 2
 color = Color(0, 0, 0, 0.45882353)
@@ -88,5 +214,27 @@ libraries/ = SubResource("AnimationLibrary_e8vg8")
 wait_time = 3.0
 one_shot = true
 
+[node name="Operator" type="Node2D" parent="." unique_id=841402341]
+visible = false
+z_index = 10
+position = Vector2(154, 114.00001)
+scale = Vector2(2.5, 2.5)
+
+[node name="PersonAnimation" type="AnimatedSprite2D" parent="Operator" unique_id=1441826711]
+sprite_frames = SubResource("SpriteFrames_mnpgr")
+animation = &"working"
+autoplay = "working"
+frame_progress = 0.19745883
+
+[node name="Swearing" type="AnimatedSprite2D" parent="Operator" unique_id=1801981370]
+position = Vector2(43.6, -27.200005)
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_ne308")
+animation = &"start"
+autoplay = "start"
+frame = 3
+frame_progress = 1.0
+
 [connection signal="timeout" from="Awaiting/AwaitingTimer" to="." method="_on_awaiting_timer_timeout"]
 [connection signal="timeout" from="Starting/StartingTimer" to="." method="_on_starting_timer_timeout"]
+[connection signal="animation_finished" from="Operator/Swearing" to="." method="_on_swearing_animation_finished"]

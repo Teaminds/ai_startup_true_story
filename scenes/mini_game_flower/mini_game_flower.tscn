@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dvwaxc68i7pp3" path="res://scenes/mini_game_flower/mini_game_flower.gd" id="1_rdoi4"]
 [ext_resource type="PackedScene" uid="uid://bdi1ojie6olfo" path="res://scenes/mini_game_flower/flower.tscn" id="2_rdoi4"]
+[ext_resource type="Texture2D" uid="uid://cnecnjcf6dcac" path="res://scenes/play_screen/sprites/my/StickyNotes.png" id="3_qk2qa"]
+[ext_resource type="Texture2D" uid="uid://3f0lg2eehjbn" path="res://scenes/play_screen/sprites/others/kenney_game_assets/tilemap_black_packed.png" id="4_2qt2t"]
 
 [node name="MiniGameFlower" type="Node2D" unique_id=55064276]
 script = ExtResource("1_rdoi4")
@@ -14,3 +16,35 @@ color = Color(0, 1, 1, 1)
 
 [node name="Flower" parent="." unique_id=1350883023 instance=ExtResource("2_rdoi4")]
 position = Vector2(155, 73)
+
+[node name="StickyNote" type="Sprite2D" parent="." unique_id=1162192973]
+position = Vector2(236, 25)
+texture = ExtResource("3_qk2qa")
+hframes = 3
+frame = 2
+
+[node name="Node2D" type="Node2D" parent="StickyNote" unique_id=861227974]
+position = Vector2(-5, -4)
+rotation = 0.06981317
+scale = Vector2(0.7, 0.7)
+
+[node name="Space1" type="Sprite2D" parent="StickyNote/Node2D" unique_id=1239385089]
+position = Vector2(-7, 3)
+texture = ExtResource("4_2qt2t")
+hframes = 34
+vframes = 24
+frame = 235
+
+[node name="Space2" type="Sprite2D" parent="StickyNote/Node2D" unique_id=1089172308]
+position = Vector2(8, 3)
+texture = ExtResource("4_2qt2t")
+hframes = 34
+vframes = 24
+frame = 236
+
+[node name="Space3" type="Sprite2D" parent="StickyNote/Node2D" unique_id=1140255474]
+position = Vector2(23, 3)
+texture = ExtResource("4_2qt2t")
+hframes = 34
+vframes = 24
+frame = 237

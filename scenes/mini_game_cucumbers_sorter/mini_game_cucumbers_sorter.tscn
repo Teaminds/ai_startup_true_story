@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://b30yxne3nh8li" path="res://scenes/mini_game_cucumbers_sorter/belt_elem_r_dl_2.tscn" id="9_d4aia"]
 [ext_resource type="PackedScene" uid="uid://doeoq2ak1t0fu" path="res://scenes/mini_game_cucumbers_sorter/belt_elem_r_dr_2.tscn" id="10_l7fh6"]
 [ext_resource type="Texture2D" uid="uid://bc0m7wf3e3xpl" path="res://scenes/mini_game_cucumbers_sorter/assets/others/limezu/Modern_Office_32x32.png" id="11_ehxyu"]
+[ext_resource type="Texture2D" uid="uid://cnecnjcf6dcac" path="res://scenes/play_screen/sprites/my/StickyNotes.png" id="13_53kjm"]
+[ext_resource type="Texture2D" uid="uid://3f0lg2eehjbn" path="res://scenes/play_screen/sprites/others/kenney_game_assets/tilemap_black_packed.png" id="14_gtk11"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ehxyu"]
 texture = ExtResource("2_l7fh6")
@@ -2874,6 +2876,28 @@ position = Vector2(132, 80)
 
 [node name="StartSpawnPoint7" type="Node2D" parent="StarSpawnPoints" unique_id=1010324218]
 position = Vector2(57, 112)
+
+[node name="StickyNote" type="Sprite2D" parent="." unique_id=608601736]
+position = Vector2(292, 106)
+texture = ExtResource("13_53kjm")
+hframes = 3
+frame = 1
+
+[node name="D" type="Sprite2D" parent="StickyNote" unique_id=167617638]
+position = Vector2(8, 2)
+rotation = -0.05235988
+texture = ExtResource("14_gtk11")
+hframes = 34
+vframes = 24
+frame = 122
+
+[node name="A" type="Sprite2D" parent="StickyNote" unique_id=279051740]
+position = Vector2(-7, 3)
+rotation = -0.05235988
+texture = ExtResource("14_gtk11")
+hframes = 34
+vframes = 24
+frame = 120
 
 [connection signal="box_income_fat" from="Boxes" to="." method="_on_boxes_box_income_fat"]
 [connection signal="box_income_long" from="Boxes" to="." method="_on_boxes_box_income_long"]

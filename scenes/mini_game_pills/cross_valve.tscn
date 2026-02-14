@@ -13,6 +13,18 @@ script = ExtResource("1_r14m8")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=5299564]
 shape = SubResource("RectangleShape2D_eiyf3")
 
+[node name="ColorRect" type="ColorRect" parent="CollisionShape2D" unique_id=1205280741]
+offset_left = -35.0
+offset_top = -2.0
+offset_right = 35.0
+offset_bottom = 2.0
+
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1716037583]
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_eiyf3")
+
+[node name="ColorRect" type="ColorRect" parent="CollisionShape2D2" unique_id=555434756]
+offset_left = -35.0
+offset_top = -2.0
+offset_right = 35.0
+offset_bottom = 2.0

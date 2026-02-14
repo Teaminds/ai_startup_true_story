@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://brkh2wmlryqah" path="res://scenes/mini_game_surveillance/assets/others/limezu/2_Fences_16x16.png" id="3_3v4i3"]
 [ext_resource type="Texture2D" uid="uid://b6y462ar4w255" path="res://scenes/mini_game_surveillance/assets/others/limezu/3_Props_and_Buildings_16x16.png" id="4_i147y"]
 [ext_resource type="Texture2D" uid="uid://b6qmia7qw1u76" path="res://scenes/mini_game_surveillance/assets/others/limezu/1_Terrains_16x16.png" id="4_nboms"]
+[ext_resource type="Texture2D" uid="uid://cnecnjcf6dcac" path="res://scenes/play_screen/sprites/my/StickyNotes.png" id="7_i43dk"]
+[ext_resource type="Texture2D" uid="uid://3f0lg2eehjbn" path="res://scenes/play_screen/sprites/others/kenney_game_assets/tilemap_black_packed.png" id="8_thqih"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3v4i3"]
 texture = ExtResource("4_nboms")
@@ -3536,6 +3538,28 @@ text = "123"
 label_settings = SubResource("LabelSettings_pd0h2")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="StickyNote" type="Sprite2D" parent="." unique_id=218996031]
+position = Vector2(198, 140)
+texture = ExtResource("7_i43dk")
+hframes = 3
+frame = 2
+
+[node name="ArrowsH" type="Sprite2D" parent="StickyNote" unique_id=1439007703]
+position = Vector2(0.5, 8)
+rotation = 0.017453292
+texture = ExtResource("8_thqih")
+hframes = 34
+vframes = 24
+frame = 611
+
+[node name="Mouse" type="Sprite2D" parent="StickyNote" unique_id=207718185]
+position = Vector2(1, -6)
+rotation = 0.017453292
+texture = ExtResource("8_thqih")
+hframes = 34
+vframes = 24
+frame = 79
 
 [connection signal="area_entered" from="Target" to="." method="_on_target_area_entered"]
 [connection signal="area_exited" from="Target" to="." method="_on_target_area_exited"]

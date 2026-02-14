@@ -7,6 +7,7 @@ var simple_settings: Dictionary = {
 	"sound": true,
 }
 
+@onready var centered_control: Control = $CenteredControl
 @onready var time_stat_node: HBoxContainer = $VBoxContainer/ControlPanel/TimeStat
 @onready var mini_game_place_1_node: PanelContainer = $VBoxContainer/MiniGames/MiniGamePlace
 @onready var mini_game_place_2_node: PanelContainer = $VBoxContainer/MiniGames/MiniGamePlace2
@@ -32,6 +33,9 @@ var simple_settings: Dictionary = {
 
 func _ready() -> void:
 	do_load()
+	pause_all_mini_games()
+	time_stat_node.pause()
+	centered_control.visible = true
 
 
 func pause_all_mini_games() -> void:
@@ -106,6 +110,7 @@ func apply_settings() -> void:
 func _on_any_mini_game_place_failed() -> void:
 	pause_all_mini_games()
 	time_stat_node.pause()
+	centered_control.visible = true
 
 
 func _on_restart_pressed() -> void:
@@ -130,3 +135,8 @@ func _on_exit_pressed() -> void:
 
 func _on_itch_io_pressed() -> void:
 	OS.shell_open("https://teaminds.itch.io")
+
+
+func _on_restart_central_button_pressed() -> void:
+	restart_all_mini_games()
+	centered_control.visible = false

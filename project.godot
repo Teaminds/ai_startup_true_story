@@ -18,7 +18,8 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="True AI-startup story"
+config/name="AI Startup True Story"
+config/version="0.3.0"
 run/main_scene="uid://gc1eexl3xgkt"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"

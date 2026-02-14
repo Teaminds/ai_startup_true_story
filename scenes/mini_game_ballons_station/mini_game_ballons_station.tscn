@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://dsak7uxjnrbah" path="res://scenes/mini_game_ballons_station/mini_game_ballons_station.gd" id="1_0hai2"]
 [ext_resource type="PackedScene" uid="uid://82g4622bmqtj" path="res://scenes/mini_game_ballons_station/pump.tscn" id="2_8htqm"]
 [ext_resource type="PackedScene" uid="uid://cc6tghx85c13b" path="res://scenes/mini_game_ballons_station/baloon.tscn" id="3_poycq"]
+[ext_resource type="Texture2D" uid="uid://cnecnjcf6dcac" path="res://scenes/play_screen/sprites/my/StickyNotes.png" id="4_sunjc"]
+[ext_resource type="Texture2D" uid="uid://3f0lg2eehjbn" path="res://scenes/play_screen/sprites/others/kenney_game_assets/tilemap_black_packed.png" id="5_yef63"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_poycq"]
 bg_color = Color(1, 0, 0, 1)
@@ -43,6 +45,28 @@ success_treshold = 0.1
 timer_value = 7.0
 stylebox_fail = SubResource("StyleBoxFlat_poycq")
 stylebox_success = SubResource("StyleBoxFlat_53toe")
+
+[node name="StickyNote" type="Sprite2D" parent="." unique_id=16007712]
+position = Vector2(33, 34)
+texture = ExtResource("4_sunjc")
+hframes = 3
+frame = 2
+
+[node name="ArrowsH" type="Sprite2D" parent="StickyNote" unique_id=1682510266]
+position = Vector2(8.138401, -0.86159897)
+rotation = 1.5882496
+texture = ExtResource("5_yef63")
+hframes = 34
+vframes = 24
+frame = 611
+
+[node name="Mouse" type="Sprite2D" parent="StickyNote" unique_id=1181234154]
+position = Vector2(-3.861599, -0.86159897)
+rotation = 0.017453292
+texture = ExtResource("5_yef63")
+hframes = 34
+vframes = 24
+frame = 79
 
 [connection signal="pump" from="Pump" to="." method="_on_pump_pump"]
 [connection signal="burst" from="Baloon" to="." method="_on_baloon_burst"]

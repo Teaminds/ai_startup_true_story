@@ -36,4 +36,3 @@ func _on_open_sensor_area_entered(_area: Area2D) -> void:
 
 func _on_obstacle_area_entered(_area: Area2D) -> void:
 	bumped_into_door.emit()
-	print("буньк")

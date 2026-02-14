@@ -8,6 +8,7 @@
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bp3x2"]
 texture = ExtResource("5_47g8w")
+use_texture_padding = false
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -560,19 +561,19 @@ shape = SubResource("RectangleShape2D_p0k2v")
 wait_time = 3.0
 
 [node name="StickyNote" type="Sprite2D" parent="." unique_id=1445290059]
-position = Vector2(271, 28)
+position = Vector2(99, 22)
 texture = ExtResource("3_j0suc")
 hframes = 3
 
 [node name="S" type="Sprite2D" parent="StickyNote" unique_id=1637186003]
-position = Vector2(8, 7)
+position = Vector2(5, 9)
 texture = ExtResource("4_j0suc")
 hframes = 34
 vframes = 24
 frame = 121
 
 [node name="W" type="Sprite2D" parent="StickyNote" unique_id=582839832]
-position = Vector2(-7, -6)
+position = Vector2(-3, -6)
 texture = ExtResource("4_j0suc")
 hframes = 34
 vframes = 24

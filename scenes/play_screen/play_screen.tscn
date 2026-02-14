@@ -12,6 +12,13 @@
 [ext_resource type="PackedScene" uid="uid://cc1focpclspt0" path="res://scenes/mini_game_pills/mini_game_pills.tscn" id="8_l7gcj"]
 [ext_resource type="PackedScene" uid="uid://1q6nrsid0iy3" path="res://scenes/mini_game_toilet/mini_game_toilet.tscn" id="11_7jmug"]
 [ext_resource type="PackedScene" uid="uid://0s2ho2t37la" path="res://scenes/mini_game_locker_room/mini_game_locker_room.tscn" id="11_jbmf1"]
+[ext_resource type="Texture2D" uid="uid://cla6oqmy5p4ra" path="res://scenes/play_screen/sprites/my/Display.png" id="13_ku3ux"]
+[ext_resource type="Texture2D" uid="uid://cqesjvil1w15x" path="res://scenes/play_screen/sprites/others/kenney_game_assets/tilemap_white_packed.png" id="14_dsrg5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_emave"]
+atlas = ExtResource("14_dsrg5")
+region = Rect2(434, 242, 11, 11)
+filter_clip = true
 
 [node name="PlayScreen" type="Node2D" unique_id=37053710]
 script = ExtResource("1_w801w")
@@ -40,6 +47,7 @@ layout_mode = 2
 text = "F"
 
 [node name="Mute" type="Button" parent="VBoxContainer/ControlPanel/Controls" unique_id=1487940603]
+visible = false
 layout_mode = 2
 toggle_mode = true
 text = "M"
@@ -66,46 +74,56 @@ columns = 3
 
 [node name="MiniGamePlace" parent="VBoxContainer/MiniGames" unique_id=1417806633 instance=ExtResource("1_w0o37")]
 layout_mode = 2
+awaiting_timer = 165.0
 
 [node name="MiniGamePills" parent="VBoxContainer/MiniGames/MiniGamePlace" unique_id=1368090619 instance=ExtResource("8_l7gcj")]
 
 [node name="MiniGamePlace2" parent="VBoxContainer/MiniGames" unique_id=1889726648 instance=ExtResource("1_w0o37")]
 layout_mode = 2
+awaiting_timer = 15.0
 
 [node name="MiniGameCucumbersSorter" parent="VBoxContainer/MiniGames/MiniGamePlace2" unique_id=1360922615 instance=ExtResource("5_61m1y")]
 
 [node name="MiniGamePlace3" parent="VBoxContainer/MiniGames" unique_id=635974103 instance=ExtResource("1_w0o37")]
 layout_mode = 2
+awaiting_timer = 45.0
 
 [node name="MiniGameToilet" parent="VBoxContainer/MiniGames/MiniGamePlace3" unique_id=61399488 instance=ExtResource("11_7jmug")]
 
 [node name="MiniGamePlace4" parent="VBoxContainer/MiniGames" unique_id=437056038 instance=ExtResource("1_w0o37")]
 layout_mode = 2
+awaiting_timer = 75.0
 
 [node name="MiniGameSurveillance" parent="VBoxContainer/MiniGames/MiniGamePlace4" unique_id=713218003 instance=ExtResource("4_whnem")]
 
 [node name="MiniGamePlace5" parent="VBoxContainer/MiniGames" unique_id=1690821311 instance=ExtResource("1_w0o37")]
 layout_mode = 2
+awaiting_timer = 0.0
+immediat_start = true
 
 [node name="DroneMiniGame" parent="VBoxContainer/MiniGames/MiniGamePlace5" unique_id=747585066 instance=ExtResource("1_nw0hq")]
 
 [node name="MiniGamePlace6" parent="VBoxContainer/MiniGames" unique_id=1103359474 instance=ExtResource("1_w0o37")]
 layout_mode = 2
+awaiting_timer = 135.0
 
 [node name="MiniGameBallonsStation" parent="VBoxContainer/MiniGames/MiniGamePlace6" unique_id=2043967256 instance=ExtResource("7_egq7b")]
 
 [node name="MiniGamePlace7" parent="VBoxContainer/MiniGames" unique_id=899497575 instance=ExtResource("1_w0o37")]
 layout_mode = 2
+awaiting_timer = 255.0
 
 [node name="MiniGameTass" parent="VBoxContainer/MiniGames/MiniGamePlace7" unique_id=792578589 instance=ExtResource("6_2qjxh")]
 
 [node name="MiniGamePlace8" parent="VBoxContainer/MiniGames" unique_id=76897616 instance=ExtResource("1_w0o37")]
 layout_mode = 2
+awaiting_timer = 195.0
 
 [node name="MiniGameLockerRoom" parent="VBoxContainer/MiniGames/MiniGamePlace8" unique_id=35837977 instance=ExtResource("11_jbmf1")]
 
 [node name="MiniGamePlace9" parent="VBoxContainer/MiniGames" unique_id=881886326 instance=ExtResource("1_w0o37")]
 layout_mode = 2
+awaiting_timer = 105.0
 
 [node name="MiniGameFlower" parent="VBoxContainer/MiniGames/MiniGamePlace9" unique_id=1588891750 instance=ExtResource("3_imsk3")]
 
@@ -114,32 +132,77 @@ z_index = -1
 position = Vector2(155, 115)
 
 [node name="Display" type="Sprite2D" parent="Displays" unique_id=452244241]
+texture = ExtResource("13_ku3ux")
 
 [node name="Display2" type="Sprite2D" parent="Displays" unique_id=1548111952]
 position = Vector2(322, 0)
+texture = ExtResource("13_ku3ux")
 
 [node name="Display3" type="Sprite2D" parent="Displays" unique_id=391621749]
 position = Vector2(644, 0)
+texture = ExtResource("13_ku3ux")
 
 [node name="Display4" type="Sprite2D" parent="Displays" unique_id=1862820675]
 position = Vector2(0, 170)
+texture = ExtResource("13_ku3ux")
 
 [node name="Display5" type="Sprite2D" parent="Displays" unique_id=1536711583]
 position = Vector2(322, 170)
+texture = ExtResource("13_ku3ux")
 
 [node name="Display6" type="Sprite2D" parent="Displays" unique_id=974817108]
 position = Vector2(644, 170)
+texture = ExtResource("13_ku3ux")
 
 [node name="Display7" type="Sprite2D" parent="Displays" unique_id=1242762999]
 position = Vector2(0, 340)
+texture = ExtResource("13_ku3ux")
 
 [node name="Display8" type="Sprite2D" parent="Displays" unique_id=1417136596]
 position = Vector2(322, 340)
+texture = ExtResource("13_ku3ux")
 
 [node name="Display9" type="Sprite2D" parent="Displays" unique_id=956730867]
 position = Vector2(644, 340)
+texture = ExtResource("13_ku3ux")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=2142790082]
+[node name="CenteredControl" type="Control" parent="." unique_id=1974495350]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 380.0
+offset_top = 170.0
+offset_right = 580.0
+offset_bottom = 370.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="CenterContainer" type="CenterContainer" parent="CenteredControl" unique_id=315115127]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="CenteredControl/CenterContainer" unique_id=1784961499]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="CenteredControl/CenterContainer/Panel" unique_id=2107162589]
+layout_mode = 2
+
+[node name="RestartCentralButton" type="TextureButton" parent="CenteredControl/CenterContainer/Panel/CenterContainer" unique_id=1390782759]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_emave")
+stretch_mode = 4
 
 [connection signal="settings_changed" from="." to="." method="_on_settings_changed"]
 [connection signal="new_best_run" from="VBoxContainer/ControlPanel/TimeStat" to="." method="_on_time_stat_new_best_run"]
@@ -156,3 +219,4 @@ position = Vector2(644, 340)
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace7" to="." method="_on_any_mini_game_place_failed"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace8" to="." method="_on_any_mini_game_place_failed"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace9" to="." method="_on_any_mini_game_place_failed"]
+[connection signal="pressed" from="CenteredControl/CenterContainer/Panel/CenterContainer/RestartCentralButton" to="." method="_on_restart_central_button_pressed"]

@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dnrsom8n2uujb" path="res://scenes/mini_game_locker_room/mini_game_locker_room.gd" id="1_1e35d"]
 [ext_resource type="PackedScene" uid="uid://0i6rtv2j8m8h" path="res://scenes/mini_game_locker_room/locker.tscn" id="2_1e35d"]
+[ext_resource type="Texture2D" uid="uid://cnecnjcf6dcac" path="res://scenes/play_screen/sprites/my/StickyNotes.png" id="3_3xf1t"]
+[ext_resource type="Texture2D" uid="uid://3f0lg2eehjbn" path="res://scenes/play_screen/sprites/others/kenney_game_assets/tilemap_black_packed.png" id="4_ssyt5"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1e35d"]
 radius = 22.0
@@ -78,6 +80,12 @@ collision_mask = 128
 position = Vector2(0, 23)
 shape = SubResource("CapsuleShape2D_1e35d")
 
+[node name="ColorRect" type="ColorRect" parent="Person/PersonArea" unique_id=830786214]
+offset_left = -23.0
+offset_top = -53.0
+offset_right = 22.0
+offset_bottom = 87.0
+
 [node name="PersonDispenser" type="Node2D" parent="." unique_id=1211959102]
 position = Vector2(-45, 99)
 
@@ -125,6 +133,20 @@ collision_mask = 128
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PersonDispenser/Endpoint" unique_id=48339232]
 position = Vector2(-9, 0)
 shape = SubResource("RectangleShape2D_1e35d")
+
+[node name="StickyNote" type="Sprite2D" parent="PersonDispenser" unique_id=1485463395]
+position = Vector2(71, -73)
+texture = ExtResource("3_3xf1t")
+hframes = 3
+frame = 1
+
+[node name="E" type="Sprite2D" parent="PersonDispenser/StickyNote" unique_id=757695737]
+position = Vector2(0, 2)
+rotation = -0.05235988
+texture = ExtResource("4_ssyt5")
+hframes = 34
+vframes = 24
+frame = 87
 
 [connection signal="bumped_into_door" from="FirstRow/Locker" to="." method="_on_locker_bumped_into_door"]
 [connection signal="bumped_into_door" from="FirstRow/Locker2" to="." method="_on_locker_bumped_into_door"]
