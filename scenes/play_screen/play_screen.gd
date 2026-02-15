@@ -139,4 +139,5 @@ func _on_itch_io_pressed() -> void:
 
 func _on_restart_central_button_pressed() -> void:
 	restart_all_mini_games()
+	restart_time_stat()
 	centered_control.visible = false

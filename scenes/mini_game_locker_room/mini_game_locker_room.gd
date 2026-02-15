@@ -5,6 +5,8 @@ extends MiniGame
 var paths: Array[PathFollow2D]
 var lockers: Array
 var current_path: PathFollow2D
+var person_previous_position: Vector2 = Vector2.ZERO
+var person_movement: Vector2 = Vector2.ZERO
 
 @onready var person: Node2D = $Person
 @onready var path_zero: PathFollow2D = $PersonDispenser/Paths/Zero/PathFollow2D
@@ -13,18 +15,23 @@ var current_path: PathFollow2D
 @onready var path_third: PathFollow2D = $PersonDispenser/Paths/Third/PathFollow2D
 @onready var path_fourth: PathFollow2D = $PersonDispenser/Paths/Fourth/PathFollow2D
 @onready var person_dispenser: Node2D = $PersonDispenser
+@onready var person_animation_tree: AnimationTree = $Person/AnimationTree
 
 
 func _ready() -> void:
 	super._ready()
 	paths = [path_zero, path_first, path_second, path_third, path_fourth]
 	lockers = $FirstRow.get_children()
+	close_all_doors()
 	start_person()
 
 
 func _process(delta: float) -> void:
 	if can_process():
 		current_path.progress += person_speed * delta
+		person_movement = current_path.position - person_previous_position
+		person_animation_tree.set("parameters/blend_position", person_movement)
+		person_previous_position = current_path.position
 
 
 func _input(_event):

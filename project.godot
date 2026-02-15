@@ -19,7 +19,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="AI Startup True Story"
-config/version="0.3.0"
+config/version="0.4.0"
 run/main_scene="uid://gc1eexl3xgkt"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
@@ -29,6 +29,12 @@ config/icon="res://icon.svg"
 window/size/viewport_width=960
 window/size/viewport_height=540
 window/stretch/mode="canvas_items"
+
+[editor]
+
+movie_writer/ogv/encoding_speed=1
+movie_writer/movie_file="C:/Users/gteam/OneDrive/Документы/game_dev/TAISS_work/w/clips/clip.avi"
+movie_writer/fps=30
 
 [editor_plugins]
 

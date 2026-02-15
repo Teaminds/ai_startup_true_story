@@ -3527,7 +3527,7 @@ shape = SubResource("WorldBoundaryShape2D_nboms")
 visible = false
 
 [node name="Timer" type="Timer" parent="WarningTimer" unique_id=1004751278]
-wait_time = 3.0
+wait_time = 7.0
 
 [node name="Label" type="Label" parent="WarningTimer" unique_id=626671213]
 offset_left = 266.0

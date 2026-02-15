@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://1q6nrsid0iy3"]
 
 [ext_resource type="Script" uid="uid://b4d2q7ainq4kf" path="res://scenes/mini_game_toilet/mini_game_toilet.gd" id="1_agx33"]
+[ext_resource type="Texture2D" uid="uid://dl7t8as0nm721" path="res://scenes/mini_game_toilet/assets/others/limezu/3_Bathroom_48_toilet_modified.png" id="2_bjwr2"]
 [ext_resource type="StyleBox" uid="uid://c2vg2sc7k5hw3" path="res://scenes/mini_game_door/door_panel_open.tres" id="2_p2nes"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bjwr2"]
-size = Vector2(64, 48)
+[ext_resource type="Texture2D" uid="uid://b5bgb5o4mtxjo" path="res://scenes/mini_game_toilet/assets/others/limezu/3_Bathroom_48x48.png" id="3_8368f"]
+[ext_resource type="Texture2D" uid="uid://bloxltd0buv6b" path="res://scenes/mini_game_toilet/assets/others/limezu/3_Bathroom_48x48_toilet_cabins_modified.png" id="4_bgb3k"]
+[ext_resource type="Texture2D" uid="uid://bde77my8fkaf6" path="res://scenes/mini_game_toilet/assets/others/limezu/Premade_Character_48x48_12_extraction.png" id="5_isi0k"]
+[ext_resource type="Texture2D" uid="uid://cnecnjcf6dcac" path="res://scenes/play_screen/sprites/my/StickyNotes.png" id="6_3lmc2"]
+[ext_resource type="Texture2D" uid="uid://3f0lg2eehjbn" path="res://scenes/play_screen/sprites/others/kenney_game_assets/tilemap_black_packed.png" id="7_isi0k"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_agx33"]
 font_size = 12
@@ -20,37 +23,397 @@ point_count = 5
 radius = 19.0
 height = 58.0
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_isi0k"]
+animation = &"stay_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g5h7m"]
+animation = &"stay_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jl05a"]
+animation = &"stay_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8vl1j"]
+animation = &"stay_left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_f4x6g"]
+animation = &"run_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rvauc"]
+animation = &"run_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_se4gy"]
+animation = &"run_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3e88c"]
+animation = &"run_left"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_3lmc2"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_isi0k")
+blend_point_0/pos = Vector2(0, -0.05)
+blend_point_1/node = SubResource("AnimationNodeAnimation_g5h7m")
+blend_point_1/pos = Vector2(0, 0.05)
+blend_point_2/node = SubResource("AnimationNodeAnimation_jl05a")
+blend_point_2/pos = Vector2(0.05, 0)
+blend_point_3/node = SubResource("AnimationNodeAnimation_8vl1j")
+blend_point_3/pos = Vector2(-0.05, 0)
+blend_point_4/node = SubResource("AnimationNodeAnimation_f4x6g")
+blend_point_4/pos = Vector2(0, 0.1)
+blend_point_5/node = SubResource("AnimationNodeAnimation_rvauc")
+blend_point_5/pos = Vector2(0.1, 0)
+blend_point_6/node = SubResource("AnimationNodeAnimation_se4gy")
+blend_point_6/pos = Vector2(0, -0.1)
+blend_point_7/node = SubResource("AnimationNodeAnimation_3e88c")
+blend_point_7/pos = Vector2(-0.1, 0)
+min_space = Vector2(-0.5, -0.5)
+max_space = Vector2(0.5, 0.5)
+snap = Vector2(0.05, 0.05)
+
+[sub_resource type="Animation" id="Animation_isi0k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_f4x6g"]
+resource_name = "run_left"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.88),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [18, 23]
+}
+
+[sub_resource type="Animation" id="Animation_jl05a"]
+resource_name = "run_left"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.88),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [12, 17]
+}
+
+[sub_resource type="Animation" id="Animation_g5h7m"]
+resource_name = "run_right"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.88),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 5]
+}
+
+[sub_resource type="Animation" id="Animation_8vl1j"]
+resource_name = "run_up"
+loop_mode = 1
+capture_included = true
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.88),
+"transitions": PackedFloat32Array(1, 1),
+"update": 2,
+"values": [6, 11]
+}
+
+[sub_resource type="Animation" id="Animation_3e88c"]
+resource_name = "stay_down"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.88),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [42, 47]
+}
+
+[sub_resource type="Animation" id="Animation_y3f1w"]
+resource_name = "stay_left"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.88),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [36, 41]
+}
+
+[sub_resource type="Animation" id="Animation_rvauc"]
+resource_name = "stay_right"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.88),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [24, 29]
+}
+
+[sub_resource type="Animation" id="Animation_se4gy"]
+resource_name = "stay_up"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.88),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [30, 35]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jl05a"]
+_data = {
+&"RESET": SubResource("Animation_isi0k"),
+&"run_down": SubResource("Animation_f4x6g"),
+&"run_left": SubResource("Animation_jl05a"),
+&"run_right": SubResource("Animation_g5h7m"),
+&"run_up": SubResource("Animation_8vl1j"),
+&"stay_down": SubResource("Animation_3e88c"),
+&"stay_left": SubResource("Animation_y3f1w"),
+&"stay_right": SubResource("Animation_rvauc"),
+&"stay_up": SubResource("Animation_se4gy")
+}
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p2nes"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bjwr2"]
+size = Vector2(64, 48)
 
 [node name="MiniGameToilet" type="Node2D" unique_id=61399488]
 script = ExtResource("1_agx33")
+person_speed = 150.0
 metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
 
+[node name="DumbFloor" type="Node2D" parent="." unique_id=1148465908]
+position = Vector2(0, -9)
+
+[node name="Sprite2D" type="Sprite2D" parent="DumbFloor" unique_id=1923109175]
+self_modulate = Color(0.7206933, 0.7206933, 0.7206933, 1)
+position = Vector2(36, 18)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D2" type="Sprite2D" parent="DumbFloor" unique_id=356787328]
+self_modulate = Color(0.7206933, 0.7206933, 0.7206933, 1)
+position = Vector2(108, 18)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D3" type="Sprite2D" parent="DumbFloor" unique_id=1306830897]
+self_modulate = Color(0.7206933, 0.7206933, 0.7206933, 1)
+position = Vector2(180, 18)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D4" type="Sprite2D" parent="DumbFloor" unique_id=1753479747]
+self_modulate = Color(0.7206933, 0.7206933, 0.7206933, 1)
+position = Vector2(252, 18)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D5" type="Sprite2D" parent="DumbFloor" unique_id=32793076]
+self_modulate = Color(0.7206933, 0.7206933, 0.7206933, 1)
+position = Vector2(324, 18)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D6" type="Sprite2D" parent="DumbFloor" unique_id=697184467]
+self_modulate = Color(0.7206933, 0.7206933, 0.7206933, 1)
+position = Vector2(36, 54)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D7" type="Sprite2D" parent="DumbFloor" unique_id=1600381250]
+self_modulate = Color(0.7206933, 0.7206933, 0.7206933, 1)
+position = Vector2(108, 54)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D8" type="Sprite2D" parent="DumbFloor" unique_id=344565183]
+self_modulate = Color(0.7206933, 0.7206933, 0.7206933, 1)
+position = Vector2(180, 54)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D9" type="Sprite2D" parent="DumbFloor" unique_id=384503761]
+self_modulate = Color(0.7206933, 0.7206933, 0.7206933, 1)
+position = Vector2(252, 54)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D10" type="Sprite2D" parent="DumbFloor" unique_id=464040218]
+self_modulate = Color(0.7206933, 0.7206933, 0.7206933, 1)
+position = Vector2(324, 54)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D11" type="Sprite2D" parent="DumbFloor" unique_id=1158361259]
+position = Vector2(36, 90)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D12" type="Sprite2D" parent="DumbFloor" unique_id=1675591665]
+position = Vector2(108, 90)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D13" type="Sprite2D" parent="DumbFloor" unique_id=878473849]
+position = Vector2(180, 90)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D14" type="Sprite2D" parent="DumbFloor" unique_id=1066611624]
+position = Vector2(252, 90)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D15" type="Sprite2D" parent="DumbFloor" unique_id=1348229173]
+position = Vector2(324, 90)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D16" type="Sprite2D" parent="DumbFloor" unique_id=1401605958]
+position = Vector2(36, 126)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D17" type="Sprite2D" parent="DumbFloor" unique_id=1402468464]
+position = Vector2(108, 126)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D18" type="Sprite2D" parent="DumbFloor" unique_id=956691581]
+position = Vector2(180, 126)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D19" type="Sprite2D" parent="DumbFloor" unique_id=36210367]
+position = Vector2(252, 126)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D20" type="Sprite2D" parent="DumbFloor" unique_id=1157147157]
+position = Vector2(324, 126)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D21" type="Sprite2D" parent="DumbFloor" unique_id=1473590117]
+position = Vector2(36, 162)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D22" type="Sprite2D" parent="DumbFloor" unique_id=1422341722]
+position = Vector2(108, 162)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D23" type="Sprite2D" parent="DumbFloor" unique_id=302654912]
+position = Vector2(180, 162)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D24" type="Sprite2D" parent="DumbFloor" unique_id=1483877617]
+position = Vector2(252, 162)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
+[node name="Sprite2D25" type="Sprite2D" parent="DumbFloor" unique_id=629520619]
+position = Vector2(324, 162)
+texture = ExtResource("3_8368f")
+region_enabled = true
+region_rect = Rect2(12, 1377, 72, 36)
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1435001963]
+visible = false
 offset_right = 310.0
 offset_bottom = 160.0
 color = Color(0, 1, 1, 1)
 
-[node name="Door" type="Node2D" parent="." unique_id=1721237481]
-position = Vector2(117, 32)
-
-[node name="Panel" type="Panel" parent="Door" unique_id=861170195]
-offset_right = 70.0
-offset_bottom = 114.0
-theme_override_styles/panel = ExtResource("2_p2nes")
-
-[node name="InsideArea" type="Area2D" parent="Door" unique_id=213509854]
-collision_layer = 32
-collision_mask = 32
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Door/InsideArea" unique_id=725828511]
-position = Vector2(35, 28)
-shape = SubResource("RectangleShape2D_bjwr2")
-
 [node name="Toilet" type="Node2D" parent="." unique_id=949207241]
-position = Vector2(126, 85)
+position = Vector2(127, 59)
+
+[node name="Sprite2D" type="Sprite2D" parent="Toilet" unique_id=421750276]
+position = Vector2(27, -9)
+texture = ExtResource("2_bjwr2")
+hframes = 5
 
 [node name="ToiletStateLabel" type="Label" parent="Toilet" unique_id=1632201820]
+visible = false
 offset_right = 55.0
 offset_bottom = 23.0
 text = "_"
@@ -58,6 +421,7 @@ label_settings = SubResource("LabelSettings_agx33")
 horizontal_alignment = 1
 
 [node name="ToiletDirtinessLabel" type="Label" parent="Toilet" unique_id=817023527]
+visible = false
 offset_top = 21.0
 offset_right = 55.0
 offset_bottom = 44.0
@@ -65,11 +429,18 @@ text = "_"
 label_settings = SubResource("LabelSettings_agx33")
 horizontal_alignment = 1
 
+[node name="Cabins" type="Sprite2D" parent="Toilet" unique_id=2020625809]
+position = Vector2(28, 14)
+texture = ExtResource("4_bgb3k")
+region_enabled = true
+region_rect = Rect2(3, 0, 294, 166)
+
 [node name="PeopleDispenser" type="Node2D" parent="." unique_id=1098328034]
 position = Vector2(-64, 133)
 
 [node name="TimerOutside" type="Timer" parent="PeopleDispenser" unique_id=1957913926]
 wait_time = 5.0
+one_shot = true
 
 [node name="Path2D" type="Path2D" parent="PeopleDispenser" unique_id=181591621]
 curve = SubResource("Curve2D_8368f")
@@ -87,8 +458,30 @@ collision_mask = 32
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PeopleDispenser/Path2D/PathFollow2D/Person/PersonArea" unique_id=1778894533]
 shape = SubResource("CapsuleShape2D_bgb3k")
 
+[node name="ColorRect" type="ColorRect" parent="PeopleDispenser/Path2D/PathFollow2D/Person" unique_id=268333714]
+visible = false
+offset_left = -20.0
+offset_top = -30.0
+offset_right = 20.0
+offset_bottom = 28.0
+color = Color(1, 0, 1, 1)
+
+[node name="AnimationTree" type="AnimationTree" parent="PeopleDispenser/Path2D/PathFollow2D/Person" unique_id=10302324]
+tree_root = SubResource("AnimationNodeBlendSpace2D_3lmc2")
+anim_player = NodePath("../AnimationPlayer")
+parameters/blend_position = Vector2(-0.017110258, -0.021327019)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PeopleDispenser/Path2D/PathFollow2D/Person" unique_id=102362746]
+libraries/ = SubResource("AnimationLibrary_jl05a")
+
+[node name="Sprite2D" type="Sprite2D" parent="PeopleDispenser/Path2D/PathFollow2D/Person" unique_id=268027859]
+position = Vector2(0, -7)
+texture = ExtResource("5_isi0k")
+hframes = 48
+
 [node name="TimerInside" type="Timer" parent="PeopleDispenser" unique_id=1809368922]
 wait_time = 5.0
+one_shot = true
 
 [node name="OutsideArea" type="Area2D" parent="PeopleDispenser" unique_id=1627684263]
 collision_layer = 32
@@ -97,8 +490,52 @@ collision_mask = 32
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PeopleDispenser/OutsideArea" unique_id=866592517]
 shape = SubResource("RectangleShape2D_p2nes")
 
-[connection signal="area_entered" from="Door/InsideArea" to="." method="_on_inside_area_area_entered"]
-[connection signal="area_exited" from="Door/InsideArea" to="." method="_on_inside_area_area_exited"]
+[node name="Door" type="Node2D" parent="." unique_id=1721237481]
+position = Vector2(117, 32)
+
+[node name="Panel" type="Panel" parent="Door" unique_id=861170195]
+visible = false
+offset_right = 70.0
+offset_bottom = 114.0
+theme_override_styles/panel = ExtResource("2_p2nes")
+
+[node name="InsideArea" type="Area2D" parent="Door" unique_id=213509854]
+collision_layer = 32
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door/InsideArea" unique_id=725828511]
+position = Vector2(35, 2)
+shape = SubResource("RectangleShape2D_bjwr2")
+
+[node name="DoorClosed" type="Sprite2D" parent="Door" unique_id=1347519596]
+visible = false
+position = Vector2(38, 79)
+texture = ExtResource("4_bgb3k")
+region_enabled = true
+region_rect = Rect2(311, 88, 50, 66)
+
+[node name="DoorOpened" type="Sprite2D" parent="Door" unique_id=814978890]
+position = Vector2(71, 83)
+texture = ExtResource("4_bgb3k")
+region_enabled = true
+region_rect = Rect2(369, 88, 18, 75)
+
+[node name="StickyNote" type="Sprite2D" parent="." unique_id=1698826132]
+position = Vector2(220, 133)
+texture = ExtResource("6_3lmc2")
+hframes = 3
+frame = 2
+
+[node name="rmb" type="Sprite2D" parent="StickyNote" unique_id=1846760897]
+rotation = 0.034906585
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("7_isi0k")
+hframes = 34
+vframes = 24
+frame = 78
+
 [connection signal="timeout" from="PeopleDispenser/TimerOutside" to="." method="_on_timer_outside_timeout"]
 [connection signal="timeout" from="PeopleDispenser/TimerInside" to="." method="_on_timer_inside_timeout"]
 [connection signal="area_entered" from="PeopleDispenser/OutsideArea" to="." method="_on_outside_area_area_entered"]
+[connection signal="area_entered" from="Door/InsideArea" to="." method="_on_inside_area_area_entered"]
+[connection signal="area_exited" from="Door/InsideArea" to="." method="_on_inside_area_area_exited"]

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://0i6rtv2j8m8h"]
 
 [ext_resource type="Script" uid="uid://4k7v3t0j5rdb" path="res://scenes/mini_game_locker_room/locker.gd" id="1_r8rwq"]
+[ext_resource type="Texture2D" uid="uid://hayqwv1jx4nt" path="res://scenes/mini_game_locker_room/assets/others/limezu/12_Kitchen_48_refregirator_modified.png" id="2_accgp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_accgp"]
 content_margin_left = 0.0
@@ -15,7 +16,7 @@ border_width_bottom = 1
 corner_radius_top_left = 1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rl7ol"]
-size = Vector2(6, 119.000015)
+size = Vector2(6.1984615, 85.23262)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vjhlk"]
 content_margin_left = 0.0
@@ -33,45 +34,51 @@ corner_radius_top_left = 1
 size = Vector2(6, 10)
 
 [node name="Locker" type="Control" unique_id=1415030413]
-custom_minimum_size = Vector2(60, 110)
+custom_minimum_size = Vector2(48, 110)
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_r8rwq")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1490481765]
+position = Vector2(36, 54)
+texture = ExtResource("2_accgp")
+hframes = 2
+
 [node name="Inside" type="Panel" parent="." unique_id=140757447]
-custom_minimum_size = Vector2(60, 110)
+visible = false
+custom_minimum_size = Vector2(48, 100)
 layout_mode = 0
-offset_right = 30.0
-offset_bottom = 50.0
+offset_right = 48.0
+offset_bottom = 100.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_accgp")
+
+[node name="Obstacle" type="Area2D" parent="." unique_id=1024802468]
+position = Vector2(47.654877, 0.3885796)
+scale = Vector2(1.4519738, 1.0046066)
+collision_layer = 128
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacle" unique_id=1606649782]
+position = Vector2(7.469227, 39.616287)
+scale = Vector2(0.99999976, 0.9999996)
+shape = SubResource("RectangleShape2D_rl7ol")
+disabled = true
 
 [node name="OpenedDoor" type="Polygon2D" parent="." unique_id=1707903138]
 visible = false
 z_index = 10
-position = Vector2(55.637505, 1.0000002)
+position = Vector2(47.654877, 0.3885796)
+scale = Vector2(1.4519738, 1.0046066)
 color = Color(1, 0, 0, 1)
 polygon = PackedVector2Array(0, 0, 16.0782, -3.3730412, 16.0782, 3.4919472, 16.054382, 132.72603, -0.038433075, 108.27968)
 uv = PackedVector2Array(0, 0, 16, -8.000002, 16, -8.000002, 16, 120.000015, 0, 112)
 
-[node name="Obstacle" type="Area2D" parent="OpenedDoor" unique_id=1024802468]
-collision_layer = 128
-collision_mask = 128
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="OpenedDoor/Obstacle" unique_id=1606649782]
-position = Vector2(6.3624954, 56.500004)
-scale = Vector2(1, 0.99999994)
-shape = SubResource("RectangleShape2D_rl7ol")
-disabled = true
-
-[node name="ClosingTimer" type="Timer" parent="OpenedDoor" unique_id=956980812]
-wait_time = 0.3
-one_shot = true
-
 [node name="ClosedDoor" type="Panel" parent="." unique_id=1885733542]
-custom_minimum_size = Vector2(60, 110)
+visible = false
+custom_minimum_size = Vector2(48, 100)
 layout_mode = 0
-offset_right = 60.0
-offset_bottom = 110.0
+offset_right = 48.0
+offset_bottom = 100.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_vjhlk")
 
 [node name="OpenSensor" type="Area2D" parent="." unique_id=335685887]
@@ -82,5 +89,5 @@ collision_mask = 128
 [node name="CollisionShape2D" type="CollisionShape2D" parent="OpenSensor" unique_id=1712527912]
 shape = SubResource("RectangleShape2D_r8rwq")
 
-[connection signal="area_entered" from="OpenedDoor/Obstacle" to="." method="_on_obstacle_area_entered"]
+[connection signal="area_entered" from="Obstacle" to="." method="_on_obstacle_area_entered"]
 [connection signal="area_entered" from="OpenSensor" to="." method="_on_open_sensor_area_entered"]

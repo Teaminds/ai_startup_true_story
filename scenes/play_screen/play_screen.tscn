@@ -167,6 +167,7 @@ position = Vector2(644, 340)
 texture = ExtResource("13_ku3ux")
 
 [node name="CenteredControl" type="Control" parent="." unique_id=1974495350]
+z_index = 100
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 3
 anchors_preset = 8
@@ -188,6 +189,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 18.04
+offset_bottom = 18.040009
 grow_horizontal = 2
 grow_vertical = 2
 

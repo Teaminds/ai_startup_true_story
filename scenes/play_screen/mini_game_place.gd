@@ -56,7 +56,10 @@ func prepare() -> void:
 		operator_swearing_animation.stop()
 		operator_swearing_animation.visible = false
 		operator_animation.animation = "working"
-	awaiting_timer_node.wait_time = awaiting_timer
+	if awaiting_timer > 0:
+		awaiting_timer_node.wait_time = awaiting_timer
+	else:
+		awaiting_timer_node.wait_time = 0.00001
 	awaiting_timer_node.start()
 	fail_lense_node.visible = false
 	state = State.NOT_STARTED

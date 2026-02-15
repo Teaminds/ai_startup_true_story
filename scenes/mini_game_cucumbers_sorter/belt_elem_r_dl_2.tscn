@@ -424,7 +424,7 @@ shape = SubResource("RectangleShape2D_srs5w")
 [node name="BeltAnimation" type="AnimatedSprite2D" parent="Area2D" unique_id=876661204]
 sprite_frames = SubResource("SpriteFrames_2t8fv")
 animation = &"CW2"
-autoplay = "CCW4"
+autoplay = "CW2"
 frame_progress = 0.880931
 
 [node name="Label" type="Label" parent="." unique_id=1846647369]

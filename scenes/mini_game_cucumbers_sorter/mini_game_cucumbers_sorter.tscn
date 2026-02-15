@@ -2814,12 +2814,12 @@ sources/0 = SubResource("TileSetAtlasSource_qux8q")
 
 [node name="MiniGameCucumbersSorter" type="Node2D" unique_id=1360922615]
 script = ExtResource("1_l1rl0")
-spawn_pos_shift_x_from = -3.0
-spawn_pos_shift_x_to = 3.0
-spawn_pos_shift_y_from = -3.0
-spawn_pos_shift_y_to = 3.0
-spawn_timer_from = 2.5
-spawn_timer_to = 4.0
+spawn_pos_shift_x_from = -2.0
+spawn_pos_shift_x_to = 2.0
+spawn_pos_shift_y_from = -2.0
+spawn_pos_shift_y_to = 2.0
+spawn_timer_from = 5.0
+spawn_timer_to = 8.0
 metadata/_custom_type_script = "uid://cpy3hr6dd6ej0"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1100568214]
@@ -2833,7 +2833,7 @@ offset_bottom = 160.0
 
 [node name="Belt" type="TileMapLayer" parent="." unique_id=255488790]
 position = Vector2(8, 3)
-tile_map_data = PackedByteArray("AAABAAAAAAAAAAAAAgACAAAAAAAAAAAAAgADAAAAAAAAAAAAAgAEAAAAAAAAAAAAAgAFAAAAAAAAAAAAAgAGAAAAAAAAAAAAAgAHAAAAAAAAAAAAAgAHAAEAAAAAAAAAAQAGAAEAAAAAAAAAAQAFAAEAAAAAAAAAAQAEAAEAAAAAAAAAAQADAAEAAAAAAAAAAQACAAEAAAAAAAAAAQABAAEAAAAAAAAAAQAAAAEAAAAAAAAABAAAAAIAAAAAAAAAAwABAAIAAAAAAAAAAgACAAIAAAAAAAAAAgADAAIAAAAAAAAAAgAIAAAAAAAAAAAAAgAIAAEAAAAAAAAACAAEAAIAAAAAAAAAAgAFAAIAAAAAAAAAAgAGAAIAAAAAAAAAAgAIAAIAAAAAAAAABwADAAMAAAAAAAAAAQAJAAAAAAAAAAAAAgAAAAMAAAAAAAAABAABAAMAAAAAAAAAAQACAAMAAAAAAAAAAQAEAAMAAAAAAAAAAQAFAAMAAAAAAAAAAQAGAAMAAAAAAAAAAQAHAAMAAAAAAAAACAAAAAAAAAAAAAAAAwAHAAIAAAAAAAAAAgA=")
+tile_map_data = PackedByteArray("AAABAAAAAAAAAAAAAgACAAAAAAAAAAAAAgADAAAAAAAAAAAAAgAEAAAAAAAAAAAAAgAFAAAAAAAAAAAAAgAGAAAAAAAAAAAAAgAHAAAAAAAAAAAAAgAHAAEAAAAAAAAAAQAGAAEAAAAAAAAAAQAFAAEAAAAAAAAAAQAEAAEAAAAAAAAAAQADAAEAAAAAAAAAAQACAAEAAAAAAAAAAQABAAEAAAAAAAAAAQAAAAEAAAAAAAAABAAAAAIAAAAAAAAAAwABAAIAAAAAAAAAAgACAAIAAAAAAAAAAgADAAIAAAAAAAAAAgAIAAAAAAAAAAAAAgAEAAIAAAAAAAAAAgAFAAIAAAAAAAAAAgAGAAIAAAAAAAAAAgAIAAIAAAAAAAAABwADAAMAAAAAAAAAAQAJAAAAAAAAAAAAAgAAAAMAAAAAAAAABAABAAMAAAAAAAAAAQACAAMAAAAAAAAAAQAEAAMAAAAAAAAAAQAFAAMAAAAAAAAAAQAGAAMAAAAAAAAAAQAHAAMAAAAAAAAACAAAAAAAAAAAAAAAAwAHAAIAAAAAAAAAAgAIAAEAAAAAAAAACAA=")
 tile_set = SubResource("TileSet_l7fh6")
 
 [node name="BeltUnder" type="TileMapLayer" parent="Belt" unique_id=500677035]
@@ -2850,7 +2850,7 @@ position = Vector2(7, 3)
 position = Vector2(312, 19)
 
 [node name="SpawnTimer" type="Timer" parent="SpawnPoint" unique_id=764349454]
-wait_time = 3.0
+wait_time = 10.0
 autostart = true
 
 [node name="StarSpawnPoints" type="Node2D" parent="." unique_id=752301795]
@@ -2859,20 +2859,11 @@ position = Vector2(7, 3)
 [node name="StartSpawnPoint" type="Node2D" parent="StarSpawnPoints" unique_id=876329206]
 position = Vector2(201, 18)
 
-[node name="StartSpawnPoint2" type="Node2D" parent="StarSpawnPoints" unique_id=591999929]
-position = Vector2(81, 18)
-
 [node name="StartSpawnPoint3" type="Node2D" parent="StarSpawnPoints" unique_id=614439959]
 position = Vector2(40, 48)
 
-[node name="StartSpawnPoint4" type="Node2D" parent="StarSpawnPoints" unique_id=223338208]
-position = Vector2(146, 48)
-
 [node name="StartSpawnPoint5" type="Node2D" parent="StarSpawnPoints" unique_id=1273050248]
 position = Vector2(246, 80)
-
-[node name="StartSpawnPoint6" type="Node2D" parent="StarSpawnPoints" unique_id=859620761]
-position = Vector2(132, 80)
 
 [node name="StartSpawnPoint7" type="Node2D" parent="StarSpawnPoints" unique_id=1010324218]
 position = Vector2(57, 112)
