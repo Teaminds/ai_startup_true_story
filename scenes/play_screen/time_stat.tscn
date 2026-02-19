@@ -1,20 +1,37 @@
 [gd_scene format=3 uid="uid://gmq3kss2ywn7"]
 
 [ext_resource type="Script" uid="uid://di65hppfacjp4" path="res://scenes/play_screen/time_stat.gd" id="1_4cqqt"]
+[ext_resource type="LabelSettings" uid="uid://bgwbtrycjm4gy" path="res://scenes/play_screen/time_stat_font_settings.tres" id="2_hoayn"]
+[ext_resource type="FontFile" uid="uid://hqtlghlumi1b" path="res://scenes/play_screen/sprites/others/YukiPixels/webfontkit-BoldPixels/boldpixels.woff2" id="3_1bf4a"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1r0jm"]
+font = ExtResource("3_1bf4a")
+font_size = 11
 
 [node name="TimeStat" type="HBoxContainer" unique_id=2066361508]
+offset_right = 268.0
+offset_bottom = 29.0
 size_flags_horizontal = 3
 script = ExtResource("1_4cqqt")
 
 [node name="CurrentRun" type="Label" parent="." unique_id=345925346]
 layout_mode = 2
 text = "0:0.001"
+label_settings = ExtResource("2_hoayn")
 horizontal_alignment = 1
 
 [node name="Delimeter" type="Label" parent="." unique_id=2012505720]
+visible = false
 layout_mode = 2
 text = " / "
+label_settings = ExtResource("2_hoayn")
 
-[node name="BestRun" type="Label" parent="." unique_id=1352296661]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2002813934]
 layout_mode = 2
+theme_override_constants/margin_top = 3
+
+[node name="BestRun" type="Label" parent="MarginContainer" unique_id=1352296661]
+layout_mode = 2
+size_flags_vertical = 0
 text = "9:59.999"
+label_settings = SubResource("LabelSettings_1r0jm")

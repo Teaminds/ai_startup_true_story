@@ -1,7 +1,7 @@
 extends Node2D
 
-@export var bottle_speed: float = 10
-@export var min_pills_target: int = 0
+@export var bottle_speed: float = 20
+@export var min_pills_target: int = 1
 @export var max_pills_target: int = 9
 
 var pills_target: int
@@ -22,6 +22,7 @@ func _physics_process(delta: float) -> void:
 
 func setup() -> void:
 	pills_target = randi_range(min_pills_target, max_pills_target)
+	area_2d.set_meta("pills_in_demand", pills_target)
 	label.text = "%s" % pills_target
 	check()
 

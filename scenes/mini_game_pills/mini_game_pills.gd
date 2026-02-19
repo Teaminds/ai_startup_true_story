@@ -11,6 +11,7 @@ extends MiniGame
 @onready var pills_in_await_pills: Array = await_pills_node.get_meta("pills")
 @onready var bottles_node: Node2D = $Bottles
 @onready var bottles_dispenser_node: Node2D = $BottlesDispenser
+@onready var indicator_sprite_node: Sprite2D = $Indicator/Sprite2D
 
 
 func _ready() -> void:
@@ -35,6 +36,7 @@ func add_pill() -> void:
 	var new_pill: Node2D = pill_scene.instantiate()
 	new_pill.position = pills_dispenser_node.position
 	new_pill.position.x += randf_range(pills_spawn_position_distorsion * -1, pills_spawn_position_distorsion)
+	new_pill.rotation = -0.15
 	pills_in_tube_node.add_child(new_pill)
 
 
@@ -44,12 +46,16 @@ func add_bottle() -> void:
 	bottles_node.call_deferred("add_child", new_bottle)
 
 
+func update_indicator(new_value: int) -> void:
+	indicator_sprite_node.frame = new_value + 1
+
+
 func check_overload_await_pills() -> void:
 	if pills_in_await_pills.size() < 9:
 		pass
 	if pills_in_await_pills.size() == 9:
 		pass
-	elif pills_in_await_pills.size() >= 10:
+	elif pills_in_await_pills.size() >= 10 and not cross_valve_node.rotation_state:
 		cross_valve_node.do_rotate()
 
 
@@ -61,7 +67,7 @@ func _on_await_pills_area_entered(area: Area2D) -> void:
 
 
 func _on_valve_rotate_point_area_entered(area: Area2D) -> void:
-	if area.get_meta("bottle", false):
+	if area.get_meta("bottle", false) and not cross_valve_node.rotation_state:
 		cross_valve_node.do_rotate()
 
 
@@ -71,8 +77,9 @@ func _on_bottle_checkpoint_area_entered(area: Area2D) -> void:
 			fail()
 
 
-func _on_bottle_spawn_checkpoint_area_entered(_area: Area2D) -> void:
-	add_bottle()
+func _on_bottle_spawn_checkpoint_area_entered(area: Area2D) -> void:
+	if area.get_meta("bottle", false):
+		add_bottle()
 
 
 func _on_await_pills_area_exited(area: Area2D) -> void:
@@ -80,3 +87,8 @@ func _on_await_pills_area_exited(area: Area2D) -> void:
 		if pills_in_await_pills.has(area):
 			pills_in_await_pills.erase(area)
 			check_overload_await_pills()
+
+
+func _on_indicator_update_checkpoint_area_entered(area: Area2D) -> void:
+	if area.get_meta("bottle", false):
+		update_indicator(area.get_meta("pills_in_demand"))

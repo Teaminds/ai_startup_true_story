@@ -13,7 +13,7 @@ var state = State.PAUSE
 var old_best_run_second: float
 
 @onready var current_run: Label = $CurrentRun
-@onready var best_run: Label = $BestRun
+@onready var best_run: Label = $MarginContainer/BestRun
 
 
 func _ready() -> void:

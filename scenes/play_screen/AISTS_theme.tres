@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://cl8mn28p12how"]
+
+[ext_resource type="FontFile" uid="uid://hqtlghlumi1b" path="res://scenes/play_screen/sprites/others/YukiPixels/webfontkit-BoldPixels/boldpixels.woff2" id="1_5n1jj"]
+
+[resource]
+default_font = ExtResource("1_5n1jj")

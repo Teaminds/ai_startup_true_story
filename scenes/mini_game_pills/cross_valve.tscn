@@ -1,22 +1,27 @@
 [gd_scene format=3 uid="uid://dr3f26t7exkc3"]
 
 [ext_resource type="Script" uid="uid://hjywsdjxdgmp" path="res://scenes/mini_game_pills/cross_valve.gd" id="1_r14m8"]
+[ext_resource type="Texture2D" uid="uid://8ah1itx1ki4r" path="res://scenes/mini_game_pills/assets/others/limezu/valve.png" id="2_j4jia"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eiyf3"]
-size = Vector2(70, 4)
+size = Vector2(100, 12)
 
 [node name="CrossValve" type="AnimatableBody2D" unique_id=211346401]
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("1_r14m8")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=235048053]
+texture = ExtResource("2_j4jia")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=5299564]
 shape = SubResource("RectangleShape2D_eiyf3")
 
 [node name="ColorRect" type="ColorRect" parent="CollisionShape2D" unique_id=1205280741]
-offset_left = -35.0
+visible = false
+offset_left = -50.0
 offset_top = -2.0
-offset_right = 35.0
+offset_right = 50.0
 offset_bottom = 2.0
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1716037583]
@@ -24,7 +29,8 @@ rotation = 1.5707964
 shape = SubResource("RectangleShape2D_eiyf3")
 
 [node name="ColorRect" type="ColorRect" parent="CollisionShape2D2" unique_id=555434756]
-offset_left = -35.0
+visible = false
+offset_left = -50.0
 offset_top = -2.0
-offset_right = 35.0
+offset_right = 50.0
 offset_bottom = 2.0

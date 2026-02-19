@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://gmq3kss2ywn7" path="res://scenes/play_screen/time_stat.tscn" id="1_o4m8k"]
 [ext_resource type="PackedScene" uid="uid://dp0o1pgijex0t" path="res://scenes/play_screen/mini_game_place.tscn" id="1_w0o37"]
 [ext_resource type="Script" uid="uid://diukf223y0urx" path="res://scenes/play_screen/play_screen.gd" id="1_w801w"]
+[ext_resource type="FontFile" uid="uid://hqtlghlumi1b" path="res://scenes/play_screen/sprites/others/YukiPixels/webfontkit-BoldPixels/boldpixels.woff2" id="3_emave"]
 [ext_resource type="PackedScene" uid="uid://vipjwlrmjy5s" path="res://scenes/mini_game_flower/mini_game_flower.tscn" id="3_imsk3"]
 [ext_resource type="PackedScene" uid="uid://d3ansak87a0y1" path="res://scenes/mini_game_surveillance/mini_game_surveillance.tscn" id="4_whnem"]
 [ext_resource type="PackedScene" uid="uid://cw1wgnxvyqbrj" path="res://scenes/mini_game_cucumbers_sorter/mini_game_cucumbers_sorter.tscn" id="5_61m1y"]
@@ -14,11 +15,77 @@
 [ext_resource type="PackedScene" uid="uid://0s2ho2t37la" path="res://scenes/mini_game_locker_room/mini_game_locker_room.tscn" id="11_jbmf1"]
 [ext_resource type="Texture2D" uid="uid://cla6oqmy5p4ra" path="res://scenes/play_screen/sprites/my/Display.png" id="13_ku3ux"]
 [ext_resource type="Texture2D" uid="uid://cqesjvil1w15x" path="res://scenes/play_screen/sprites/others/kenney_game_assets/tilemap_white_packed.png" id="14_dsrg5"]
+[ext_resource type="Theme" uid="uid://cl8mn28p12how" path="res://scenes/play_screen/AISTS_theme.tres" id="16_j6ee2"]
+[ext_resource type="FontFile" uid="uid://cowj644aen227" path="res://scenes/play_screen/sprites/others/YukiPixels/webfontkit-BoldPixels/boldpixels.woff" id="17_0xhms"]
+[ext_resource type="AudioStream" uid="uid://vlemxcyjubny" path="res://scenes/play_screen/sprites/others/prestonsp/surpass_your_limits_mp3_res.res" id="18_0xhms"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_q0oes"]
+font = ExtResource("3_emave")
+font_size = 32
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsrg5"]
+atlas = ExtResource("14_dsrg5")
+region = Rect2(338, 178, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0oes"]
+atlas = ExtResource("14_dsrg5")
+region = Rect2(337, 49, 13, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xo55m"]
+atlas = ExtResource("14_dsrg5")
+region = Rect2(402, 194, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60xm3"]
+atlas = ExtResource("14_dsrg5")
+region = Rect2(401, 65, 13, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0xhms"]
+atlas = ExtResource("14_dsrg5")
+region = Rect2(514, 130, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2jct"]
+atlas = ExtResource("14_dsrg5")
+region = Rect2(513, 1, 13, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vj010"]
+atlas = ExtResource("14_dsrg5")
+region = Rect2(274, 130, 12, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xojg"]
+atlas = ExtResource("14_dsrg5")
+region = Rect2(273, 1, 14, 13)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_emave"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_emave"]
 atlas = ExtResource("14_dsrg5")
 region = Rect2(434, 242, 11, 11)
 filter_clip = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w2jct"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.93333334)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vj010"]
+font = ExtResource("17_0xhms")
+font_size = 48
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6ee2"]
+atlas = ExtResource("14_dsrg5")
+region = Rect2(497, 49, 13, 13)
 
 [node name="PlayScreen" type="Node2D" unique_id=37053710]
 script = ExtResource("1_w801w")
@@ -28,41 +95,72 @@ custom_minimum_size = Vector2(590, 0)
 anchors_preset = 10
 anchor_right = 1.0
 offset_right = 960.0
-offset_bottom = 523.0
+offset_bottom = 535.0
 grow_horizontal = 2
 
-[node name="ControlPanel" type="HBoxContainer" parent="VBoxContainer" unique_id=237160464]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1806447996]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_right = 4
+
+[node name="ControlPanel" type="HBoxContainer" parent="VBoxContainer/MarginContainer" unique_id=237160464]
 layout_mode = 2
 size_flags_vertical = 2
 
-[node name="TimeStat" parent="VBoxContainer/ControlPanel" unique_id=2066361508 instance=ExtResource("1_o4m8k")]
+[node name="TimeStat" parent="VBoxContainer/MarginContainer/ControlPanel" unique_id=2066361508 instance=ExtResource("1_o4m8k")]
+custom_minimum_size = Vector2(309, 0)
 layout_mode = 2
+size_flags_horizontal = 0
 
-[node name="Controls" type="HBoxContainer" parent="VBoxContainer/ControlPanel" unique_id=357191163]
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/ControlPanel" unique_id=73281312]
+custom_minimum_size = Vector2(309, 0)
 layout_mode = 2
+size_flags_horizontal = 6
+text = "AI Startup True Story"
+label_settings = SubResource("LabelSettings_q0oes")
+
+[node name="Controls" type="HBoxContainer" parent="VBoxContainer/MarginContainer/ControlPanel" unique_id=357191163]
+custom_minimum_size = Vector2(309, 0)
+layout_mode = 2
+size_flags_horizontal = 8
 alignment = 2
 
-[node name="FullScreen" type="Button" parent="VBoxContainer/ControlPanel/Controls" unique_id=385806273]
+[node name="Fullscreen" type="TextureButton" parent="VBoxContainer/MarginContainer/ControlPanel/Controls" unique_id=1761854295]
+custom_minimum_size = Vector2(27, 24)
 layout_mode = 2
-text = "F"
-
-[node name="Mute" type="Button" parent="VBoxContainer/ControlPanel/Controls" unique_id=1487940603]
-visible = false
-layout_mode = 2
+size_flags_vertical = 4
 toggle_mode = true
-text = "M"
+texture_normal = SubResource("AtlasTexture_dsrg5")
+texture_pressed = SubResource("AtlasTexture_q0oes")
+stretch_mode = 5
 
-[node name="ItchIo" type="Button" parent="VBoxContainer/ControlPanel/Controls" unique_id=120042302]
+[node name="Mute" type="TextureButton" parent="VBoxContainer/MarginContainer/ControlPanel/Controls" unique_id=1341241210]
+custom_minimum_size = Vector2(27, 24)
 layout_mode = 2
-text = "I"
+size_flags_vertical = 4
+toggle_mode = true
+texture_normal = SubResource("AtlasTexture_xo55m")
+texture_pressed = SubResource("AtlasTexture_60xm3")
+stretch_mode = 5
 
-[node name="Restart" type="Button" parent="VBoxContainer/ControlPanel/Controls" unique_id=1108502105]
+[node name="Credits" type="TextureButton" parent="VBoxContainer/MarginContainer/ControlPanel/Controls" unique_id=756873746]
+custom_minimum_size = Vector2(27, 24)
 layout_mode = 2
-text = "R"
+size_flags_vertical = 4
+toggle_mode = true
+texture_normal = SubResource("AtlasTexture_0xhms")
+texture_pressed = SubResource("AtlasTexture_w2jct")
+stretch_mode = 5
 
-[node name="Exit" type="Button" parent="VBoxContainer/ControlPanel/Controls" unique_id=1806659031]
+[node name="Exit" type="TextureButton" parent="VBoxContainer/MarginContainer/ControlPanel/Controls" unique_id=132603940]
+clip_contents = true
+custom_minimum_size = Vector2(27, 24)
 layout_mode = 2
-text = "X"
+size_flags_vertical = 4
+toggle_mode = true
+texture_normal = SubResource("AtlasTexture_vj010")
+texture_pressed = SubResource("AtlasTexture_2xojg")
+stretch_mode = 5
 
 [node name="MiniGames" type="GridContainer" parent="VBoxContainer" unique_id=1933314386]
 clip_contents = true
@@ -102,6 +200,19 @@ awaiting_timer = 0.0
 immediat_start = true
 
 [node name="DroneMiniGame" parent="VBoxContainer/MiniGames/MiniGamePlace5" unique_id=747585066 instance=ExtResource("1_nw0hq")]
+
+[node name="CenteredControl" type="PanelContainer" parent="VBoxContainer/MiniGames/MiniGamePlace5" unique_id=1784961499]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_emave")
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/MiniGames/MiniGamePlace5/CenteredControl" unique_id=2107162589]
+layout_mode = 2
+
+[node name="RestartCentralButton" type="TextureButton" parent="VBoxContainer/MiniGames/MiniGamePlace5/CenteredControl/CenterContainer" unique_id=1390782759]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_emave")
+stretch_mode = 4
 
 [node name="MiniGamePlace6" parent="VBoxContainer/MiniGames" unique_id=1103359474 instance=ExtResource("1_w0o37")]
 layout_mode = 2
@@ -166,60 +277,193 @@ texture = ExtResource("13_ku3ux")
 position = Vector2(644, 340)
 texture = ExtResource("13_ku3ux")
 
-[node name="CenteredControl" type="Control" parent="." unique_id=1974495350]
-z_index = 100
-custom_minimum_size = Vector2(200, 200)
+[node name="Credits" type="Control" parent="." unique_id=865144829]
+visible = false
+z_index = 110
+custom_minimum_size = Vector2(960, 500)
 layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 380.0
-offset_top = 170.0
-offset_right = 580.0
-offset_bottom = 370.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
+anchors_preset = 0
+offset_top = 40.0
+offset_right = 960.0
+offset_bottom = 540.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="CenterContainer" type="CenterContainer" parent="CenteredControl" unique_id=315115127]
+[node name="CenterContainer" type="CenterContainer" parent="Credits" unique_id=66097815]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 18.04
-offset_bottom = 18.040009
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="PanelContainer" parent="CenteredControl/CenterContainer" unique_id=1784961499]
-custom_minimum_size = Vector2(120, 120)
+[node name="PanelContainer" type="PanelContainer" parent="Credits/CenterContainer" unique_id=576667819]
+custom_minimum_size = Vector2(420, 420)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w2jct")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Credits/CenterContainer/PanelContainer" unique_id=1147699898]
+layout_mode = 2
+theme_override_constants/separation = 19
+
+[node name="MarginContainer" type="MarginContainer" parent="Credits/CenterContainer/PanelContainer/VBoxContainer" unique_id=1362880876]
 layout_mode = 2
 
-[node name="CenterContainer" type="CenterContainer" parent="CenteredControl/CenterContainer/Panel" unique_id=2107162589]
+[node name="Label" type="Label" parent="Credits/CenterContainer/PanelContainer/VBoxContainer" unique_id=673252181]
+layout_mode = 2
+theme = ExtResource("16_j6ee2")
+text = "Credits"
+label_settings = SubResource("LabelSettings_vj010")
+horizontal_alignment = 1
+
+[node name="Author" type="HBoxContainer" parent="Credits/CenterContainer/PanelContainer/VBoxContainer" unique_id=1438568449]
 layout_mode = 2
 
-[node name="RestartCentralButton" type="TextureButton" parent="CenteredControl/CenterContainer/Panel/CenterContainer" unique_id=1390782759]
-custom_minimum_size = Vector2(64, 64)
+[node name="Key" type="Label" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Author" unique_id=1188416971]
+custom_minimum_size = Vector2(203, 0)
 layout_mode = 2
-texture_normal = SubResource("AtlasTexture_emave")
-stretch_mode = 4
+size_flags_vertical = 0
+theme = ExtResource("16_j6ee2")
+theme_override_font_sizes/font_size = 32
+text = "Author:"
+horizontal_alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Author" unique_id=1476106205]
+layout_mode = 2
+
+[node name="Value" type="LinkButton" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Author/VBoxContainer" unique_id=735361860]
+layout_mode = 2
+theme = ExtResource("16_j6ee2")
+theme_override_font_sizes/font_size = 32
+text = "Teaminds"
+uri = "https://teaminds.itch.io/"
+
+[node name="Graphics" type="HBoxContainer" parent="Credits/CenterContainer/PanelContainer/VBoxContainer" unique_id=12344623]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Key" type="Label" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Graphics" unique_id=1338187321]
+custom_minimum_size = Vector2(203, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("16_j6ee2")
+theme_override_font_sizes/font_size = 32
+text = "Graphics:"
+horizontal_alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Graphics" unique_id=1757674250]
+layout_mode = 2
+
+[node name="Value" type="LinkButton" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Graphics/VBoxContainer" unique_id=383163873]
+layout_mode = 2
+theme = ExtResource("16_j6ee2")
+theme_override_font_sizes/font_size = 32
+text = "LimeZu"
+uri = "https://limezu.itch.io/"
+
+[node name="Value2" type="LinkButton" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Graphics/VBoxContainer" unique_id=2093573181]
+layout_mode = 2
+theme = ExtResource("16_j6ee2")
+theme_override_font_sizes/font_size = 32
+text = "Kenney"
+uri = "https://kenney.itch.io/"
+
+[node name="Value3" type="LinkButton" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Graphics/VBoxContainer" unique_id=32457884]
+layout_mode = 2
+theme = ExtResource("16_j6ee2")
+theme_override_font_sizes/font_size = 32
+text = "Teaminds"
+uri = "https://teaminds.itch.io/"
+
+[node name="Font" type="HBoxContainer" parent="Credits/CenterContainer/PanelContainer/VBoxContainer" unique_id=434746533]
+layout_mode = 2
+
+[node name="Key" type="Label" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Font" unique_id=1129258830]
+custom_minimum_size = Vector2(203, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("16_j6ee2")
+theme_override_font_sizes/font_size = 32
+text = "Font:"
+horizontal_alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Font" unique_id=361022834]
+layout_mode = 2
+
+[node name="Value" type="LinkButton" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Font/VBoxContainer" unique_id=825021511]
+layout_mode = 2
+theme = ExtResource("16_j6ee2")
+theme_override_font_sizes/font_size = 32
+text = "YukiPixels"
+uri = "https://yukipixels.itch.io/"
+
+[node name="Music" type="HBoxContainer" parent="Credits/CenterContainer/PanelContainer/VBoxContainer" unique_id=1204920998]
+layout_mode = 2
+
+[node name="Key" type="Label" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Music" unique_id=1574768122]
+custom_minimum_size = Vector2(203, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("16_j6ee2")
+theme_override_font_sizes/font_size = 32
+text = "Music:"
+horizontal_alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Music" unique_id=413128920]
+layout_mode = 2
+
+[node name="Value" type="LinkButton" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Music/VBoxContainer" unique_id=712774967]
+layout_mode = 2
+theme = ExtResource("16_j6ee2")
+theme_override_font_sizes/font_size = 32
+text = "PPEAK"
+uri = "https://www.gamedevmarket.net/member/prestonsp"
+
+[node name="Sound" type="HBoxContainer" parent="Credits/CenterContainer/PanelContainer/VBoxContainer" unique_id=220218353]
+layout_mode = 2
+
+[node name="Key" type="Label" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Sound" unique_id=1723567489]
+custom_minimum_size = Vector2(203, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("16_j6ee2")
+theme_override_font_sizes/font_size = 32
+text = "Sound:"
+horizontal_alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Sound" unique_id=833947010]
+layout_mode = 2
+
+[node name="Value" type="LinkButton" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Sound/VBoxContainer" unique_id=480354562]
+layout_mode = 2
+theme = ExtResource("16_j6ee2")
+theme_override_font_sizes/font_size = 32
+text = "None"
+
+[node name="CloseCredits" type="TextureButton" parent="Credits/CenterContainer/PanelContainer" unique_id=652762892]
+layout_mode = 2
+size_flags_horizontal = 8
+texture_normal = SubResource("AtlasTexture_j6ee2")
+
+[node name="MusicSurpassYourLimits" type="AudioStreamPlayer" parent="." unique_id=519297306]
+stream = ExtResource("18_0xhms")
+autoplay = true
+bus = &"Music"
 
 [connection signal="settings_changed" from="." to="." method="_on_settings_changed"]
-[connection signal="new_best_run" from="VBoxContainer/ControlPanel/TimeStat" to="." method="_on_time_stat_new_best_run"]
-[connection signal="pressed" from="VBoxContainer/ControlPanel/Controls/FullScreen" to="." method="_on_full_screen_pressed"]
-[connection signal="pressed" from="VBoxContainer/ControlPanel/Controls/ItchIo" to="." method="_on_itch_io_pressed"]
-[connection signal="pressed" from="VBoxContainer/ControlPanel/Controls/Restart" to="." method="_on_restart_pressed"]
-[connection signal="pressed" from="VBoxContainer/ControlPanel/Controls/Exit" to="." method="_on_exit_pressed"]
+[connection signal="new_best_run" from="VBoxContainer/MarginContainer/ControlPanel/TimeStat" to="." method="_on_time_stat_new_best_run"]
+[connection signal="pressed" from="VBoxContainer/MarginContainer/ControlPanel/Controls/Fullscreen" to="." method="_on_fullscreen_pressed"]
+[connection signal="toggled" from="VBoxContainer/MarginContainer/ControlPanel/Controls/Mute" to="." method="_on_mute_toggled"]
+[connection signal="toggled" from="VBoxContainer/MarginContainer/ControlPanel/Controls/Credits" to="." method="_on_credits_toggled"]
+[connection signal="pressed" from="VBoxContainer/MarginContainer/ControlPanel/Controls/Exit" to="." method="_on_exit_pressed"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace" to="." method="_on_any_mini_game_place_failed"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace2" to="." method="_on_any_mini_game_place_failed"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace3" to="." method="_on_any_mini_game_place_failed"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace4" to="." method="_on_any_mini_game_place_failed"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace5" to="." method="_on_any_mini_game_place_failed"]
+[connection signal="pressed" from="VBoxContainer/MiniGames/MiniGamePlace5/CenteredControl/CenterContainer/RestartCentralButton" to="." method="_on_restart_central_button_pressed"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace6" to="." method="_on_any_mini_game_place_failed"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace7" to="." method="_on_any_mini_game_place_failed"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace8" to="." method="_on_any_mini_game_place_failed"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace9" to="." method="_on_any_mini_game_place_failed"]
-[connection signal="pressed" from="CenteredControl/CenterContainer/Panel/CenterContainer/RestartCentralButton" to="." method="_on_restart_central_button_pressed"]
+[connection signal="pressed" from="Credits/CenterContainer/PanelContainer/CloseCredits" to="." method="_on_close_credits_pressed"]

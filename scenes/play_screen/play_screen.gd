@@ -7,8 +7,12 @@ var simple_settings: Dictionary = {
 	"sound": true,
 }
 
-@onready var centered_control: Control = $CenteredControl
-@onready var time_stat_node: HBoxContainer = $VBoxContainer/ControlPanel/TimeStat
+@onready var music_surpass_your_limits: AudioStreamPlayer = $MusicSurpassYourLimits
+@onready var credits: Control = $Credits
+@onready var centered_control: PanelContainer = $VBoxContainer/MiniGames/MiniGamePlace5/CenteredControl
+@onready var time_stat_node: HBoxContainer = $VBoxContainer/MarginContainer/ControlPanel/TimeStat
+@onready var fullscreen_button_node: TextureButton = $VBoxContainer/MarginContainer/ControlPanel/Controls/Fullscreen
+@onready var mute_button_node: TextureButton = $VBoxContainer/MarginContainer/ControlPanel/Controls/Mute
 @onready var mini_game_place_1_node: PanelContainer = $VBoxContainer/MiniGames/MiniGamePlace
 @onready var mini_game_place_2_node: PanelContainer = $VBoxContainer/MiniGames/MiniGamePlace2
 @onready var mini_game_place_3_node: PanelContainer = $VBoxContainer/MiniGames/MiniGamePlace3
@@ -103,8 +107,25 @@ func import_save(data: Dictionary) -> void:
 func apply_settings() -> void:
 	if simple_settings["fullscreen"]:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		fullscreen_button_node.set_pressed_no_signal(true)
 	else:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		fullscreen_button_node.set_pressed_no_signal(false)
+	if simple_settings["sound"]:
+		AudioServer.set_bus_mute(0, false)
+		mute_button_node.set_pressed_no_signal(false)
+	else:
+		AudioServer.set_bus_mute(0, true)
+		mute_button_node.set_pressed_no_signal(true)
+
+
+func toggle_sound(toggled_state) -> void:
+	if toggled_state:
+		AudioServer.set_bus_mute(0, true)
+		simple_settings["sound"] = false
+	else:
+		AudioServer.set_bus_mute(0, false)
+		simple_settings["sound"] = true
 
 
 func _on_any_mini_game_place_failed() -> void:
@@ -141,3 +162,22 @@ func _on_restart_central_button_pressed() -> void:
 	restart_all_mini_games()
 	restart_time_stat()
 	centered_control.visible = false
+
+
+func _on_fullscreen_pressed() -> void:
+	toggle_fullscreen()
+
+
+func _on_close_credits_pressed() -> void:
+	credits.hide()
+
+
+func _on_credits_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		credits.show()
+	else:
+		credits.hide()
+
+
+func _on_mute_toggled(toggled_on: bool) -> void:
+	toggle_sound(toggled_on)

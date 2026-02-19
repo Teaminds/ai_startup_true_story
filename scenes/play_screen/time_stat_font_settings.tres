@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://bgwbtrycjm4gy"]
+
+[ext_resource type="FontFile" uid="uid://hqtlghlumi1b" path="res://scenes/play_screen/sprites/others/YukiPixels/webfontkit-BoldPixels/boldpixels.woff2" id="1_anyxo"]
+
+[resource]
+font = ExtResource("1_anyxo")
+font_size = 32

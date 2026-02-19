@@ -1,37 +1,53 @@
 [gd_scene format=3 uid="uid://cqfqcvsc52cug"]
 
 [ext_resource type="Script" uid="uid://cke1deyfemd24" path="res://scenes/mini_game_pills/bottle.gd" id="1_dt73o"]
+[ext_resource type="Texture2D" uid="uid://xar2rw5877qw" path="res://scenes/mini_game_pills/assets/others/limezu/Grocery_Store_Singles_48x48_117.png" id="2_my10i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_urugk"]
-size = Vector2(4, 85)
+size = Vector2(4, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v7lv2"]
+size = Vector2(4, 36)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dt73o"]
-size = Vector2(62, 4)
+size = Vector2(32, 4)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_my10i"]
-size = Vector2(57, 85)
+size = Vector2(24, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7lv2"]
+atlas = ExtResource("2_my10i")
+region = Rect2(0, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8orl"]
+atlas = ExtResource("2_my10i")
+region = Rect2(0, 32, 48, 22)
 
 [node name="Bottle" type="Node2D" unique_id=1692977663]
+scale = Vector2(2, 2)
 script = ExtResource("1_dt73o")
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=1051147294]
+visible = false
 offset_right = 57.0
 offset_bottom = 85.0
+color = Color(1, 1, 0, 1)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=919049061]
+position = Vector2(-1, -27.5)
 collision_layer = 16
 collision_mask = 16
 
 [node name="Left" type="CollisionShape2D" parent="StaticBody2D" unique_id=1408789138]
-position = Vector2(-1, 42.5)
+position = Vector2(-1, 53)
 shape = SubResource("RectangleShape2D_urugk")
 
 [node name="Right" type="CollisionShape2D" parent="StaticBody2D" unique_id=475504381]
-position = Vector2(57.5, 42.5)
-shape = SubResource("RectangleShape2D_urugk")
+position = Vector2(27, 52)
+shape = SubResource("RectangleShape2D_v7lv2")
 
 [node name="Bottom" type="CollisionShape2D" parent="StaticBody2D" unique_id=180915915]
-position = Vector2(28, 86)
+position = Vector2(13, 59)
 shape = SubResource("RectangleShape2D_dt73o")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1937950699]
@@ -41,14 +57,28 @@ metadata/bottle = true
 metadata/complete = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=471916451]
-position = Vector2(28.5, 42.5)
+position = Vector2(12, 16.5)
 shape = SubResource("RectangleShape2D_my10i")
 
+[node name="Back" type="Sprite2D" parent="." unique_id=1268734869]
+z_index = 64
+z_as_relative = false
+position = Vector2(12, 8.5)
+texture = SubResource("AtlasTexture_v7lv2")
+
+[node name="Front" type="Sprite2D" parent="." unique_id=1016715209]
+z_index = 66
+z_as_relative = false
+position = Vector2(12, 35.5)
+texture = SubResource("AtlasTexture_s8orl")
+
 [node name="Label" type="Label" parent="." unique_id=780517564]
-offset_left = 15.0
-offset_top = 20.0
-offset_right = 57.0
-offset_bottom = 85.0
+visible = false
+z_index = 67
+offset_left = -7.0
+offset_top = -0.5
+offset_right = 35.0
+offset_bottom = 64.5
 text = "9"
 horizontal_alignment = 1
 vertical_alignment = 1
