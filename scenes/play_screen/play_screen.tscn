@@ -202,6 +202,7 @@ immediat_start = true
 [node name="DroneMiniGame" parent="VBoxContainer/MiniGames/MiniGamePlace5" unique_id=747585066 instance=ExtResource("1_nw0hq")]
 
 [node name="CenteredControl" type="PanelContainer" parent="VBoxContainer/MiniGames/MiniGamePlace5" unique_id=1784961499]
+visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_emave")
 

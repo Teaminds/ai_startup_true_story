@@ -92,4 +92,6 @@ points = PackedVector2Array(13, 13, -17, -11)
 width = 2.0
 default_color = Color(0, 0, 0, 1)
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1720869222]
+
 [connection signal="timeout" from="IdleTimer" to="." method="_on_idle_timer_timeout"]

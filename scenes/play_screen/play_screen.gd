@@ -132,6 +132,7 @@ func _on_any_mini_game_place_failed() -> void:
 	pause_all_mini_games()
 	time_stat_node.pause()
 	centered_control.visible = true
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 
 func _on_restart_pressed() -> void:
@@ -162,6 +163,7 @@ func _on_restart_central_button_pressed() -> void:
 	restart_all_mini_games()
 	restart_time_stat()
 	centered_control.visible = false
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 
 func _on_fullscreen_pressed() -> void:
