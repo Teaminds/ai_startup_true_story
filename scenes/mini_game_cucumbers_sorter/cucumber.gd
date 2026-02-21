@@ -50,7 +50,6 @@ func self_setup() -> void:
 func check() -> void:
 	var overlaps := get_overlapping_areas()
 	if overlaps.size() > 0:
-		print(overlaps)
 		overlaps[0]._on_area_2d_area_entered(self)
 
 

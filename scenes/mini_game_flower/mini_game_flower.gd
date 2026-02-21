@@ -38,6 +38,7 @@ var center_point: float
 
 
 func _ready() -> void:
+	super._ready()
 	grow = initial_grow
 	distance = (abs(limit.y - limit.x)) / 2
 	center_point = limit.x + (abs(limit.y - limit.x)) / 2
@@ -45,7 +46,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if refil_state != RefilState.PAUSE:
+	if can_process():
 		failed_check()
 		if refil_state == RefilState.FEEDING:
 			feed(feed_speed * delta)

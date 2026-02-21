@@ -33,7 +33,6 @@ func _physics_process(_delta: float) -> void:
 		target_movement = target.position - target_previous_position
 		target_animation_tree.set("parameters/blend_position", target_movement)
 		target_previous_position = target.position
-		#print(target_animation_tree.get("parameters/blend_position"))
 
 
 func _input(event):

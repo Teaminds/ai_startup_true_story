@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://cm46elqeb0bv0" path="res://scenes/play_screen/mini_game_place.gd" id="1_hyhw5"]
 [ext_resource type="Shader" uid="uid://bnmfbsbqm8flq" path="res://scenes/play_screen/pixeleration.gdshader" id="2_40lm2"]
 [ext_resource type="Texture2D" uid="uid://d2w48ej6r38k2" path="res://scenes/play_screen/sprites/others/limezu/Premade_Character_48x48_03.png" id="2_e8vg8"]
+[ext_resource type="Theme" uid="uid://cl8mn28p12how" path="res://scenes/play_screen/AISTS_theme.tres" id="2_t5ecl"]
 [ext_resource type="Texture2D" uid="uid://cwtx72fniplfx" path="res://scenes/play_screen/sprites/others/limezu/UI_48x48.png" id="3_wa0lf"]
+[ext_resource type="Texture2D" uid="uid://c6bk7s4tebtub" path="res://scenes/play_screen/sprites/others/YukiPixels/webfontkit-BoldPixels/idle_money.png" id="6_pbeg5"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_hyhw5"]
 blend_mode = 3
@@ -165,6 +167,299 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Animation" id="Animation_t5ecl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Income:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [60.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Income:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Income:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_pbeg5"]
+resource_name = "incom_10"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Income:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [100.0, 95.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Income:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Income:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 7.210002),
+"update": 0,
+"values": [1.0, 0.25, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bq3j4"]
+_data = {
+&"RESET": SubResource("Animation_t5ecl"),
+&"income": SubResource("Animation_pbeg5")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ne308"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(0, 0, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60qd7"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(34, 0, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ysvue"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(68, 0, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dljur"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(102, 0, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mmuhn"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(136, 0, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xyqox"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(170, 0, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61kd3"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(204, 0, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6o46x"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(238, 0, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4w2iq"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(272, 0, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hcjc"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(306, 0, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12uek"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(340, 0, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ug4jt"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(374, 0, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k8xgd"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(408, 0, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sugue"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(442, 0, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r7kp1"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(0, 20, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1b6b"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(34, 20, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5j8e"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(68, 20, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_osvit"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(102, 20, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ubekm"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(136, 20, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g3mrx"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(170, 20, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5u6i"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(204, 20, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bv2aw"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(238, 20, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67y21"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(272, 20, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_87c1q"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(306, 20, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1sgbp"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(340, 20, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqc88"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(374, 20, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mh824"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(408, 20, 34, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7gdb5"]
+atlas = ExtResource("6_pbeg5")
+region = Rect2(442, 20, 34, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t5ecl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ne308")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60qd7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ysvue")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dljur")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mmuhn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xyqox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_61kd3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6o46x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4w2iq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4hcjc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12uek")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ug4jt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k8xgd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sugue")
+}],
+"loop": true,
+"name": &"one",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r7kp1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1b6b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5j8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_osvit")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ubekm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g3mrx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y5u6i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bv2aw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_67y21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_87c1q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1sgbp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qqc88")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mh824")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7gdb5")
+}],
+"loop": true,
+"name": &"three",
+"speed": 10.0
+}]
+
 [node name="MiniGamePlace" type="PanelContainer" unique_id=76897616]
 clip_contents = true
 custom_minimum_size = Vector2(310, 160)
@@ -172,12 +467,32 @@ offset_right = 300.0
 offset_bottom = 160.0
 script = ExtResource("1_hyhw5")
 
-[node name="FailLens" type="ColorRect" parent="." unique_id=1526106989]
+[node name="Fail" type="Control" parent="." unique_id=1692521449]
 visible = false
+layout_mode = 2
+
+[node name="FailLabel" type="Label" parent="Fail" unique_id=378171438]
+z_index = 13
+layout_mode = 0
+offset_top = 46.0
+offset_right = 310.0
+offset_bottom = 113.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_t5ecl")
+theme_override_font_sizes/font_size = 73
+text = "-$$$$"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FailLens" type="ColorRect" parent="Fail" unique_id=1526106989]
 modulate = Color(1, 0, 0, 1)
 z_index = 12
 material = SubResource("CanvasItemMaterial_hyhw5")
-layout_mode = 2
+layout_mode = 0
+offset_right = 310.0
+offset_bottom = 160.0
+color = Color(18.892157, 0, 0, 1)
 
 [node name="Awaiting" type="ColorRect" parent="." unique_id=1972287674]
 visible = false
@@ -235,6 +550,100 @@ autoplay = "start"
 frame = 3
 frame_progress = 1.0
 
+[node name="AutoRestartTimer" type="Timer" parent="." unique_id=294673221]
+wait_time = 5.0
+one_shot = true
+
+[node name="IncomeBlock" type="Control" parent="." unique_id=1265091087]
+visible = false
+z_index = 11
+custom_minimum_size = Vector2(130, 120)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="Income" type="Control" parent="IncomeBlock" unique_id=450252866]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="10M" type="ColorRect" parent="IncomeBlock/Income" unique_id=776830973]
+custom_minimum_size = Vector2(130, 60)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0, 1, 0, 1)
+
+[node name="10M" type="Label" parent="IncomeBlock/Income/10M" unique_id=641420063]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_t5ecl")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 42
+text = "+$$$"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="1M" type="ColorRect" parent="IncomeBlock/Income" unique_id=559991263]
+custom_minimum_size = Vector2(70, 30)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -70.0
+offset_top = 30.0
+offset_bottom = 60.0
+grow_horizontal = 0
+grow_vertical = 0
+color = Color(0, 1, 0, 1)
+
+[node name="1M" type="Label" parent="IncomeBlock/Income/1M" unique_id=1939978817]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_t5ecl")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "+$"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="IncomeBlock" unique_id=1522090200]
+libraries/ = SubResource("AnimationLibrary_bq3j4")
+
+[node name="IncomeBlockSmall" type="Node2D" parent="." unique_id=1613843955]
+modulate = Color(1, 1, 1, 0.7019608)
+z_index = 11
+position = Vector2(288, 12)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="IncomeBlockSmall" unique_id=1379030387]
+visible = false
+sprite_frames = SubResource("SpriteFrames_t5ecl")
+animation = &"one"
+frame_progress = 0.007605294
+
 [connection signal="timeout" from="Awaiting/AwaitingTimer" to="." method="_on_awaiting_timer_timeout"]
 [connection signal="timeout" from="Starting/StartingTimer" to="." method="_on_starting_timer_timeout"]
 [connection signal="animation_finished" from="Operator/Swearing" to="." method="_on_swearing_animation_finished"]
+[connection signal="timeout" from="AutoRestartTimer" to="." method="_on_auto_restart_timer_timeout"]

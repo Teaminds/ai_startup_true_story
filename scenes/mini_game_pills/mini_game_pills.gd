@@ -30,6 +30,7 @@ func game_specific_restart() -> void:
 		pill.queue_free()
 	for bottle in bottles_node.get_children():
 		bottle.queue_free()
+	add_bottle()
 
 
 func add_pill() -> void:
@@ -57,6 +58,16 @@ func check_overload_await_pills() -> void:
 		pass
 	elif pills_in_await_pills.size() >= 10 and not cross_valve_node.rotation_state:
 		cross_valve_node.do_rotate()
+
+
+func resume() -> void:
+	super.resume()
+	add_bottle()
+
+
+func run() -> void:
+	super.resume()
+	add_bottle()
 
 
 func _on_await_pills_area_entered(area: Area2D) -> void:

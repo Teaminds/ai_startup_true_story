@@ -38,18 +38,18 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if can_process():
+	if can_process() and state == 1:
 		if actions_queue > 0 and not in_action:
 			do_toilet_cicle_step()
 		if not person_paused:
 			path_to_toilet.progress += person_speed * delta
-	person_movement = path_to_toilet.position - person_previous_position
-	person_animation_tree.set("parameters/blend_position", person_movement)
-	person_previous_position = path_to_toilet.position
+		person_movement = path_to_toilet.position - person_previous_position
+		person_animation_tree.set("parameters/blend_position", person_movement)
+		person_previous_position = path_to_toilet.position
 
 
 func _input(_event):
-	if can_process():
+	if can_process() and state == 1:
 		if Input.is_action_pressed("rmb"):
 			increase_queue()
 
@@ -76,7 +76,7 @@ func setup() -> void:
 
 
 func do_toilet_cicle_step() -> void:
-	if actions_queue > 0 and not in_action:
+	if actions_queue > 0 and not in_action and state == 1:
 		start_action()
 		match toilet_state:
 			ToiletState.UP:

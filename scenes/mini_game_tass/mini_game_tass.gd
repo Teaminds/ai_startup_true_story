@@ -6,10 +6,11 @@ extends MiniGame
 
 var is_idle = true
 
+@onready var background_node: TextureRect = $TextureRect
 @onready var idle_timer: Timer = $IdleTimer
-@onready var progress_bar: ProgressBar = $ProgressBar
-@onready var background_stylebox: StyleBoxFlat = $ProgressBar.get_theme_stylebox("fill")
-@onready var idle_progress_bar: ProgressBar = $IdleProgressBar
+@onready var progress_bar: ProgressBar = $Panel/MarginContainer/VBoxContainer/ProgressBar
+@onready var background_stylebox: StyleBoxFlat = $Panel/MarginContainer/VBoxContainer/ProgressBar.get_theme_stylebox("fill")
+@onready var idle_progress_bar: ProgressBar = $Panel/MarginContainer/VBoxContainer/IdleProgressBar
 
 
 func _ready() -> void:
@@ -40,8 +41,12 @@ func game_specific_restart() -> void:
 	progress_bar.value = progress_bar.max_value
 
 
+func place_tass_background_texture(texture_var_parameter: ImageTexture) -> void:
+	background_node.texture = texture_var_parameter
+	pass
+
+
 func _recolor_progress_bar() -> void:
-	#var progress_bar_relative=progress_bar.value/(progress_bar.max_value-progress_bar.min_value)
 	background_stylebox.bg_color = Color(1 - progress_bar.ratio, progress_bar.ratio, 0)
 
 

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://di65hppfacjp4" path="res://scenes/play_screen/time_stat.gd" id="1_4cqqt"]
 [ext_resource type="LabelSettings" uid="uid://bgwbtrycjm4gy" path="res://scenes/play_screen/time_stat_font_settings.tres" id="2_hoayn"]
 [ext_resource type="FontFile" uid="uid://hqtlghlumi1b" path="res://scenes/play_screen/sprites/others/YukiPixels/webfontkit-BoldPixels/boldpixels.woff2" id="3_1bf4a"]
+[ext_resource type="Theme" uid="uid://cl8mn28p12how" path="res://scenes/play_screen/AISTS_theme.tres" id="4_1r0jm"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1r0jm"]
 font = ExtResource("3_1bf4a")
@@ -15,18 +16,14 @@ size_flags_horizontal = 3
 script = ExtResource("1_4cqqt")
 
 [node name="CurrentRun" type="Label" parent="." unique_id=345925346]
+visible = false
 layout_mode = 2
 text = "0:0.001"
 label_settings = ExtResource("2_hoayn")
 horizontal_alignment = 1
 
-[node name="Delimeter" type="Label" parent="." unique_id=2012505720]
-visible = false
-layout_mode = 2
-text = " / "
-label_settings = ExtResource("2_hoayn")
-
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=2002813934]
+visible = false
 layout_mode = 2
 theme_override_constants/margin_top = 3
 
@@ -34,4 +31,21 @@ theme_override_constants/margin_top = 3
 layout_mode = 2
 size_flags_vertical = 0
 text = "9:59.999"
+label_settings = SubResource("LabelSettings_1r0jm")
+
+[node name="MoneyCount" type="Label" parent="." unique_id=799380196]
+layout_mode = 2
+theme = ExtResource("4_1r0jm")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "-$1 000 000 000M"
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=973710435]
+layout_mode = 2
+theme_override_constants/margin_top = 3
+
+[node name="BestRun" type="Label" parent="MarginContainer2" unique_id=1260401034]
+layout_mode = 2
+size_flags_vertical = 0
+text = "-$1 000 000 000M"
 label_settings = SubResource("LabelSettings_1r0jm")

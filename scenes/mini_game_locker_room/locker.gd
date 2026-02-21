@@ -19,7 +19,6 @@ func open() -> void:
 		#opened_door.visible = true
 		#opened_door_collision_shape.disabled = true
 		opened_door_collision_shape.set_deferred("disabled", false)
-		print("Кто-то открыл холодильник")
 
 
 func close() -> void:
@@ -34,7 +33,6 @@ func close() -> void:
 func _on_open_sensor_area_entered(_area: Area2D) -> void:
 	open()
 	door_opened.emit()
-	print("Кто-то нажал на опенсенсор")
 
 
 func _on_obstacle_area_entered(_area: Area2D) -> void:
