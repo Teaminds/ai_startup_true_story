@@ -8,15 +8,23 @@
 [ext_resource type="PackedScene" uid="uid://d3ansak87a0y1" path="res://scenes/mini_game_surveillance/mini_game_surveillance.tscn" id="4_whnem"]
 [ext_resource type="PackedScene" uid="uid://cw1wgnxvyqbrj" path="res://scenes/mini_game_cucumbers_sorter/mini_game_cucumbers_sorter.tscn" id="5_61m1y"]
 [ext_resource type="PackedScene" uid="uid://cy8g3ekvi2cxr" path="res://scenes/mini_game_tass/mini_game_tass.tscn" id="6_2qjxh"]
-[ext_resource type="PackedScene" uid="uid://cfra0sw7dajud" path="res://scenes/mini_game_ballons_station/mini_game_ballons_station.tscn" id="7_egq7b"]
 [ext_resource type="PackedScene" uid="uid://cc1focpclspt0" path="res://scenes/mini_game_pills/mini_game_pills.tscn" id="8_l7gcj"]
 [ext_resource type="PackedScene" uid="uid://1q6nrsid0iy3" path="res://scenes/mini_game_toilet/mini_game_toilet.tscn" id="11_7jmug"]
+[ext_resource type="PackedScene" uid="uid://boiqnq8qlhhex" path="res://scenes/mini_game_cat/mini_game_cat.tscn" id="11_j6ee2"]
 [ext_resource type="PackedScene" uid="uid://0s2ho2t37la" path="res://scenes/mini_game_locker_room/mini_game_locker_room.tscn" id="11_jbmf1"]
 [ext_resource type="Texture2D" uid="uid://cla6oqmy5p4ra" path="res://scenes/play_screen/sprites/my/Display.png" id="13_ku3ux"]
 [ext_resource type="Texture2D" uid="uid://cqesjvil1w15x" path="res://scenes/play_screen/sprites/others/kenney_game_assets/tilemap_white_packed.png" id="14_dsrg5"]
 [ext_resource type="Theme" uid="uid://cl8mn28p12how" path="res://scenes/play_screen/AISTS_theme.tres" id="16_j6ee2"]
 [ext_resource type="FontFile" uid="uid://cowj644aen227" path="res://scenes/play_screen/sprites/others/YukiPixels/webfontkit-BoldPixels/boldpixels.woff" id="17_0xhms"]
+[ext_resource type="PackedScene" uid="uid://bdab323v0154j" path="res://scenes/play_screen/achievement.tscn" id="17_w2jct"]
 [ext_resource type="AudioStream" uid="uid://vlemxcyjubny" path="res://scenes/play_screen/sprites/others/prestonsp/surpass_your_limits_mp3_res.res" id="18_0xhms"]
+[ext_resource type="Resource" uid="uid://gq68uwlfb8h7" path="res://achievements_res/one_band_man.tres" id="18_60xm3"]
+[ext_resource type="Resource" uid="uid://b6yngukiwbpex" path="res://achievements_res/above_zero.tres" id="18_vj010"]
+[ext_resource type="Resource" uid="uid://1npv5drdc1ss" path="res://achievements_res/below_floor.tres" id="19_2xojg"]
+[ext_resource type="Resource" uid="uid://dlwk2pqgf2t1n" path="res://achievements_res/sucker_punch.tres" id="21_6yl8t"]
+[ext_resource type="Resource" uid="uid://d32wke6hrvoeh" path="res://achievements_res/maestro.tres" id="21_lm2wk"]
+[ext_resource type="Resource" uid="uid://bmo81utoo5mmf" path="res://achievements_res/100.tres" id="22_lm2wk"]
+[ext_resource type="Resource" uid="uid://d2w74qwy6ixr4" path="res://achievements_res/tune..tres" id="22_xbxer"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_j6ee2"]
 font = ExtResource("3_emave")
@@ -157,10 +165,11 @@ region = Rect2(497, 49, 13, 13)
 
 [node name="PlayScreen" type="Node2D" unique_id=37053710]
 script = ExtResource("1_w801w")
-active_game_income_int = 10
+active_game_income_int = 100
 not_active_game_income_int = 1
-fail_game_income_int = -1000
+fail_game_income_int = -10000
 initial_money = -10000
+autostart_points = Array[int]([15, 30, 45, 60, 75, 90, 105])
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1582397406]
 custom_minimum_size = Vector2(590, 0)
@@ -334,7 +343,7 @@ stretch_mode = 4
 layout_mode = 2
 awaiting_timer = 75.0
 
-[node name="MiniGameBallonsStation" parent="VBoxContainer/MiniGames/MiniGamePlace6" unique_id=2043967256 instance=ExtResource("7_egq7b")]
+[node name="MiniGameCat" parent="VBoxContainer/MiniGames/MiniGamePlace6" unique_id=1609842553 instance=ExtResource("11_j6ee2")]
 
 [node name="MiniGamePlace7" parent="VBoxContainer/MiniGames" unique_id=899497575 instance=ExtResource("1_w0o37")]
 layout_mode = 2
@@ -490,6 +499,13 @@ theme_override_font_sizes/font_size = 32
 text = "Kenney"
 uri = "https://kenney.itch.io/"
 
+[node name="Value4" type="LinkButton" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Graphics/VBoxContainer" unique_id=1188270020]
+layout_mode = 2
+theme = ExtResource("16_j6ee2")
+theme_override_font_sizes/font_size = 32
+text = "ToffeeCraft"
+uri = "https://toffeecraft.itch.io/"
+
 [node name="Value3" type="LinkButton" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Graphics/VBoxContainer" unique_id=32457884]
 layout_mode = 2
 theme = ExtResource("16_j6ee2")
@@ -606,31 +622,73 @@ text = "Achievements"
 label_settings = SubResource("LabelSettings_vj010")
 horizontal_alignment = 1
 
-[node name="Author" type="HBoxContainer" parent="Achievements/CenterContainer/PanelContainer/VBoxContainer" unique_id=413707213]
+[node name="GridContainer" type="GridContainer" parent="Achievements/CenterContainer/PanelContainer/VBoxContainer" unique_id=761938397]
+layout_mode = 2
+columns = 3
+
+[node name="OneBandMan" parent="Achievements/CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1158220333 instance=ExtResource("17_w2jct")]
+layout_mode = 2
+achievement_res = ExtResource("18_60xm3")
+
+[node name="AboveZero" parent="Achievements/CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1622866089 instance=ExtResource("17_w2jct")]
+layout_mode = 2
+achievement_res = ExtResource("18_vj010")
+
+[node name="BelowFloor" parent="Achievements/CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=2053892999 instance=ExtResource("17_w2jct")]
+layout_mode = 2
+achievement_res = ExtResource("19_2xojg")
+
+[node name="Maestro" parent="Achievements/CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=945710098 instance=ExtResource("17_w2jct")]
+layout_mode = 2
+achievement_res = ExtResource("21_lm2wk")
+
+[node name="Tune" parent="Achievements/CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1621003326 instance=ExtResource("17_w2jct")]
+layout_mode = 2
+achievement_res = ExtResource("22_xbxer")
+
+[node name="SuckerPunch" parent="Achievements/CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=2038732282 instance=ExtResource("17_w2jct")]
+layout_mode = 2
+achievement_res = ExtResource("21_6yl8t")
+
+[node name="Control" type="Control" parent="Achievements/CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1149698496]
 layout_mode = 2
 
-[node name="Key" type="Label" parent="Achievements/CenterContainer/PanelContainer/VBoxContainer/Author" unique_id=1910816066]
-custom_minimum_size = Vector2(203, 0)
+[node name="A100P" parent="Achievements/CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1051755034 instance=ExtResource("17_w2jct")]
 layout_mode = 2
-size_flags_vertical = 0
-theme = ExtResource("16_j6ee2")
-theme_override_font_sizes/font_size = 32
-text = "Will be implemented in the future"
-horizontal_alignment = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Achievements/CenterContainer/PanelContainer/VBoxContainer/Author" unique_id=633952973]
-layout_mode = 2
-
-[node name="Value" type="LinkButton" parent="Achievements/CenterContainer/PanelContainer/VBoxContainer/Author/VBoxContainer" unique_id=1041394899]
-layout_mode = 2
-theme = ExtResource("16_j6ee2")
-theme_override_font_sizes/font_size = 32
-uri = "https://teaminds.itch.io/"
+achievement_res = ExtResource("22_lm2wk")
 
 [node name="CloseAchievements" type="TextureButton" parent="Achievements/CenterContainer/PanelContainer" unique_id=381215589]
 layout_mode = 2
 size_flags_horizontal = 8
 texture_normal = SubResource("AtlasTexture_j6ee2")
+
+[node name="AchievementsNotifications" type="Control" parent="." unique_id=1967205690]
+z_index = 99
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 960.0
+offset_top = 540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AchievementsNotifications" unique_id=1410749602]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -200.0
+grow_horizontal = 0
+grow_vertical = 0
+alignment = 2
 
 [node name="MusicSurpassYourLimits" type="AudioStreamPlayer" parent="." unique_id=519297306]
 stream = ExtResource("18_0xhms")
@@ -641,6 +699,18 @@ bus = &"Music"
 wait_time = 10.0
 autostart = true
 
+[node name="ATuneTimer" type="Timer" parent="." unique_id=847501902]
+wait_time = 180.0
+one_shot = true
+
+[node name="AMaestroTimer" type="Timer" parent="." unique_id=1738803076]
+wait_time = 3.0
+one_shot = true
+
+[node name="FailSaveDebugTimer" type="Timer" parent="." unique_id=1995848786]
+wait_time = 15.0
+
+[connection signal="achievment_request_fulfilled" from="." to="." method="_on_achievment_request_fulfilled"]
 [connection signal="settings_changed" from="." to="." method="_on_settings_changed"]
 [connection signal="timeout" from="VBoxContainer/MarginContainer/ControlPanel/MoneyStat/IncomeTimer" to="." method="_on_income_timer_timeout"]
 [connection signal="pressed" from="VBoxContainer/MarginContainer/ControlPanel/Controls/Fullscreen" to="." method="_on_fullscreen_pressed"]
@@ -650,16 +720,28 @@ autostart = true
 [connection signal="pressed" from="VBoxContainer/MarginContainer/ControlPanel/Controls/Exit" to="." method="_on_exit_pressed"]
 [connection signal="pressed" from="VBoxContainer/MarginContainer/ControlPanel/Controls/Stop" to="." method="_on_stop_pressed"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace" to="." method="_on_any_mini_game_place_failed"]
+[connection signal="mini_game_place_started" from="VBoxContainer/MiniGames/MiniGamePlace" to="." method="_on_any_mimi_game_started"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace2" to="." method="_on_any_mini_game_place_failed"]
+[connection signal="mini_game_place_started" from="VBoxContainer/MiniGames/MiniGamePlace2" to="." method="_on_any_mimi_game_started"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace3" to="." method="_on_any_mini_game_place_failed"]
+[connection signal="mini_game_place_started" from="VBoxContainer/MiniGames/MiniGamePlace3" to="." method="_on_any_mimi_game_started"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace4" to="." method="_on_any_mini_game_place_failed"]
+[connection signal="mini_game_place_started" from="VBoxContainer/MiniGames/MiniGamePlace4" to="." method="_on_any_mimi_game_started"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace5" to="." method="_on_any_mini_game_place_failed"]
+[connection signal="mini_game_place_started" from="VBoxContainer/MiniGames/MiniGamePlace5" to="." method="_on_any_mimi_game_started"]
 [connection signal="pressed" from="VBoxContainer/MiniGames/MiniGamePlace5/CenteredControl/CenterContainer/RestartCentralButton" to="." method="_on_restart_central_button_pressed"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace6" to="." method="_on_any_mini_game_place_failed"]
+[connection signal="mini_game_place_started" from="VBoxContainer/MiniGames/MiniGamePlace6" to="." method="_on_any_mimi_game_started"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace7" to="." method="_on_any_mini_game_place_failed"]
+[connection signal="mini_game_place_started" from="VBoxContainer/MiniGames/MiniGamePlace7" to="." method="_on_any_mimi_game_started"]
 [connection signal="timeout" from="VBoxContainer/MiniGames/MiniGamePlace7/TaissMinigameScreenshoter" to="." method="_on_taiss_minigame_screenshoter_timeout"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace8" to="." method="_on_any_mini_game_place_failed"]
+[connection signal="mini_game_place_started" from="VBoxContainer/MiniGames/MiniGamePlace8" to="." method="_on_any_mimi_game_started"]
 [connection signal="mini_game_place_failed" from="VBoxContainer/MiniGames/MiniGamePlace9" to="." method="_on_any_mini_game_place_failed"]
+[connection signal="mini_game_place_started" from="VBoxContainer/MiniGames/MiniGamePlace9" to="." method="_on_any_mimi_game_started"]
 [connection signal="pressed" from="Credits/CenterContainer/PanelContainer/CloseCredits" to="." method="_on_close_credits_pressed"]
 [connection signal="pressed" from="Achievements/CenterContainer/PanelContainer/CloseAchievements" to="." method="_on_close_achievements_pressed"]
 [connection signal="timeout" from="AutosaveTimer" to="." method="_on_autosave_timer_timeout"]
+[connection signal="timeout" from="ATuneTimer" to="." method="_on_a_tune_timer_timeout"]
+[connection signal="timeout" from="AMaestroTimer" to="." method="_on_maestro_timer_timeout"]
+[connection signal="timeout" from="FailSaveDebugTimer" to="." method="_on_fail_save_debug_timer_timeout"]

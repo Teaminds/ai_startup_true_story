@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AchievementRes" format=3 uid="uid://1npv5drdc1ss"]
+
+[ext_resource type="Script" uid="uid://cwpu3l5q2r0ej" path="res://components/achievement_res.gd" id="1_k8cju"]
+
+[resource]
+script = ExtResource("1_k8cju")
+a_id = "below_floor"
+a_title = "A Real AI Startup"
+a_description = "Drive your AI startup’s balance down to –$1 000 000M."
+metadata/_custom_type_script = "uid://cwpu3l5q2r0ej"

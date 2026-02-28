@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AchievementRes" format=3 uid="uid://baf0beieregmj"]
+
+[ext_resource type="Script" uid="uid://cwpu3l5q2r0ej" path="res://components/achievement_res.gd" id="1_1h0de"]
+
+[resource]
+script = ExtResource("1_1h0de")
+a_id = "privacy"
+a_title = "Privacy!"
+a_description = "Record a dog in its doghouse."
+metadata/_custom_type_script = "uid://cwpu3l5q2r0ej"

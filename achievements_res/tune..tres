@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AchievementRes" format=3 uid="uid://d2w74qwy6ixr4"]
+
+[ext_resource type="Script" uid="uid://cwpu3l5q2r0ej" path="res://components/achievement_res.gd" id="1_iny8t"]
+
+[resource]
+script = ExtResource("1_iny8t")
+a_id = "tune"
+a_title = "I like this tune too"
+a_description = "Spend 3 minutes in the game with the music on without starting the game."
+metadata/_custom_type_script = "uid://cwpu3l5q2r0ej"

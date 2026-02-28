@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AchievementRes" format=3 uid="uid://dlwk2pqgf2t1n"]
+
+[ext_resource type="Script" uid="uid://cwpu3l5q2r0ej" path="res://components/achievement_res.gd" id="1_a7833"]
+
+[resource]
+script = ExtResource("1_a7833")
+a_id = "sucker_punch"
+a_title = "Sucker Punch"
+a_description = "Make a mistake on one of the monitors while distracted by a new achievement notification."
+metadata/_custom_type_script = "uid://cwpu3l5q2r0ej"

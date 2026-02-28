@@ -67,12 +67,13 @@ func change_state_result(_from_state_parameter: State, to_state_parameter: State
 			#mini_game_parameter.mini_game_resumed.emit(self)
 		State.PAUSED:
 			mini_game_parameter.mini_game_paused.emit(self)
-			#call_deferred("disable_minigame")
-			disable_minigame()
+			call_deferred("disable_minigame")
+			#disable_minigame()
 			#mini_game_parameter.process_mode = Node.PROCESS_MODE_DISABLED
 		State.FAIL:
 			mini_game_parameter.mini_game_failed.emit(self)
-			disable_minigame()
+			call_deferred("disable_minigame")
+			#disable_minigame()
 			#mini_game_parameter.process_mode = Node.PROCESS_MODE_DISABLED
 
 

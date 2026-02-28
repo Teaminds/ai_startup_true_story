@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AchievementRes" format=3 uid="uid://b4m6jeu3qq3ad"]
+
+[ext_resource type="Script" uid="uid://cwpu3l5q2r0ej" path="res://components/achievement_res.gd" id="1_6ri2d"]
+
+[resource]
+script = ExtResource("1_6ri2d")
+a_id = "hidden_treasure"
+a_title = "Hidden Treasure"
+a_description = "Let a restroom visitor discover what’s under the closed lid."
+metadata/_custom_type_script = "uid://cwpu3l5q2r0ej"

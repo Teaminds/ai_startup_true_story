@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AchievementRes" format=3 uid="uid://cqjshlhxlaqnk"]
+
+[ext_resource type="Script" uid="uid://cwpu3l5q2r0ej" path="res://components/achievement_res.gd" id="1_iq2o2"]
+
+[resource]
+script = ExtResource("1_iq2o2")
+a_id = "smarthonus"
+a_title = "Homo Smartphonus Curvatus"
+a_description = "Let a smartphone-absorbed office worker walk into the refrigerator door."
+metadata/_custom_type_script = "uid://cwpu3l5q2r0ej"

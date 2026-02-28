@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AchievementRes" format=3 uid="uid://gq68uwlfb8h7"]
+
+[ext_resource type="Script" uid="uid://cwpu3l5q2r0ej" path="res://components/achievement_res.gd" id="1_mjs80"]
+
+[resource]
+script = ExtResource("1_mjs80")
+a_id = "one_band_man"
+a_title = "One-Man Band"
+a_description = "Take control of all 9 monitors."
+metadata/_custom_type_script = "uid://cwpu3l5q2r0ej"

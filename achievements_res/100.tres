@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AchievementRes" format=3 uid="uid://bmo81utoo5mmf"]
+
+[ext_resource type="Script" uid="uid://cwpu3l5q2r0ej" path="res://components/achievement_res.gd" id="1_ehp5d"]
+
+[resource]
+script = ExtResource("1_ehp5d")
+a_id = "100"
+a_title = "100%"
+a_description = "Unlock all achievements."
+metadata/_custom_type_script = "uid://cwpu3l5q2r0ej"

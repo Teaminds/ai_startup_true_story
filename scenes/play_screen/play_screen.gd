@@ -1,11 +1,13 @@
 extends Node2D
 
 signal settings_changed
+signal achievment_request_fulfilled(achievement_id: String)
 
 @export var active_game_income_int: int
 @export var not_active_game_income_int: int
 @export var fail_game_income_int: int
 @export var initial_money: int
+@export var autostart_points: Array[int]
 
 var money_int: int:
 	set = _on_money_set
@@ -20,7 +22,18 @@ var simple_settings: Dictionary = {
 	"fullscreen": true,
 	"sound": true,
 }
+var achievements_bool_track: Dictionary = {
+	"one_band_man": false,
+	"above_zero": false,
+	"below_floor": false,
+	"maestro": false,
+	"tune": false,
+	"sucker_punch": false,
+	"100": false,
+}
 var texture_for_taiss_minigame: ImageTexture
+var achievement_template := preload("res://scenes/play_screen/achievement.tscn")
+var temporary_storage: Dictionary
 
 @onready var money_animation_player: AnimationPlayer = $VBoxContainer/MarginContainer/ControlPanel/MoneyStat/AnimationPlayer
 @onready var income_timer: Timer = $VBoxContainer/MarginContainer/ControlPanel/MoneyStat/IncomeTimer
@@ -56,6 +69,25 @@ var texture_for_taiss_minigame: ImageTexture
 	mini_game_place_8_node,
 	mini_game_place_9_node,
 ]
+@onready var a_one_band_man: Control = $Achievements/CenterContainer/PanelContainer/VBoxContainer/GridContainer/OneBandMan
+@onready var a_above_zero: Control = $Achievements/CenterContainer/PanelContainer/VBoxContainer/GridContainer/AboveZero
+@onready var a_below_floor: Control = $Achievements/CenterContainer/PanelContainer/VBoxContainer/GridContainer/BelowFloor
+@onready var a_maestro: Control = $Achievements/CenterContainer/PanelContainer/VBoxContainer/GridContainer/Maestro
+@onready var a_tune: Control = $Achievements/CenterContainer/PanelContainer/VBoxContainer/GridContainer/Tune
+@onready var a_sucker_punch: Control = $Achievements/CenterContainer/PanelContainer/VBoxContainer/GridContainer/SuckerPunch
+@onready var a_a100p: Control = $Achievements/CenterContainer/PanelContainer/VBoxContainer/GridContainer/A100P
+@onready var achievements_nodes: Array[Control] = [
+	a_one_band_man,
+	a_above_zero,
+	a_below_floor,
+	a_maestro,
+	a_tune,
+	a_sucker_punch,
+	a_a100p,
+]
+@onready var a_tune_timer: Timer = $ATuneTimer
+@onready var a_maestro_timer: Timer = $AMaestroTimer
+@onready var achievements_notifications: VBoxContainer = $AchievementsNotifications/VBoxContainer
 
 
 func _ready() -> void:
@@ -66,16 +98,30 @@ func _ready() -> void:
 		money_best_run_int = money_int
 	centered_control.visible = true
 	update_money_stat_labels()
+	achievements_visual_updates()
 	texture_for_taiss_minigame = ImageTexture.create_from_image(capture_background_for_taiss_minigame())
 	mini_game_place_7_node.transfer_tass_background_texture(texture_for_taiss_minigame)
-	#send_new_backround_to_taiss_minigame()
-	#mini_game_screen.material.set_shader_parameter("viewport_size", get_viewport().get_visible_rect().size)
-	#mini_game_place_7_node.transfer_tass_background_node(mini_game_screen)
+	_a_check_tune()
 
 
 func _input(_event):
 	if Input.is_action_pressed("esc"):
 		end_the_game()
+
+
+func unlock_achievement_by_id(achievement_id: String) -> void:
+	if achievement_id in achievements_bool_track:
+		achievements_bool_track.set(achievement_id, true)
+	for achievement_node in achievements_nodes:
+		if achievement_node.get_a_id() == achievement_id:
+			achievement_node.unlock()
+
+
+func achievements_visual_updates() -> void:
+	for achievement in achievements_nodes:
+		if achievements_bool_track.get(achievement.get_a_id(), false):
+			achievement.unlock()
+		achievement.setup()
 
 
 func capture_background_for_taiss_minigame() -> Image:
@@ -90,9 +136,6 @@ func capture_background_for_taiss_minigame() -> Image:
 
 func update_background_for_taiss_minigame() -> void:
 	texture_for_taiss_minigame.update(capture_background_for_taiss_minigame())
-	#func send_new_backround_to_taiss_minigame() -> void:
-	#capture_background_for_taiss_minigame()
-	#mini_game_place_7_node.transfer_tass_background_texture(texture_for_taiss_minigame)
 
 
 func start_the_game() -> void:
@@ -104,6 +147,8 @@ func start_the_game() -> void:
 	income_timer.start()
 	money_int = initial_money
 	update_money_stat_labels()
+	a_tune_timer.stop()
+	#$FailSaveDebugTimer.start()
 
 
 func end_the_game() -> void:
@@ -113,6 +158,9 @@ func end_the_game() -> void:
 	centered_control.visible = true
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	income_timer.stop()
+	a_maestro_timer.stop()
+	_a_check_tune()
+	#$FailSaveDebugTimer.stop()
 
 
 func update_money_stat_labels() -> void:
@@ -124,6 +172,8 @@ func add_to_money(addition: int) -> void:
 	money_int += addition
 	if money_int > money_best_run_int:
 		money_best_run_int = money_int
+	_a_check_above_zero()
+	_a_check_below_floor()
 	update_money_stat_labels()
 
 
@@ -152,11 +202,19 @@ func pause_all_mini_games() -> void:
 func start_all_at_once() -> void:
 	for mini_game_place_node in mini_game_places_nodes:
 		mini_game_place_node.immediate_restart()
+	a_tune_timer.stop()
 
 
 func restart_all_mini_games() -> void:
+	var temp_autostarts = autostart_points.duplicate()
+	temp_autostarts.shuffle()
+	var i: int = 0
 	for mini_game_place_node in mini_game_places_nodes:
+		if mini_game_place_node not in [mini_game_place_5_node, mini_game_place_7_node]:
+			mini_game_place_node.set_awaiting_timer(temp_autostarts[i])
+			i += 1
 		mini_game_place_node.restart()
+	a_tune_timer.stop()
 
 
 func toggle_fullscreen():
@@ -179,6 +237,7 @@ func do_save() -> void:
 		"money_best_run": money_best_run_int,
 		#"best_run": -100,
 		"settings": simple_settings,
+		"achievements": achievements_bool_track,
 	}
 	var file = FileAccess.open("user://tass_save.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(simple_save))
@@ -197,7 +256,11 @@ func do_load() -> void:
 
 
 func import_save(data: Dictionary) -> void:
-	if data.has("money_best_run"):
+	if data.has("achievements"):
+		var achievements_store = data.get("achievements")
+		for achievement_store_name in achievements_store:
+			achievements_bool_track.set(achievement_store_name, achievements_store.get(achievement_store_name, false))
+	if data.has("achievements_"):
 		best_run_exist = true
 		var best_run_from_save: int = data.get("money_best_run")
 		money_best_run_int = best_run_from_save
@@ -225,6 +288,7 @@ func apply_settings() -> void:
 	else:
 		AudioServer.set_bus_mute(0, true)
 		mute_button_node.set_pressed_no_signal(true)
+	_a_check_tune()
 
 
 func toggle_sound(toggled_state) -> void:
@@ -234,6 +298,7 @@ func toggle_sound(toggled_state) -> void:
 	else:
 		AudioServer.set_bus_mute(0, false)
 		simple_settings["sound"] = true
+	_a_check_tune()
 
 
 func do_minigames_income() -> void:
@@ -243,9 +308,15 @@ func do_minigames_income() -> void:
 			2:
 				summ += active_game_income_int
 				mini_game_place.show_income()
+				#temporary_storage_add("active_income", 1)
+			1:
+				summ += not_active_game_income_int
+				mini_game_place.show_income()
+				#temporary_storage_add("inactive_income", 1)
 			0:
 				summ += not_active_game_income_int
 				mini_game_place.show_income()
+				#temporary_storage_add("inactive_income", 1)
 			_:
 				pass
 	add_to_money(summ)
@@ -259,6 +330,29 @@ func money_count_blink_green() -> void:
 func money_count_blink_red() -> void:
 	money_animation_player.stop()
 	money_animation_player.play("money_blink_red")
+
+
+func achievement_init_float(achievement_id: String) -> void:
+	for achievement_node in achievements_nodes:
+		if achievement_node.get_a_id() == achievement_id:
+			var float_achievement: Control = achievement_template.instantiate()
+			var fade_timer: Timer = Timer.new()
+			fade_timer.one_shot = true
+			fade_timer.wait_time = 5
+			float_achievement.add_child(fade_timer)
+			float_achievement.visible = false
+			fade_timer.connect("timeout", float_achievement.queue_free)
+			achievements_notifications.add_child(float_achievement)
+			float_achievement.setup(achievement_node.get_a_res(), true)
+			float_achievement.visible = true
+			fade_timer.start()
+
+
+func _on_achievment_request_fulfilled(achievement_id: String) -> void:
+	unlock_achievement_by_id(achievement_id)
+	#achievements_visual_updates()
+	achievement_init_float(achievement_id)
+	_a_check_100()
 
 
 func _on_money_set(new_value: int) -> void:
@@ -277,6 +371,11 @@ func _on_money_visual_set(new_value: int) -> void:
 func _on_any_mini_game_place_failed() -> void:
 	add_to_money(fail_game_income_int)
 	money_count_blink_red()
+	a_maestro_timer.stop()
+	_a_check_maestro()
+	_a_check_sucker_punch()
+	#temporary_storage_add("fail", 1)
+
 	#pause_all_mini_games()
 	#centered_control.visible = true
 	#Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -357,3 +456,88 @@ func _on_achievents_toggled(toggled_on: bool) -> void:
 func _on_close_achievements_pressed() -> void:
 	achievements.hide()
 	achievements_button_node.button_pressed = false
+
+
+func _on_any_mimi_game_started() -> void:
+	_a_check_one_band_man()
+	_a_check_maestro()
+
+
+func _a_check_one_band_man() -> void:
+	if not achievements_bool_track.get("one_band_man", false):
+		for minigame in mini_game_places_nodes:
+			if minigame.state == 0:
+				return
+		achievment_request_fulfilled.emit("one_band_man")
+
+
+func _a_check_above_zero() -> void:
+	if not achievements_bool_track.get("above_zero", false):
+		if money_int > 0:
+			achievment_request_fulfilled.emit("above_zero")
+
+
+func _a_check_below_floor() -> void:
+	if not achievements_bool_track.get("below_floor", false):
+		if money_int < -1000000:
+			achievment_request_fulfilled.emit("below_floor")
+
+
+func _a_check_tune() -> void:
+	if not achievements_bool_track.get("tune", false) and not AudioServer.is_bus_mute(0) and a_tune_timer.is_stopped():
+		a_tune_timer.start()
+
+
+func _a_check_maestro() -> void:
+	if not achievements_bool_track.get("maestro", false) and a_maestro_timer.is_stopped():
+		for minigame in mini_game_places_nodes:
+			if minigame.state == 0:
+				return
+		a_maestro_timer.start()
+
+
+func _a_check_100() -> void:
+	if not achievements_bool_track.get("100", false):
+		for achievement in achievements_bool_track:
+			if not achievements_bool_track.get(achievement, false) and achievement != "100":
+				return
+		achievment_request_fulfilled.emit("100")
+
+
+func _a_check_sucker_punch() -> void:
+	if not achievements_bool_track.get("sucker_punch", false) and achievements_notifications.get_child_count() >= 1:
+		achievment_request_fulfilled.emit("sucker_punch")
+
+
+func _on_a_tune_timer_timeout() -> void:
+	achievment_request_fulfilled.emit("tune")
+
+
+func _on_maestro_timer_timeout() -> void:
+	achievment_request_fulfilled.emit("maestro")
+
+	#func _on_fail_save_debug_timer_timeout() -> void:
+	#print("15" + "," + str(temporary_storage.get("inactive_income", 0)) + "," + str(temporary_storage.get("active_income", 0)) + "," + str(temporary_storage.get("fail", 0)))
+	#temporary_storage_clear(["inactive_income", "active_income", "fail"])
+#
+#
+#func temporary_storage_add(key: String, amount: int) -> void:
+#if not temporary_storage.has(key):
+#temporary_storage.set(key, 0)
+#temporary_storage[key] += amount
+#
+#
+#func temporary_storage_print(keys: Array = [], all: bool = false) -> void:
+#var temp_values = Array()
+#if all:
+#keys = temporary_storage.keys()
+#for key in keys:
+#temp_values.append(temporary_storage.get(key, null))
+#print(",".join(temp_values))
+#
+#
+#func temporary_storage_clear(keys: Array = [], all: bool = false) -> void:
+#if all:
+#keys = temporary_storage.keys()
+#for key in keys:
+#temporary_storage.erase(key)

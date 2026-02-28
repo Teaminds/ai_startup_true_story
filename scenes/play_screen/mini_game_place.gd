@@ -1,6 +1,7 @@
 extends PanelContainer
 
 signal mini_game_place_failed
+signal mini_game_place_started
 
 enum State {
 	NOT_STARTED,
@@ -37,6 +38,10 @@ var mini_game_found: bool = false
 func _ready() -> void:
 	find_and_attach_minigame()
 	prepare()
+
+
+func set_awaiting_timer(awaiting_time_parameter: int) -> void:
+	awaiting_timer = awaiting_time_parameter
 
 
 func find_and_attach_minigame() -> void:
@@ -88,6 +93,7 @@ func start() -> void:
 	#operator_swearing_animation.frame = 0
 	starting_timer_node.start()
 	state = State.STARTED
+	mini_game_place_started.emit()
 
 
 func run() -> void:

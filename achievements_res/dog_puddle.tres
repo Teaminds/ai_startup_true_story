@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AchievementRes" format=3 uid="uid://b5s8h31rcq33n"]
+
+[ext_resource type="Script" uid="uid://cwpu3l5q2r0ej" path="res://components/achievement_res.gd" id="1_ccc84"]
+
+[resource]
+script = ExtResource("1_ccc84")
+a_id = "god_puddle"
+a_title = "Poodle in a Puddle"
+a_description = "Record a dog in a puddle."
+metadata/_custom_type_script = "uid://cwpu3l5q2r0ej"

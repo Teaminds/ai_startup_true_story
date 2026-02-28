@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AchievementRes" format=3 uid="uid://byaeun3pkad20"]
+
+[ext_resource type="Script" uid="uid://cwpu3l5q2r0ej" path="res://components/achievement_res.gd" id="1_wqqem"]
+
+[resource]
+script = ExtResource("1_wqqem")
+a_id = "volcano"
+a_title = "Volcano"
+a_description = "Overheat the girl in the bathtub."
+metadata/_custom_type_script = "uid://cwpu3l5q2r0ej"

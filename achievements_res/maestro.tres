@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AchievementRes" format=3 uid="uid://d32wke6hrvoeh"]
+
+[ext_resource type="Script" uid="uid://cwpu3l5q2r0ej" path="res://components/achievement_res.gd" id="1_a684m"]
+
+[resource]
+script = ExtResource("1_a684m")
+a_id = "maestro"
+a_title = "Maestro"
+a_description = "Manage all 9 monitors for 3 seconds without making a mistake."
+metadata/_custom_type_script = "uid://cwpu3l5q2r0ej"
