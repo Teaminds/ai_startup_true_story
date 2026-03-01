@@ -19,11 +19,6 @@ func _ready() -> void:
 	super._ready()
 	start_fill_up()
 
-	#func _input(event: InputEvent) -> void:
-	#if can_process():
-	#if event.is_action_pressed("e"):
-	#box_change()
-
 
 func game_specific_restart() -> void:
 	for cucumber in cucumbers_node.get_children():

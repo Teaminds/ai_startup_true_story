@@ -21,7 +21,7 @@ func _ready() -> void:
 
 func _input(_event: InputEvent) -> void:
 	if can_process():
-		if Input.is_action_pressed("lmb"):
+		if Input.is_action_just_pressed("lmb"):
 			add_pill()
 
 

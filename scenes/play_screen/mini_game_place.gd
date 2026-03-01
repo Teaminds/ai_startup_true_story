@@ -57,7 +57,6 @@ func find_and_attach_minigame() -> void:
 
 
 func prepare() -> void:
-	#starting_node.visible = true
 	income_animation_sprite_2d.play("one")
 	income_animation_sprite_2d.visible = true
 	if not immediat_start:
@@ -85,12 +84,9 @@ func prepare() -> void:
 func start() -> void:
 	awaiting_node.visible = false
 	income_animation_sprite_2d.visible = true
-	#starting_animation_player_node.play("Start")
 	operator_animation.play("leaving")
 	operator_swearing_animation.visible = true
-	#operator_swearing_animation.animation = "start"
 	operator_swearing_animation.play("start")
-	#operator_swearing_animation.frame = 0
 	starting_timer_node.start()
 	state = State.STARTED
 	mini_game_place_started.emit()
@@ -98,7 +94,6 @@ func start() -> void:
 
 func run() -> void:
 	operator_node.visible = false
-	#starting_node.visible = false
 	income_animation_sprite_2d.play("three")
 	mini_game.run()
 	state = State.RUNNING
@@ -111,8 +106,6 @@ func transfer_tass_background_texture(texture_var_parameter: ImageTexture) -> vo
 
 
 func pause() -> void:
-	#if state == State.FAIL:
-	#if state != State.FAIL:
 	income_animation_sprite_2d.visible = false
 	mini_game.pause()
 	awaiting_timer_node.stop()

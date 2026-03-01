@@ -56,25 +56,7 @@ func tilt_right() -> void:
 func boxes_move(where: boxes_states) -> void:
 	position.x = boxes_posisions[where]
 
-	#func boxes_change() -> void:
-	#if can_process():
-	#match boxes_state:
-	#boxes_states.LEFT:
-	#move_right(boxes_width[boxes_states.LEFT])
-	#boxes_state = boxes_states.RIGHT
-	#boxes_states.RIGHT:
-	#move_left(boxes_width[boxes_states.RIGHT])
-	#boxes_state = boxes_states.LEFT
 
-
-#
-#
-#func move_left(step: float) -> void:
-#position.x -= step
-#
-#
-#func move_right(step: float) -> void:
-#position.x += step
 func _on_fat_area_entered(area: Area2D) -> void:
 	box_income_fat.emit(area)
 

@@ -704,7 +704,7 @@ wait_time = 180.0
 one_shot = true
 
 [node name="AMaestroTimer" type="Timer" parent="." unique_id=1738803076]
-wait_time = 3.0
+wait_time = 5.0
 one_shot = true
 
 [node name="FailSaveDebugTimer" type="Timer" parent="." unique_id=1995848786]

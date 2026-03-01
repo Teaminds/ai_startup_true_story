@@ -15,9 +15,6 @@ func open() -> void:
 	if not opened:
 		opened = true
 		sprite2d.frame = 1
-		#closed_door.visible = false
-		#opened_door.visible = true
-		#opened_door_collision_shape.disabled = true
 		opened_door_collision_shape.set_deferred("disabled", false)
 
 
@@ -25,8 +22,6 @@ func close() -> void:
 	if opened:
 		opened = false
 		sprite2d.frame = 0
-		#closed_door.visible = true
-		#opened_door.visible = false
 		opened_door_collision_shape.disabled = true
 
 

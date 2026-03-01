@@ -19,10 +19,6 @@ var person_movement: Vector2 = Vector2.ZERO
 @onready var toilet_state_label: Label = $Toilet/ToiletStateLabel
 @onready var toilet_dirtiness_label: Label = $Toilet/ToiletDirtinessLabel
 @onready var toilet_sprite: Sprite2D = $Toilet/Sprite2D
-#@onready var door: Node2D = $Door
-#@onready var door_panel: Panel = $Door/Panel
-#@onready var door_panel_closed_res = preload("res://scenes/mini_game_door/door_panel_close.tres")
-#@onready var door_panel_open_res = preload("res://scenes/mini_game_door/door_panel_open.tres")
 @onready var door_closed: Sprite2D = $Door/DoorClosed
 @onready var door_opened: Sprite2D = $Door/DoorOpened
 @onready var path_to_toilet: PathFollow2D = $PeopleDispenser/Path2D/PathFollow2D
@@ -50,7 +46,7 @@ func _process(delta: float) -> void:
 
 func _input(_event):
 	if can_process() and state == 1:
-		if Input.is_action_pressed("rmb"):
+		if Input.is_action_just_pressed("rmb"):
 			increase_queue()
 
 

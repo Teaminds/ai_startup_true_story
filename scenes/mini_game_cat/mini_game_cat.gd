@@ -7,18 +7,6 @@ enum ToyState {
 
 @export var sensitivity_mod: float = 1.0
 
-#@export var cat_speed_walk: float = 50
-#@export var cat_speed_run: float = 50
-#@export var jumps: Array[float] = [
-#-300.0,
-#-400.0,
-#-500.0,
-#]
-#@export var jump_timers: Array[float] = [
-#1.0,
-#3.0,
-#5.0,
-#]
 var toy_limits: Vector2 = Vector2(40, 155)
 var move: float = 0.0
 var old_position_y: float
@@ -34,14 +22,6 @@ var toy_state: ToyState = ToyState.IDLE
 ]
 
 
-#func _process(delta: float) -> void:
-#match toy_state:
-#ToyState.IDLE:
-#for cat in cats:
-#cat.interest_down(delta * sensitivity_mod)
-#ToyState.PLAY:
-#for cat in cats:
-#cat.interest_up(delta * sensitivity_mod)
 func _input(event):
 	if can_process():
 		if event is InputEventMouseMotion:
@@ -90,6 +70,3 @@ func _on_toy_2d_body_entered(body: Node2D) -> void:
 func _on_back_to_real_body_exited(body: Node2D) -> void:
 	if body is CharacterBody2D:
 		body.back_to_real_world()
-
-	#func _on_cat_fall_asleep(_cat_node: CharacterBody2D) -> void:
-	#fail()

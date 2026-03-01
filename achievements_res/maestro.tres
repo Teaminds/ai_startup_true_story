@@ -6,5 +6,5 @@
 script = ExtResource("1_a684m")
 a_id = "maestro"
 a_title = "Maestro"
-a_description = "Manage all 9 monitors for 3 seconds without making a mistake."
+a_description = "Manage all 9 monitors for 5 seconds without making a mistake."
 metadata/_custom_type_script = "uid://cwpu3l5q2r0ej"

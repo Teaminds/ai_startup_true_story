@@ -105,7 +105,7 @@ func _ready() -> void:
 
 
 func _input(_event):
-	if Input.is_action_pressed("esc"):
+	if Input.is_action_just_pressed("esc"):
 		end_the_game()
 
 
@@ -126,6 +126,7 @@ func achievements_visual_updates() -> void:
 
 func capture_background_for_taiss_minigame() -> Image:
 	var img = get_viewport().get_texture().get_image()
+	@warning_ignore("integer_division")
 	img.resize(
 		img.get_width() / 3,
 		img.get_height() / 3,

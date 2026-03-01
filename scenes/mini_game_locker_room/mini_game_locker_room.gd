@@ -36,7 +36,7 @@ func _process(delta: float) -> void:
 
 func _input(_event):
 	if can_process():
-		if Input.is_action_pressed("e"):
+		if Input.is_action_just_pressed("e"):
 			close_all_doors()
 
 
@@ -50,7 +50,6 @@ func start_person() -> void:
 	current_path.progress = 0
 	person.call_deferred("reparent", current_path)
 	person.set_deferred("position", Vector2.ZERO)
-	#person.reparent(current_path)
 
 
 func game_specific_restart() -> void:
