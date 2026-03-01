@@ -33,6 +33,8 @@ var mini_game_found: bool = false
 @onready var income_1M: ColorRect = $"IncomeBlock/Income/1M"
 @onready var income_10M: ColorRect = $"IncomeBlock/Income/10M"
 @onready var income_animation_sprite_2d: AnimatedSprite2D = $IncomeBlockSmall/AnimatedSprite2D
+@onready var sfx_enough: AudioStreamPlayer = $SfxEnough
+@onready var sfx_fail: AudioStreamPlayer = $SfxFail
 
 
 func _ready() -> void:
@@ -85,6 +87,7 @@ func start() -> void:
 	awaiting_node.visible = false
 	income_animation_sprite_2d.visible = true
 	operator_animation.play("leaving")
+	sfx_enough.play()
 	operator_swearing_animation.visible = true
 	operator_swearing_animation.play("start")
 	starting_timer_node.start()
@@ -125,6 +128,7 @@ func resume() -> void:
 func fail() -> void:
 	fail_node.visible = true
 	state = State.FAIL
+	sfx_fail.play()
 	income_animation_sprite_2d.pause()
 	mini_game_place_failed.emit()
 	autorestart_timer.start()

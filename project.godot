@@ -19,10 +19,14 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="AI Startup True Story"
-config/version="0.6.2"
+config/version="0.7.0"
 run/main_scene="uid://gc1eexl3xgkt"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="uid://nhadx3owwe7k"
+
+[audio]
+
+buses/default_bus_layout="uid://cc3e5xwpbga38"
 
 [autoload]
 

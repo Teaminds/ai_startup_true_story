@@ -88,6 +88,8 @@ var temporary_storage: Dictionary
 @onready var a_tune_timer: Timer = $ATuneTimer
 @onready var a_maestro_timer: Timer = $AMaestroTimer
 @onready var achievements_notifications: VBoxContainer = $AchievementsNotifications/VBoxContainer
+@onready var sfx_achievement: AudioStreamPlayer = $SfxAchievement
+@onready var sfx_start: AudioStreamPlayer = $SfxStart
 
 
 func _ready() -> void:
@@ -149,6 +151,7 @@ func start_the_game() -> void:
 	money_int = initial_money
 	update_money_stat_labels()
 	a_tune_timer.stop()
+	sfx_start.play()
 	#$FailSaveDebugTimer.start()
 
 
@@ -347,6 +350,7 @@ func achievement_init_float(achievement_id: String) -> void:
 			float_achievement.setup(achievement_node.get_a_res(), true)
 			float_achievement.visible = true
 			fade_timer.start()
+			sfx_achievement.play()
 
 
 func _on_achievment_request_fulfilled(achievement_id: String) -> void:

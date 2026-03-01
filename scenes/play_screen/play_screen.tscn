@@ -25,6 +25,8 @@
 [ext_resource type="Resource" uid="uid://d32wke6hrvoeh" path="res://achievements_res/maestro.tres" id="21_lm2wk"]
 [ext_resource type="Resource" uid="uid://bmo81utoo5mmf" path="res://achievements_res/100.tres" id="22_lm2wk"]
 [ext_resource type="Resource" uid="uid://d2w74qwy6ixr4" path="res://achievements_res/tune..tres" id="22_xbxer"]
+[ext_resource type="AudioStream" uid="uid://cwqotw6c0s3h3" path="res://scenes/play_screen/sprites/others/mOsh/8bit-powerup37.wav" id="26_xbxer"]
+[ext_resource type="AudioStream" uid="uid://vu0p2xxlase8" path="res://scenes/play_screen/sprites/others/mOsh/8bit-powerup44.wav" id="27_uw7f6"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_j6ee2"]
 font = ExtResource("3_emave")
@@ -435,7 +437,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_w2jct")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Credits/CenterContainer/PanelContainer" unique_id=1147699898]
 layout_mode = 2
-theme_override_constants/separation = 19
+theme_override_constants/separation = 15
 
 [node name="MarginContainer" type="MarginContainer" parent="Credits/CenterContainer/PanelContainer/VBoxContainer" unique_id=1362880876]
 layout_mode = 2
@@ -566,7 +568,7 @@ layout_mode = 2
 size_flags_vertical = 0
 theme = ExtResource("16_j6ee2")
 theme_override_font_sizes/font_size = 32
-text = "Sound:"
+text = "Sounds:"
 horizontal_alignment = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Credits/CenterContainer/PanelContainer/VBoxContainer/Sound" unique_id=833947010]
@@ -576,7 +578,8 @@ layout_mode = 2
 layout_mode = 2
 theme = ExtResource("16_j6ee2")
 theme_override_font_sizes/font_size = 32
-text = "None"
+text = "mOsh"
+uri = "https://www.gamedevmarket.net/member/mosh"
 
 [node name="CloseCredits" type="TextureButton" parent="Credits/CenterContainer/PanelContainer" unique_id=652762892]
 layout_mode = 2
@@ -709,6 +712,18 @@ one_shot = true
 
 [node name="FailSaveDebugTimer" type="Timer" parent="." unique_id=1995848786]
 wait_time = 15.0
+
+[node name="SfxAchievement" type="AudioStreamPlayer" parent="." unique_id=165313037]
+stream = ExtResource("26_xbxer")
+volume_db = -5.0
+max_polyphony = 3
+bus = &"Sfx"
+
+[node name="SfxStart" type="AudioStreamPlayer" parent="." unique_id=932639394]
+stream = ExtResource("27_uw7f6")
+volume_db = -5.0
+max_polyphony = 3
+bus = &"Sfx"
 
 [connection signal="achievment_request_fulfilled" from="." to="." method="_on_achievment_request_fulfilled"]
 [connection signal="settings_changed" from="." to="." method="_on_settings_changed"]
